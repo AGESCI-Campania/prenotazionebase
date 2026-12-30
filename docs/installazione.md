@@ -343,6 +343,9 @@ Cartella e giorni di conservazione si cambiano in `.env` con `BACKUP_DIR` e `BAC
 (facoltative: senza, `backups/` e 14 giorni).
 Fino alla v1.0.15 gli archivi si chiamavano `tana-AAAAMMGG-hhmmss-<versione>.tar.gz`: quelli rimasti
 si cancellano da soli alla scadenza. Chi li copia altrove filtrando per nome deve aggiornare il filtro.
+Archivi e dump contengono dati personali: li leggono solo `agesci` e il suo gruppo (`-rw-r-----`).
+I dump di `aggiorna.sh` fatti fino alla v1.0.16 erano leggibili da tutti gli utenti del server: il
+primo backup notturno dopo l'aggiornamento li sistema da solo.
 La copia fuori dal server della cartella `backups/` è a cura dell'amministratore del server.
 
 Ripristino (le istruzioni complete sono anche in testa a `scripts/backup.sh`):

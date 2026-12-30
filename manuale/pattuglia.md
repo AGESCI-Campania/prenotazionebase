@@ -6,7 +6,8 @@ anche amministratore e responsabile della base, che hanno in più le funzioni de
 
 ## Il menu della gestione
 
-La barra laterale ha tre sezioni a fisarmonica (se ne apre una alla volta):
+La barra laterale ha tre sezioni a fisarmonica (se ne apre una alla volta). Su telefono e tablet si
+apre con **Menu della gestione**, la barra in cima alla pagina:
 
 - **Prenotazioni**: «Cruscotto», «Da approvare», «Acconti da verificare», «Consensi in attesa»,
   «Consuntivi», «Messaggi» (quelli senza risposta), «Tutte le prenotazioni», «Calendario», «Arrivi e

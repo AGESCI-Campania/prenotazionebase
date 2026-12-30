@@ -133,6 +133,41 @@
   body { min-height: 100dvh; }
 }
 
+/* Gestione su telefono e tablet: barra del menu a tutta larghezza, che resta in cima mentre si
+   scorre senza coprire il contenuto. Il contenitore del tema ha overflow hidden, che bloccherebbe
+   position: sticky: qui diventa clip. */
+@media (max-width: 1023.98px) {
+  :has(> .tana-barra-menu) {
+    flex-direction: column;
+    overflow: clip !important;
+  }
+  html:has(.tana-barra-menu) { scroll-padding-top: 3.5rem; }
+}
+.tana-barra-menu {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: var(--ag-primary-subtle);
+  border-bottom: 1px solid var(--bs-primary-border);
+}
+.tana-barra-menu__pulsante {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: none;
+  color: var(--ag-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+.tana-barra-menu__pulsante:focus-visible {
+  outline: 3px solid var(--ag-primary);
+  outline-offset: -3px;
+}
+
 /* Barra laterale della gestione: titoli delle sezioni (mockup 4) */
 .tana-sidebar__sezione {
   margin: 1rem 0.75rem 0.25rem;

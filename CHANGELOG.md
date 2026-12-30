@@ -5,6 +5,14 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+### Correzioni
+
+- Gestione su telefono e tablet: il menu si apre dalla barra «Menu della gestione» in cima alla pagina, che resta visibile scorrendo. Prima era un pulsante tondo in basso che copriva parte del contenuto.
+
+### Sicurezza
+
+- Il backup del database fatto prima di ogni aggiornamento non è più leggibile dagli altri utenti del server; quelli già presenti li sistema il primo backup notturno.
+
 ## v1.0.16 — 2026-12-30
 
 ### Novità

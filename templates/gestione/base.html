@@ -2,9 +2,13 @@
 {% load static %}
 {# Area di gestione (mockup 4): barra laterale riscritta intera, il partial del tema è un include #}
 {% block sidebar %}
-<button class="ag-sidebar__mobile-toggle lg:d-none" type="button" data-bs-toggle="drawer" data-bs-target="#agSidebar" aria-controls="agSidebar" aria-label="Apri il menu della gestione">
-  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg>
-</button>
+{# Sotto lg: barra con il pulsante del menu, al posto del pulsante fluttuante del tema che copriva il contenuto #}
+<div class="tana-barra-menu lg:d-none">
+  <button class="tana-barra-menu__pulsante" type="button" data-bs-toggle="drawer" data-bs-target="#agSidebar" aria-controls="agSidebar">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg>
+    Menu della gestione
+  </button>
+</div>
 <dialog class="ag-sidebar ag-sidebar--light lg:drawer drawer-start" id="agSidebar" tabindex="-1" aria-label="Menu della gestione">
   <button class="ag-sidebar__close lg:d-none" type="button" data-bs-dismiss="drawer" aria-label="Chiudi il menu">
     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z"/></svg>

@@ -61,4 +61,9 @@ find "$dest" -maxdepth 1 \( -name 'prenotazionebase-2*.tar.gz' -o -name 'tana-2*
 find "$dest" -maxdepth 1 \( -name '.prenotazionebase-*.parziale' -o -name '.tana-*.parziale' \) \
 	-mmin +120 -delete
 
+# Dump di aggiorna.sh fatti fino alla v1.0.16: erano leggibili da tutti gli utenti del server
+if [[ -d backups ]]; then
+	find backups -maxdepth 1 -name 'tana-db-*.sql.gz' -perm /007 -exec chmod o-rwx {} +
+fi
+
 info "Backup completato: $dest/$nome ($(du -h "$dest/$nome" | cut -f1))."

@@ -190,8 +190,10 @@ stato backup "Backup del database" 25
 mkdir -p backups aggiornamenti
 BACKUP="backups/tana-db-$(date +%Y%m%d-%H%M%S)-pre-${VERSIONE#v}.sql.gz"
 info "Backup del database in $BACKUP"
+# Contiene dati personali: leggibile solo da proprietario e gruppo, come gli archivi di backup.sh.
+# umask solo qui: per tutto lo script cambierebbe anche i permessi del codice copiato nelle immagini
 # shellcheck disable=SC2016  # variabili espanse nel container db
-if ! docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' | gzip > "$BACKUP" \
+if ! docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' | (umask 027; gzip > "$BACKUP") \
 	|| [[ ! -s "$BACKUP" ]]; then
 	togli_manutenzione
 	fallisci "Backup del database non riuscito: aggiornamento annullato."
