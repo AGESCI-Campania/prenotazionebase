@@ -5,6 +5,8 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.16 — 2026-12-30
+
 ### Novità
 
 - Pagine d'errore di Tana (pagina non trovata, accesso non consentito, errore del server, modulo scaduto) in italiano e con l'aspetto della base, al posto di quelle predefinite. Funzionano anche se il database è fermo.
