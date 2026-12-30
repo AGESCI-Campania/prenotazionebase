@@ -5,6 +5,8 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.18 — 2026-12-30
+
 ### Novità
 
 - **Installa l'app**: chiunque può installare Tana su telefono, tablet o computer, con i passaggi per ogni dispositivo. La voce è nel menu del telefono, in fondo alle pagine e nel menu della gestione; nel cruscotto e in «Le mie prenotazioni» c'è un invito che si può chiudere.
