@@ -5,6 +5,8 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.17 — 2026-12-30
+
 ### Correzioni
 
 - Gestione su telefono e tablet: il menu si apre dalla barra «Menu della gestione» in cima alla pagina, che resta visibile scorrendo. Prima era un pulsante tondo in basso che copriva parte del contenuto.
