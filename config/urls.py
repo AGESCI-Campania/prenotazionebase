@@ -16,6 +16,10 @@ from tana.core import views as core_views
 from tana.listini.views import listino
 from tana.prenotazioni.views_pubbliche import disponibilita
 
+# Pagine d'errore statiche, senza database (la 500 predefinita di Django lo è già)
+handler403 = "tana.core.errori.accesso_negato"
+handler404 = "tana.core.errori.pagina_non_trovata"
+
 urlpatterns = [
     path("healthz/", core_views.healthz, name="healthz"),
     path("manifest.webmanifest", core_views.manifest, name="manifest"),

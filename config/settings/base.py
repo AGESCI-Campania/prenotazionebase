@@ -105,6 +105,7 @@ SECURE_CSP = {
 }
 
 ROOT_URLCONF = "config.urls"
+CSRF_FAILURE_VIEW = "tana.core.errori.csrf_non_valido"
 WSGI_APPLICATION = "config.wsgi.application"
 
 TEMPLATES = [
