@@ -17,7 +17,7 @@ prima di toccare struttura, stack, autenticazione, deploy o rilascio (versione s
 ### Deroghe alle linee guida
 | § | Cosa si fa invece | Perché | Decisione | Approvata da |
 |---|---|---|---|---|
-| 10 (contratto del frontend, § 3) | `aggiorna.sh` passa al tag dell'ultima release (detached HEAD) invece di `git pull --ff-only` | sul server solo versioni pubblicate, ritorno automatico alla precedente | specifica § 9.1; in attesa della modifica del contratto, testo consegnato ad Andrea | Andrea, 30/12/2026 |
+| — | nessuna | | | |
 
 ## Cos'è Tana
 Piattaforma di prenotazione e sito della **Base Scout «Gianni Sabatino»** di Aiello del Sabato
@@ -174,6 +174,8 @@ In sintesi:
   `ALLOWED_HOSTS` e `X-Forwarded-Proto: https`; scheduler sul file di battito).
 - Migrazioni solo dal container `web` all'avvio (`ESEGUI_MIGRAZIONI=1`); statici con WhiteNoise e
   `collectstatic` nel `Dockerfile`.
+- `aggiorna.sh` passa al tag dell'ultima release (detached HEAD), alternativa a `git pull --ff-only`
+  ammessa dal contratto § 3: si esegue da una copia temporanea e ricarica le funzioni dopo il checkout.
 - Variabile nuova → in `.env.template` (vuota o con default, con commento) nello stesso commit:
   `aggiorna.sh` si ferma finché non è in `.env`.
 - `scripts/_comune.sh` è una **copia identica** di quello del frontend: non modificarlo, riallinearlo

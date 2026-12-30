@@ -14,7 +14,7 @@
 # --id N             id della richiesta dal web, riportato nel file di stato
 # --log FILE         copia anche qui tutto l'output (le ultime righe finiscono nel file di stato)
 #
-# Il repo resta in "detached HEAD" sul tag installato (deroga al § 3 di INTEGRAZIONE.md del
+# Il repo resta in "detached HEAD" sul tag installato (ammesso dal § 3 di INTEGRAZIONE.md del
 # frontend, come Plancia 3.0; vedi docs/installazione.md). Eseguire come proprietario del repo
 # (agesci), mai root.
 set -euo pipefail

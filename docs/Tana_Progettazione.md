@@ -896,9 +896,10 @@ committato)
   `sudo bash -c '…'` per l'amministratore e proseguono):
   `prenotazionebase.service` (da `installa_servizio_systemd prenotazionebase "$UNIT_PROXY"`),
   `prenotazionebase-backup.service` + `.timer`, e con P-20 `prenotazionebase-aggiorna.service` + `.path`.
-- **Deroga al § 3 della guida** (detached HEAD sul tag invece di `git pull --ff-only`): è la stessa
-  di Plancia 3.0. Il 30/12/2026 Andrea ha deciso di mantenerla e di proporre la modifica del § 3 di
-  `INTEGRAZIONE.md`; fino ad allora resta annotata nel `CLAUDE.md`.
+- **Passaggio al tag della release** (detached HEAD) invece di `git pull --ff-only`, come Plancia 3.0:
+  alternativa ammessa dal § 3 di `INTEGRAZIONE.md` dalla v1.2.0 del frontend (30/12/2026), proposta
+  da Tana. Lo script si esegue da una copia temporanea e dopo il checkout ricarica `_comune.sh` e
+  `_tana.sh`.
 - L'import da SuperSaaS (§7) resta un comando separato, lanciato a mano dopo `installa.sh`.
 - In locale i task di `mise.toml` rilevano il motore (`docker` o `podman`) con la variabile
   `COMPOSE`; gli script del server usano `docker compose` v2.
