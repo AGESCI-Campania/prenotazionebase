@@ -121,6 +121,15 @@
   list-style: none;
   font-size: 0.85rem;
 }
+.tana-footer__pulsante {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.85);
+  font: inherit;
+  cursor: pointer;
+}
+.tana-footer__pulsante:hover { color: #fff; text-decoration: underline; }
 .ag-footer .tana-footer__fondo {
   display: flex;
   flex-wrap: wrap;
@@ -167,6 +176,8 @@
   outline: 3px solid var(--ag-primary);
   outline-offset: -3px;
 }
+
+.tana-sidebar__pulsante { width: 100%; border: 0; background: none; text-align: start; cursor: pointer; }
 
 /* Barra laterale della gestione: titoli delle sezioni (mockup 4) */
 .tana-sidebar__sezione {

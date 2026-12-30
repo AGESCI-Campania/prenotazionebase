@@ -9,6 +9,7 @@ from typing import Any
 from django import forms
 from django.db import models
 from django.http import HttpRequest, HttpResponse
+from django.shortcuts import redirect
 from django.template.response import TemplateResponse
 from django.utils import timezone
 from modelcluster.fields import ParentalManyToManyField
@@ -166,6 +167,15 @@ class HomePage(Page):
 
     class Meta:
         verbose_name = "home"
+
+    def serve(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        """Avvio dell'app installata (start_url del manifest, `/?pwa=1`, D-22): la gestione va al
+        cruscotto, chi ha fatto l'accesso alle sue prenotazioni, gli altri vedono la home."""
+        if "pwa" in request.GET and request.user.is_authenticated:
+            if permessi.vede_tutte_le_prenotazioni(request.user):
+                return redirect("gestione:cruscotto")
+            return redirect("prenotazioni:elenco")
+        return super().serve(request, *args, **kwargs)
 
     def get_context(self, request: HttpRequest, *args: Any, **kwargs: Any) -> dict[str, Any]:
         from tana.prenotazioni import disponibilita

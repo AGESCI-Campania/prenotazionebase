@@ -1,0 +1,26 @@
+{# Finestre dell'app installabile (D-22), in ogni pagina: passaggi per installarla (static/tana/js/installa-app.js) e file scaricati nell'app su iPhone e iPad (static/tana/js/file-app.js) #}
+<dialog class="dialog" id="installa-app" aria-labelledby="installaAppTitolo">
+  <div class="dialog-header">
+    <h2 class="dialog-title fs-lg" id="installaAppTitolo">Installa l'app</h2>
+    <button type="button" class="btn-close" data-chiudi aria-label="Chiudi"></button>
+  </div>
+  <div class="dialog-body">
+    <div data-istruzioni="ios" hidden>
+      <ol class="mb-0">
+        <li>Tocca il pulsante <b>Condividi</b> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M3.5 6a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-8a.5.5 0 0 0-.5-.5h-2a.5.5 0 0 1 0-1h2A1.5 1.5 0 0 1 14 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 14.5v-8A1.5 1.5 0 0 1 3.5 5h2a.5.5 0 0 1 0 1z"/><path fill-rule="evenodd" d="M7.646.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 1.707V10.5a.5.5 0 0 1-1 0V1.707L5.354 3.854a.5.5 0 1 1-.708-.708z"/></svg> del browser.</li>
+        <li>Scegli <b>Aggiungi alla schermata Home</b>.</li>
+        <li>Apri l'app dalla sua icona. Se hai un account, la prima volta devi accedere di nuovo.</li>
+      </ol>
+    </div>
+    <div data-istruzioni="mac" hidden><p class="mb-0">Nel menu <b>Archivio</b> di Safari scegli <b>Aggiungi al Dock</b>.</p></div>
+    <div data-istruzioni="android" hidden><p class="mb-0">Apri il menu del browser (i tre puntini) e scegli <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p></div>
+  </div>
+</dialog>
+<dialog class="dialog" id="file-app" aria-labelledby="fileAppTitolo">
+  <div class="dialog-header"><h2 class="dialog-title fs-lg" id="fileAppTitolo">Il file</h2></div>
+  <div class="dialog-body"><p class="mb-0 text-break" role="status"></p></div>
+  <div class="dialog-footer">
+    <button type="button" class="btn-outline theme-secondary" data-chiudi>Chiudi</button>
+    <button type="button" class="btn-solid theme-primary" data-condividi hidden>Condividi o salva</button>
+  </div>
+</dialog>

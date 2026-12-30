@@ -32,6 +32,28 @@ sole al tuo account.
 La pagina «Accedi»: in cima il pulsante dell'SSO, sotto email e password.
 ```
 
+## Installare l'app
+
+Tana si può installare su telefono, tablet e computer e aprire dalla sua icona, come le altre app.
+Serve sempre la connessione. Può farlo chiunque, anche senza account.
+
+Premi **Installa l'app**: la voce è nel menu del telefono, in fondo a ogni pagina e nel menu della
+gestione. Se non c'è, il browser non permette l'installazione o stai già usando l'app.
+
+- **Android e computer con Chrome o Edge**: conferma nella finestra del browser.
+- **iPhone e iPad**: tocca il pulsante Condividi del browser, poi «Aggiungi alla schermata Home».
+- **Mac con Safari**: menu Archivio › «Aggiungi al Dock».
+
+Al primo avvio può servire un nuovo accesso. Poi l'app si apre sul cruscotto per chi vede la
+gestione, su «Le mie prenotazioni» per gli altri utenti, sulla home del sito per chi non ha fatto
+l'accesso.
+
+Nell'app su iPhone e iPad PDF, ricevute ed export si aprono in una finestra con **Condividi o
+salva**: da lì si salvano in File o si inviano.
+
+L'invito a installare l'app, nel cruscotto e in «Le mie prenotazioni», si chiude con **Non ora** e non
+ricompare per 30 giorni su quel dispositivo.
+
 ## Problemi frequenti
 
 - **Troppi tentativi sbagliati**: dopo 10 password errate l'accesso con quell'email si blocca per
@@ -53,6 +75,7 @@ La pagina «Accedi»: in cima il pulsante dell'SSO, sotto email e password.
 | «Richiedi una prenotazione», «Accedi», «Registrati» | chi non ha fatto l'accesso |
 | «Le mie prenotazioni», «Richiedi una prenotazione», «Esci» | chi ha fatto l'accesso |
 | «Gestione» | Pattuglia, amministrazione e segreteria |
+| «Installa l'app» (solo nel menu del telefono) | tutti, se il browser permette l'installazione |
 
 I ruoli (Pattuglia, Amministratore, Responsabile della base, Redazione, Segreteria regionale) li
 assegna la Segreteria regionale: vedi {doc}`segreteria`. Amministratore e Segreteria possono

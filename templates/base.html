@@ -7,8 +7,11 @@
   <link rel="icon" type="image/svg+xml" href="{% static 'tana/img/logo/lupo-base-aiello.svg' %}">
   <link rel="manifest" href="{% url 'manifest' %}">
   <link rel="apple-touch-icon" href="{% static 'tana/img/pwa/apple-touch-icon.png' %}">
+  <meta name="apple-mobile-web-app-title" content="Base Aiello">
   <meta name="theme-color" content="#076633">
   <script type="module" src="{% static 'tana/js/pwa.js' %}"></script>
+  <script type="module" src="{% static 'tana/js/installa-app.js' %}"></script>
+  <script type="module" src="{% static 'tana/js/file-app.js' %}"></script>
   {% block head_pagina %}{% endblock %}
 {% endblock %}
 
@@ -55,6 +58,7 @@
     <li><a href="{% url 'account_login' %}" class="nav-link">Accedi</a></li>
     <li><a href="{% url 'account_signup' %}" class="nav-link">Registrati</a></li>
   {% endif %}
+  <li data-app-installabile hidden><button type="button" class="nav-link w-100" data-installa-app>Installa l'app</button></li>
 {% endblock %}
 
 {% block header_actions %}
@@ -82,6 +86,7 @@
         <li><a href="{% url 'listino' %}">Listino prezzi</a></li>
         {% if request.user.is_authenticated %}<li><a href="{% url 'prenotazioni:elenco' %}">Le mie prenotazioni</a></li>{% endif %}
         <li><a href="{{ manuale_url }}" target="_blank" rel="noopener">Manuale d'uso</a></li>
+        <li data-app-installabile hidden><button type="button" class="tana-footer__pulsante" data-installa-app>Installa l'app</button></li>
       </ul>
       <ul class="tana-footer__voci" aria-label="Contatti">
         {% with impostazioni=settings.sito.ImpostazioniSito %}
@@ -100,4 +105,5 @@
     </div>
   </div>
 </footer>
+{% include "pwa/_finestre.html" %}
 {% endblock %}

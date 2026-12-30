@@ -5,6 +5,15 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+### Novità
+
+- **Installa l'app**: chiunque può installare Tana su telefono, tablet o computer, con i passaggi per ogni dispositivo. La voce è nel menu del telefono, in fondo alle pagine e nel menu della gestione; nel cruscotto e in «Le mie prenotazioni» c'è un invito che si può chiudere.
+- L'app installata si apre sul cruscotto per la gestione, su «Le mie prenotazioni» per gli altri utenti e sulla home per chi non ha fatto l'accesso.
+
+### Correzioni
+
+- App su iPhone e iPad: aprendo un PDF, una ricevuta o un export non si resta più bloccati sul file; una finestra permette di condividerlo o salvarlo.
+
 ## v1.0.17 — 2026-12-30
 
 ### Correzioni

@@ -304,6 +304,17 @@ uso offline**: serve la rete. Icone dichiarate tramite
 `{% static %}` con `ManifestStaticFilesStorage`, per evitare il problema della cache delle icone
 su iOS già incontrato in altri progetti.
 
+Dal 30/12/2026 (richiesta di Andrea, come in `segreteria-hirpinia`):
+
+- **la può installare chiunque**, anche solo per le pagine pubbliche: voce «Installa l'app» nel menu
+  del telefono, nel piè di pagina e nel menu della gestione; invito richiudibile (30 giorni) nel
+  cruscotto e in «Le mie prenotazioni». Dove il browser non apre la sua finestra si mostrano i
+  passaggi. Voce e invito compaiono solo se l'installazione è possibile e mai dentro l'app;
+- **avvio** (`/?pwa=1`, da non cambiare: identifica le app già installate): gestione al cruscotto,
+  gli altri utenti alle loro prenotazioni, chi non ha fatto l'accesso alla home;
+- **file nell'app su iPhone e iPad** (PDF, ricevute, export, documenti del sito): si scaricano in
+  memoria e si offrono con «Condividi o salva», perché aperti a tutto schermo bloccano l'app.
+
 ### D-23 — Import da SuperSaaS
 Comando CLI una tantum in fase di installazione (§7). SuperSaaS viene poi dismesso: nessuna
 sincronizzazione, nessun funzionamento in parallelo.
