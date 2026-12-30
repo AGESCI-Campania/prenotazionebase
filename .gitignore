@@ -30,6 +30,9 @@ htmlcov/
 *.xlsx
 !fixtures/*.csv
 
+# Appunti privati
+/note/
+
 # IDE / sistema
 .idea/
 *.iml

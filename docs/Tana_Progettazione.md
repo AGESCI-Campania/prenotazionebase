@@ -483,7 +483,7 @@ Decisa il 17/11/2026 (non complicare la vita a chi prenota).
 
 ## 3. Modello dati
 
-Nomi di dominio in italiano, codice in inglese (convenzione dei progetti). Importi in
+Nomi di dominio in italiano, identificatori tecnici in inglese (linee guida § 4). Importi in
 **centesimi interi**. Date senza orario per i soggiorni (gli orari standard sono configurazione).
 
 | Entità | Campi principali | Note |
@@ -834,7 +834,7 @@ README. Tana ne riprende struttura, nomi delle funzioni e comportamento; le diff
 | Ingresso | servizio `nginx` (solo HTTP) su rete esterna `agesci-proxy`, alias `tana-nginx:80`; nessuna porta pubblicata, nessuna porta di debug (come Plancia) |
 | Variabili | `.env` da `.env.template`, `chmod 600`, mai nel repo |
 | Avvio al boot | unit `prenotazionebase.service` (`docker compose up -d --wait`, dopo `agesci-campania-web-frontend.service`) + `restart: unless-stopped` su tutti i servizi |
-| Backup | `scripts/backup.sh` ogni notte (timer `prenotazionebase-backup.timer`, 02:30 + ritardo casuale) in `backups/` |
+| Backup | `scripts/backup.sh` ogni notte (timer `prenotazionebase-backup.timer`, 03:00 + ritardo casuale fino a 5 minuti) in `backups/` |
 | Aggiornamento dal web (P-20) | `prenotazionebase-aggiorna.path` → `scripts/esegui-aggiornamento.sh` |
 
 **Servizi del compose**
@@ -885,11 +885,11 @@ committato)
 
 | File | Contenuto |
 | --- | --- |
-| `_comune.sh` | **copia identica** di quello del frontend (rete, `.env`, `controlla_var_nuove`, `richiedi_albero_pulito`, `come_root`, `installa_servizio_systemd`, `attendi_salute`): non si modifica, si riallinea copiandolo |
-| `_tana.sh` | funzioni di Tana, come `_plancia.sh`: `SERVIZI_SALUTE=(db web scheduler nginx)`, `APP_UID`/`APP_GID`, `manage`, `installa_backup_systemd`, `installa_aggiornamenti_systemd` (P-20), `costruisci_immagini`, `conserva_immagini`/`ripristina_immagini` (tag `precedente` di `tana:locale`), `servizi_sani`, `credenziali_mancanti` |
+| `_comune.sh` | **copia identica** di quello del frontend (rete, `.env`, `controlla_var_nuove`, `richiedi_albero_pulito`, `come_root`, `installa_servizio_systemd`, `installa_timer_systemd`, `attendi_salute`): non si modifica, si riallinea copiandolo; la CI controlla che sia identico |
+| `_tana.sh` | funzioni di Tana, come `_plancia.sh`: `SERVIZI_SALUTE=(db web scheduler nginx)`, `APP_UID`/`APP_GID`, `manage`, `installa_backup_systemd` (richiama `installa_timer_systemd` di `_comune.sh`), `installa_aggiornamenti_systemd` (P-20), `costruisci_immagini`, `conserva_immagini`/`ripristina_immagini` (tag `precedente` di `tana:locale`), `servizi_sani`, `credenziali_mancanti` |
 | `installa.sh` | prerequisiti (`docker`, `git`, `openssl`, rete `agesci-proxy`); `.env` da `.env.template` solo se manca, segreti con `openssl rand`, `chmod 600`; controllo variabili obbligatorie; avviso se il repo non è su un tag `vX.Y.Z`; cartelle `logs`, `backups`, `aggiornamenti/log`; build, `up -d`, attesa `healthy`; `Site` Django; **dati iniziali** idempotenti (`manage.py dati_iniziali`: aree, strutture, categorie, listini 2022/2023, configurazione, albero delle pagine Wagtail); **superutente di emergenza** con email da `TANA_ADMIN_EMAIL` o domanda, password generata e mostrata una sola volta, MFA al primo accesso; unit systemd; riepilogo dei **passi manuali** (DNS, blocco Caddy, credenziali Sestante, `ADMIN_EMAILS`, import SuperSaaS) |
 | `aggiorna.sh` | come Plancia 3.0: si esegue da una copia temporanea (il checkout lo sostituisce); `--si`, `--stato-file`, `--id`, `--log`; albero pulito; `git fetch --tags`; versione = argomento o ultimo tag; novità da `CHANGELOG.md` tra installata e nuova; si ferma se la release chiede variabili nuove; **manutenzione** (`manage.py manutenzione attiva|disattiva|stato`); **backup del database** in `backups/` (ultimi 10); checkout del tag; build tenendo le immagini in uso come `precedente`; `up -d`; attesa `healthy`; unit systemd aggiornate. Se la release non risponde torna da solo alla precedente senza ricostruire; se le migrazioni erano già applicate resta in manutenzione e indica il backup da ripristinare |
-| `backup.sh` | archivio unico con dump del database, `.env`, media pubblici e **allegati privati**; scritto con nome nascosto e rinominato alla fine; rotazione a `BACKUP_GIORNI`; istruzioni di ripristino nel commento iniziale |
+| `backup.sh` | archivio unico `prenotazionebase-AAAAMMGG-HHMMSS.tar.gz` con dump del database, `.env`, versione di Tana, media pubblici e **allegati privati**; scritto con nome nascosto e rinominato alla fine; rotazione a `BACKUP_GIORNI` (14 se non impostata); istruzioni di ripristino nel commento iniziale |
 | `esegui-aggiornamento.sh` | (P-20) runner lanciato da `prenotazionebase-aggiorna.service`: lock, `richiesta.json` → `in-corso.json`, validazione, `aggiorna.sh --si`, stato in `aggiornamenti/stato.json` |
 
 - **Unit systemd** (tutte generate dagli script, mai scritte a mano; senza sudo stampano il comando
@@ -897,7 +897,8 @@ committato)
   `prenotazionebase.service` (da `installa_servizio_systemd prenotazionebase "$UNIT_PROXY"`),
   `prenotazionebase-backup.service` + `.timer`, e con P-20 `prenotazionebase-aggiorna.service` + `.path`.
 - **Deroga al § 3 della guida** (detached HEAD sul tag invece di `git pull --ff-only`): è la stessa
-  di Plancia 3.0, già proposta ad Andrea per il testo di `INTEGRAZIONE.md`.
+  di Plancia 3.0. Il 30/12/2026 Andrea ha deciso di mantenerla e di proporre la modifica del § 3 di
+  `INTEGRAZIONE.md`; fino ad allora resta annotata nel `CLAUDE.md`.
 - L'import da SuperSaaS (§7) resta un comando separato, lanciato a mano dopo `installa.sh`.
 - In locale i task di `mise.toml` rilevano il motore (`docker` o `podman`) con la variabile
   `COMPOSE`; gli script del server usano `docker compose` v2.
@@ -1032,7 +1033,11 @@ dell'amministratore del server), V-18 (il Google Site non si mantiene: si spegne
 - **Ogni decisione discrezionale** con "deciso da" e motivazione (P-03).
 - **Dati minimi** (D-18): nessun dato sui ragazzi; info interne solo ai confermati.
 - **Import**: nessuna scrittura senza `--apply`; nessuna riga scartata in silenzio.
-- **Testi utente** in italiano, codice e commenti in inglese.
+- **Lingua** (linee guida § 4): testi utente, nomi di dominio, commenti e docstring in italiano; in
+  inglese solo gli identificatori tecnici generici.
+- **Linee guida comuni** delle piattaforme AGESCI Campania: versione seguita e deroghe nel `CLAUDE.md`.
+- **Pagine d'errore** (403, 404, 500, CSRF, manutenzione) statiche e autonome: niente
+  `{% extends %}`, niente database, CSS inline.
 - **Integrazione** (`INTEGRAZIONE.md` del frontend, da rileggere prima di toccare compose, nginx,
   HTTP/HTTPS o script): solo `nginx` su `agesci-proxy` con alias `tana-nginx`; nessuna porta su
   `0.0.0.0`; nessun TLS; header di Caddy passati invariati; impostazioni proxy di Django;

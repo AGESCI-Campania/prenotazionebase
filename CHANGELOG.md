@@ -5,6 +5,22 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+### Novità
+
+- Pagine d'errore di Tana (pagina non trovata, accesso non consentito, errore del server, modulo scaduto) in italiano e con l'aspetto della base, al posto di quelle predefinite. Funzionano anche se il database è fermo.
+
+### Server
+
+- Backup notturno alle **03:00** (prima 02:30, lo stesso orario di Plancia), con il timer comune del frontend v1.1.0. **Dopo l'aggiornamento serve una volta un comando dell'amministratore**: vedi `docs/installazione.md`, «Passaggio dalla v1.0.15 o precedenti».
+- Gli archivi del backup si chiamano `prenotazionebase-AAAAMMGG-HHMMSS.tar.gz` e contengono il file `versione`. I vecchi `tana-…` si cancellano da soli alla scadenza.
+- `BACKUP_DIR` e `BACKUP_GIORNI` sono facoltative e commentate in `.env.template`; chi le ha già in `.env` non deve fare niente.
+- `scripts/aggiorna.sh` usa le funzioni della versione nuova subito dopo averla scaricata.
+- `scripts/_comune.sh` riallineato al frontend v1.1.0 (messaggio chiaro se l'utente non può usare Docker); la CI controlla che resti identico.
+
+### Documentazione
+
+- Tana dichiara la conformità alle linee guida comuni v1.1, con la deroga su `aggiorna.sh`.
+
 ## v1.0.15 — 2026-11-25
 
 ### Correzioni

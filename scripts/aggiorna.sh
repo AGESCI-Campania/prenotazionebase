@@ -203,6 +203,10 @@ MIGRAZIONI_PRIMA="$(migrazioni)"
 # --- La versione nuova ---------------------------------------------------------------------------
 stato download "Passo al codice della $VERSIONE" 35
 git -c advice.detachedHead=false checkout --quiet "$VERSIONE"
+# Le funzioni caricate all'avvio sono della versione precedente: da qui valgono quelle nuove
+# (es. unit systemd cambiate dalla release)
+source scripts/_comune.sh
+source scripts/_tana.sh
 stato build "Costruzione delle immagini (qualche minuto)" 45
 conserva_immagini
 if ! costruisci_immagini --pull; then

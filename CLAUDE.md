@@ -3,6 +3,22 @@
 Guida per Claude Code nello sviluppo di **Tana** (repo `AGESCI-Campania/prenotazionebase`,
 pacchetto `tana`). Leggila per intero prima di scrivere codice.
 
+## Linee guida comuni
+Questo progetto segue le linee guida delle piattaforme AGESCI Campania. Leggerle **per intero**
+prima di toccare struttura, stack, autenticazione, deploy o rilascio (versione sempre aggiornata):
+<https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
+
+- **Linee guida: v1.1** — se la versione pubblicata è più recente, leggere le «Azioni per i
+  progetti» nel suo `CHANGELOG.md` e segnalarle ad Andrea; non applicarle senza conferma.
+- **Archetipo**: A, Django con interfaccia server-rendered e tema AGESCI (§ 5.3).
+- Contratti vincolanti: frontend e SSO (link in «Server e deploy»), interfaccia (`llms.txt` del
+  tema, link in «Stack»).
+
+### Deroghe alle linee guida
+| § | Cosa si fa invece | Perché | Decisione | Approvata da |
+|---|---|---|---|---|
+| 10 (contratto del frontend, § 3) | `aggiorna.sh` passa al tag dell'ultima release (detached HEAD) invece di `git pull --ff-only` | sul server solo versioni pubblicate, ritorno automatico alla precedente | specifica § 9.1; in attesa della modifica del contratto, testo consegnato ad Andrea | Andrea, 30/12/2026 |
+
 ## Cos'è Tana
 Piattaforma di prenotazione e sito della **Base Scout «Gianni Sabatino»** di Aiello del Sabato
 (AV), Regione AGESCI Campania. Sostituisce i due calendari SuperSaaS (accantonamento, campo tende)
@@ -20,9 +36,9 @@ importi o versioni. Le modifiche alla specifica le approva Andrea.
 - Versioni di librerie e immagini: solo quelle verificate (uv.lock, registry), mai a memoria.
 - Davanti a un ostacolo (permessi, strumenti che falliscono, informazioni mancanti) fermati e
   riferisci: niente scorciatoie autonome, niente dati finti o risultati scritti a mano.
-- Testi per l'utente in **italiano**; codice, identificatori generici e commenti tecnici in
-  **inglese**, nomi di dominio in italiano (es. `Prenotazione`, `VersioneListino`). Docstring brevi
-  in italiano per le parti di dominio. Nell'interfaccia niente codici di decisione (D-xx).
+- Testi per l'utente, nomi di dominio (es. `Prenotazione`, `VersioneListino`), commenti e docstring
+  (brevi) in **italiano**; in inglese solo gli identificatori tecnici generici. Nell'interfaccia
+  niente sigle interne né codici di decisione (D-xx).
 
 ## Stato e fasi
 | Fase | Contenuto | Stato |
@@ -93,7 +109,9 @@ tana/sito/         Wagtail: HomePage, PaginaContenuto, PaginaStrutture, PaginaRe
                    pubblicazione), PaginaRiservata; blocchi P-16; inizializza.py + contenuti_iniziali.py
 tana/aggiornamenti/ aggiornamento dal web (P-20): release GitHub, richiesta.json ↔ stato.json
 tana/core/pdf.py   WeasyPrint (import pigro); documenti delle prenotazioni in tana/prenotazioni/documenti.py
-templates/         base.html (estende agesci_theme/base.html), core/manutenzione.html (statica)
+templates/         base.html (estende agesci_theme/base.html); statiche e autonome (niente extends, tag o
+                   database): core/manutenzione.html, 403.html, 403_csrf.html, 404.html, 500.html
+                   (viste in tana/core/errori.py, senza context processor)
 static/tana/       css/tana.css (palette), img/logo/*.svg (loghi della base, non ridisegnarli)
 deploy/            entrypoint.sh, nginx/ (Dockerfile + template dell'nginx interno)
 scripts/           installa.sh, aggiorna.sh, backup.sh, _comune.sh (copia), _tana.sh
@@ -159,11 +177,13 @@ In sintesi:
 - Variabile nuova → in `.env.template` (vuota o con default, con commento) nello stesso commit:
   `aggiorna.sh` si ferma finché non è in `.env`.
 - `scripts/_comune.sh` è una **copia identica** di quello del frontend: non modificarlo, riallinearlo
-  copiandolo. Le funzioni di Tana stanno in `_tana.sh`. Bash `set -euo pipefail`, messaggi in
-  italiano, `shellcheck -x` pulito, bit eseguibile committato.
+  copiandolo (la CI controlla che sia identico). Le funzioni di Tana stanno in `_tana.sh`. Bash
+  `set -euo pipefail`, messaggi in italiano, `shellcheck -x` pulito, bit eseguibile committato.
 - Unit systemd generate dagli script (mai scritte a mano): `prenotazionebase.service`,
   `prenotazionebase-backup.service/.timer`, `prenotazionebase-aggiorna.path/.service`
-  (aggiornamento dal web, P-20). Senza sudo gli script stampano il comando per l'amministratore.
+  (aggiornamento dal web, P-20). Il timer del backup (03:00, orario nel registro del contratto § 6)
+  passa da `installa_timer_systemd` di `_comune.sh`. Senza sudo gli script stampano il comando per
+  l'amministratore.
 - **Non modificare** i repo `agesci-campania-web-frontend` e `sestante` senza una richiesta esplicita
   di Andrea: prepara i contenuti e consegnali. Già fatto su sua richiesta (17/11/2026):
   `caddy/sites/tana.caddy` + registro in `INTEGRAZIONE.md` (frontend), `blueprints/provider-tana.yaml`

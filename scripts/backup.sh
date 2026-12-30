@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Backup completo di Tana in un unico archivio: dump del database, .env (contiene
 # DJANGO_SECRET_KEY e le credenziali di Sestante), media pubblici di Wagtail e allegati privati
-# (ricevute). Eseguito ogni notte dal timer systemd prenotazionebase-backup.timer; si può
-# lanciare anche a mano. Modello: scripts/backup.sh di Plancia 3.0.
+# (ricevute), più il file "versione" con la versione di Tana. Eseguito ogni notte dal timer systemd
+# prenotazionebase-backup.timer; si può lanciare anche a mano. Regole: § 3 del contratto del
+# frontend. Modello: scripts/backup.sh di Plancia 3.0.
 #
 # Ripristino. Su un server nuovo copiare prima env dell'archivio in .env (chmod 600) e poi
 # lanciare scripts/installa.sh: così il database nasce con la stessa POSTGRES_PASSWORD.
@@ -31,8 +32,7 @@ giorni="$(leggi_var BACKUP_GIORNI)"; giorni="${giorni:-14}"
 umask 027
 mkdir -p "$dest"
 
-versione="$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml | head -n 1)"
-nome="tana-$(date +%Y%m%d-%H%M%S)-${versione}.tar.gz"
+nome="prenotazionebase-$(date +%Y%m%d-%H%M%S).tar.gz"
 lavoro="$(mktemp -d)"
 trap 'rm -rf "$lavoro"' EXIT
 
@@ -41,6 +41,8 @@ info "Dump del database."
 docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > "$lavoro/database.sql"
 [[ -s "$lavoro/database.sql" ]] || errore "Dump del database vuoto."
 cp .env "$lavoro/env"
+# Versione di Tana che ha prodotto il dump: al ripristino serve la stessa, o una successiva
+sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml | head -n 1 > "$lavoro/versione"
 
 info "Archivio i media pubblici e gli allegati privati."
 docker compose exec -T web tar -C /app -cf - media > "$lavoro/media.tar"
@@ -49,11 +51,14 @@ docker compose exec -T web tar -C /app -cf - privati > "$lavoro/privati.tar"
 info "Creo l'archivio $dest/$nome"
 # Scritto con un nome nascosto e rinominato alla fine: chi sincronizza la cartella non vede
 # mai un archivio a metà (escludere i file che iniziano con "." dalla sincronizzazione)
-tar -czf "$dest/.$nome.parziale" -C "$lavoro" database.sql env media.tar privati.tar
+tar -czf "$dest/.$nome.parziale" -C "$lavoro" database.sql env versione media.tar privati.tar
 mv "$dest/.$nome.parziale" "$dest/$nome"
 
-# Rotazione: solo gli archivi di questo script, non quelli di aggiorna.sh
-find "$dest" -maxdepth 1 -name 'tana-2*.tar.gz' -mtime "+$giorni" -delete
-find "$dest" -maxdepth 1 -name '.tana-*.parziale' -mmin +120 -delete
+# Rotazione: solo gli archivi di questo script, non quelli di aggiorna.sh (tana-db-*.sql.gz).
+# tana-2*: nome usato fino alla v1.0.15
+find "$dest" -maxdepth 1 \( -name 'prenotazionebase-2*.tar.gz' -o -name 'tana-2*.tar.gz' \) \
+	-mtime "+$giorni" -delete
+find "$dest" -maxdepth 1 \( -name '.prenotazionebase-*.parziale' -o -name '.tana-*.parziale' \) \
+	-mmin +120 -delete
 
 info "Backup completato: $dest/$nome ($(du -h "$dest/$nome" | cut -f1))."

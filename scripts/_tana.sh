@@ -17,67 +17,11 @@ manage() {
 	docker compose exec -T web uv run python manage.py "$@"
 }
 
-# Installa (o aggiorna) il backup notturno: prenotazionebase-backup.service esegue scripts/backup.sh
-# come proprietario del repo (es. agesci), prenotazionebase-backup.timer lo lancia ogni notte.
-# Persistent=true: se il server era spento all'ora prevista, il backup parte all'avvio.
-# Idempotente; senza sudo stampa il comando per l'amministratore, come installa_servizio_systemd.
+# Installa (o aggiorna) il backup notturno con la funzione comune del frontend. Orario annotato nel
+# registro del contratto (INTEGRAZIONE.md § 6): diverso da quello degli altri progetti.
 installa_backup_systemd() {
-	local dir utente docker_bin cartella="/etc/systemd/system" tmp nome
-	if ! command -v systemctl >/dev/null 2>&1 || [[ ! -d /run/systemd/system ]]; then
-		avviso "systemd non disponibile: salto l'installazione del backup notturno."
-		return 0
-	fi
-	dir="$(pwd -P)"
-	utente="$(stat -c %U "$dir")"
-	docker_bin="$(command -v docker)"
-	tmp="$(mktemp -d)"
-	cat > "$tmp/prenotazionebase-backup.service" <<UNIT
-# Generato da scripts/installa.sh / aggiorna.sh di ${dir} — non modificare a mano.
-[Unit]
-Description=AGESCI Campania - backup di Tana (prenotazionebase)
-Wants=docker.service
-After=docker.service prenotazionebase.service
-
-[Service]
-Type=oneshot
-User=${utente}
-WorkingDirectory=${dir}
-Environment=PATH=$(dirname "$docker_bin"):/usr/local/bin:/usr/bin:/bin
-ExecStart=${dir}/scripts/backup.sh
-UNIT
-	cat > "$tmp/prenotazionebase-backup.timer" <<UNIT
-# Generato da scripts/installa.sh / aggiorna.sh di ${dir} — non modificare a mano.
-[Unit]
-Description=AGESCI Campania - backup notturno di Tana (prenotazionebase)
-
-[Timer]
-OnCalendar=*-*-* 02:30
-RandomizedDelaySec=15min
-Persistent=true
-
-[Install]
-WantedBy=timers.target
-UNIT
-	if cmp -s "$tmp/prenotazionebase-backup.service" "$cartella/prenotazionebase-backup.service" \
-		&& cmp -s "$tmp/prenotazionebase-backup.timer" "$cartella/prenotazionebase-backup.timer" \
-		&& systemctl is-enabled --quiet prenotazionebase-backup.timer 2>/dev/null; then
-		rm -rf "$tmp"
-		info "Backup notturno (prenotazionebase-backup.timer) già installato e aggiornato."
-		return 0
-	fi
-	if (( EUID != 0 )) && ! sudo -n true 2>/dev/null; then
-		rm -rf "$tmp"
-		avviso "Il backup notturno (prenotazionebase-backup.timer) va installato o aggiornato da un amministratore:"
-		avviso "  sudo bash -c 'cd ${dir} && source scripts/_comune.sh && source scripts/_tana.sh && installa_backup_systemd'"
-		return 0
-	fi
-	info "Installo il backup notturno (prenotazionebase-backup.timer)."
-	for nome in prenotazionebase-backup.service prenotazionebase-backup.timer; do
-		come_root install -m 644 "$tmp/$nome" "$cartella/$nome"
-	done
-	rm -rf "$tmp"
-	come_root systemctl daemon-reload
-	come_root systemctl enable --now --quiet prenotazionebase-backup.timer
+	installa_timer_systemd prenotazionebase-backup "backup di Tana" "*-*-* 03:00" \
+		scripts/backup.sh prenotazionebase.service
 }
 
 # Costruisce le immagini una alla volta (Django, poi nginx): in parallelo il picco di memoria

@@ -24,7 +24,7 @@ Stesso modello di installazione di Plancia 3.0.
 | Servizi | `web` (Django + gunicorn), `scheduler` (scadenze automatiche), `nginx`, `db` (PostgreSQL 18) |
 | Variabili | `/opt/prenotazionebase/.env` (da `.env.template`, `chmod 600`) |
 | Avvio al boot | unit `prenotazionebase.service` dopo `agesci-campania-web-frontend.service` |
-| Backup | ogni notte alle 02:30 (`prenotazionebase-backup.timer`) in `/opt/prenotazionebase/backups` |
+| Backup | ogni notte alle 03:00 (`prenotazionebase-backup.timer`) in `/opt/prenotazionebase/backups` |
 | Versione | sempre una release (tag `vX.Y.Z`), aggiornata solo con `scripts/aggiorna.sh` |
 
 ## 1. Prerequisiti
@@ -125,7 +125,7 @@ Nel repo `agesci-campania-web-frontend` aggiungere `caddy/sites/tana.caddy`:
 }
 ```
 
-e la riga del registro progetti in `docs/INTEGRAZIONE.md` (`Tana | <TANA_HOST> | tana-nginx:80 | —`);
+e la riga del registro progetti in `docs/INTEGRAZIONE.md` (`Tana | <TANA_HOST> | tana-nginx:80 | — | 03:00`);
 commit, push, poi sul server `/opt/agesci-campania-web-frontend/scripts/aggiorna.sh`. Verifica:
 
 ```bash
@@ -284,6 +284,19 @@ gestione) e toglie la manutenzione.
 - Se nel frattempo il database era già stato migrato **resta in manutenzione** e indica il backup da
   ripristinare (vedi sotto).
 
+#### Passaggio dalla v1.0.15 o precedenti: timer del backup
+
+Dopo questa release il backup notturno passa dalle 02:30 alle 03:00. **Solo per questo passaggio**
+`aggiorna.sh` usa ancora le funzioni della versione vecchia e non segnala che il timer è cambiato:
+ad aggiornamento finito un amministratore lancia una volta
+
+```bash
+sudo bash -c 'cd /opt/prenotazionebase && source scripts/_comune.sh && source scripts/_tana.sh && installa_backup_systemd'
+systemctl list-timers prenotazionebase-backup.timer      # prossima esecuzione alle 03:00 circa
+```
+
+Dalle release successive `aggiorna.sh` usa subito le funzioni della versione nuova.
+
 #### Aggiornamento non riuscito con il database cambiato
 
 `aggiorna.sh` ha già rimesso il codice e le immagini della versione precedente, fermato `web` e
@@ -323,8 +336,13 @@ Verifica dopo l'installazione: `systemctl status prenotazionebase-aggiorna.path`
 
 ### Backup e ripristino
 
-Archivio notturno `backups/tana-AAAAMMGG-hhmmss-<versione>.tar.gz` con `database.sql`, `env`,
-`media.tar`, `privati.tar`; conservato `BACKUP_GIORNI` giorni. A mano: `scripts/backup.sh`.
+Archivio notturno (03:00, con un ritardo casuale fino a 5 minuti)
+`backups/prenotazionebase-AAAAMMGG-HHMMSS.tar.gz` con `database.sql`, `env`, `versione` (la versione
+di Tana che ha fatto il backup), `media.tar`, `privati.tar`. A mano: `scripts/backup.sh`.
+Cartella e giorni di conservazione si cambiano in `.env` con `BACKUP_DIR` e `BACKUP_GIORNI`
+(facoltative: senza, `backups/` e 14 giorni).
+Fino alla v1.0.15 gli archivi si chiamavano `tana-AAAAMMGG-hhmmss-<versione>.tar.gz`: quelli rimasti
+si cancellano da soli alla scadenza. Chi li copia altrove filtrando per nome deve aggiornare il filtro.
 La copia fuori dal server della cartella `backups/` è a cura dell'amministratore del server.
 
 Ripristino (le istruzioni complete sono anche in testa a `scripts/backup.sh`):

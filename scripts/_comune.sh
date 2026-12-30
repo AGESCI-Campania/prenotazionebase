@@ -1,4 +1,4 @@
-# Funzioni condivise da installa.sh e aggiorna.sh — non eseguire direttamente.
+# Funzioni condivise dagli script del server (installa, aggiorna, backup) — non eseguire direttamente.
 # shellcheck shell=bash
 
 # shellcheck disable=SC2034  # usate dagli script che includono questo file
@@ -16,6 +16,15 @@ richiedi_comandi() {
 		command -v "$cmd" >/dev/null 2>&1 || errore "Comando richiesto non trovato: $cmd"
 	done
 	docker compose version >/dev/null 2>&1 || errore "Serve Docker Compose v2 (docker compose)"
+	# Prima di qualunque altro controllo: senza accesso al demone ogni comando docker fallisce
+	# e verrebbe scambiato per altro (es. «rete agesci-proxy mancante»)
+	local esito
+	if ! esito="$(docker info 2>&1 >/dev/null)"; then
+		if grep -qi 'permission denied' <<< "$esito"; then
+			errore "L'utente $(id -un) non può usare Docker: eseguire come l'utente delle app (es. sudo -iu agesci), che è nel gruppo docker."
+		fi
+		errore "Docker non risponde: controllare con systemctl status docker. ${esito}"
+	fi
 }
 
 # Valore di una variabile in .env (vuoto se assente)
@@ -124,6 +133,79 @@ EOF
 	rm -f "$tmp"
 	come_root systemctl daemon-reload
 	come_root systemctl enable --quiet "${nome}.service"
+}
+
+# Installa (o aggiorna) un'attività periodica: <nome>.service esegue uno script del repo come
+# proprietario del repo (es. agesci), <nome>.timer lo lancia secondo OnCalendar.
+# Persistent=true: se il server era spento all'ora prevista, parte all'avvio successivo.
+# Idempotente; senza sudo stampa il comando per l'amministratore, come installa_servizio_systemd.
+#
+# Uso:  installa_timer_systemd <nome> <descrizione> <OnCalendar> <script relativo al repo> [unit-dopo.service ...]
+#       es. installa_timer_systemd plancia-backup "backup di Plancia" "*-*-* 03:00" \
+#               scripts/backup.sh plancia.service
+installa_timer_systemd() {
+	local nome="$1" descrizione="$2" quando="$3" script="$4"
+	local dir utente docker_bin cartella="/etc/systemd/system" tmp f dopo="" comando
+	local apice="'" apice_protetto="'\\''"
+	if ! command -v systemctl >/dev/null 2>&1 || [[ ! -d /run/systemd/system ]]; then
+		avviso "systemd non disponibile: salto l'installazione di ${nome}.timer."
+		return 0
+	fi
+	(( $# > 4 )) && dopo=" ${*:5}"
+	dir="$(pwd -P)"
+	utente="$(stat -c %U "$dir")"
+	docker_bin="$(command -v docker)"
+	tmp="$(mktemp -d)"
+	cat > "$tmp/${nome}.service" <<EOF
+# Generato da scripts/installa.sh / aggiorna.sh di ${dir} — non modificare a mano.
+[Unit]
+Description=AGESCI Campania - ${descrizione}
+Wants=docker.service
+After=docker.service${dopo}
+
+[Service]
+Type=oneshot
+User=${utente}
+WorkingDirectory=${dir}
+Environment=PATH=$(dirname "$docker_bin"):/usr/local/bin:/usr/bin:/bin
+ExecStart=${dir}/${script}
+EOF
+	cat > "$tmp/${nome}.timer" <<EOF
+# Generato da scripts/installa.sh / aggiorna.sh di ${dir} — non modificare a mano.
+[Unit]
+Description=AGESCI Campania - ${descrizione} (pianificazione)
+
+[Timer]
+OnCalendar=${quando}
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+	if cmp -s "$tmp/${nome}.service" "$cartella/${nome}.service" \
+		&& cmp -s "$tmp/${nome}.timer" "$cartella/${nome}.timer" \
+		&& systemctl is-enabled --quiet "${nome}.timer" 2>/dev/null; then
+		rm -rf "$tmp"
+		info "${nome}.timer già installato e aggiornato."
+		return 0
+	fi
+	if (( EUID != 0 )) && ! sudo -n true 2>/dev/null; then
+		rm -rf "$tmp"
+		# Argomenti protetti con %q (spazi, asterischi), poi l'intero comando tra apici per bash -c
+		printf -v comando ' %q' "$@"
+		printf -v comando 'cd %q && source scripts/_comune.sh && installa_timer_systemd%s' "$dir" "$comando"
+		avviso "${nome}.timer (${descrizione}) va installato o aggiornato da un amministratore:"
+		avviso "  sudo bash -c '${comando//"$apice"/"$apice_protetto"}'"
+		return 0
+	fi
+	info "Installo ${nome}.timer (${descrizione})."
+	for f in "${nome}.service" "${nome}.timer"; do
+		come_root install -m 644 "$tmp/$f" "$cartella/$f"
+	done
+	rm -rf "$tmp"
+	come_root systemctl daemon-reload
+	come_root systemctl enable --now --quiet "${nome}.timer"
 }
 
 # Attende che tutti i servizi indicati siano "healthy" (timeout in secondi)
