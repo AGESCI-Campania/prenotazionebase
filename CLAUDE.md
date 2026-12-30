@@ -210,3 +210,7 @@ rigenerano le schermate (dati inventati, database di test):
 - Non aggiungere porte pubblicate, TLS o `$scheme` nell'nginx interno.
 - Non modificare `scripts/_comune.sh`; i repo del frontend o di Sestante solo su richiesta esplicita.
 - Non committare `.env`, CSV o Excel con dati reali.
+
+## Private data
+These paths hold private data. Never `git add -f` them, never commit them,
+never upload or paste their content anywhere: `.env.dev`, `note/`, `.idea/`.

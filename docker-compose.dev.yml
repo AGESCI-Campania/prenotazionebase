@@ -9,7 +9,7 @@ services:
       POSTGRES_USER: tana
       POSTGRES_PASSWORD: tana
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${TANA_DB_PORT:-5432}:5432"
     volumes:
       - tana_dev_db:/var/lib/postgresql
     healthcheck:
