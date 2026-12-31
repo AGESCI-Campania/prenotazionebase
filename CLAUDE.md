@@ -8,7 +8,7 @@ Questo progetto segue le linee guida delle piattaforme AGESCI Campania. Leggerle
 prima di toccare struttura, stack, autenticazione, deploy o rilascio (versione sempre aggiornata):
 <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
 
-- **Linee guida: v1.1** — se la versione pubblicata è più recente, leggere le «Azioni per i
+- **Linee guida: v1.2** — se la versione pubblicata è più recente, leggere le «Azioni per i
   progetti» nel suo `CHANGELOG.md` e segnalarle ad Andrea; non applicarle senza conferma.
 - **Archetipo**: A, Django con interfaccia server-rendered e tema AGESCI (§ 5.3).
 - Contratti vincolanti: frontend e SSO (link in «Server e deploy»), interfaccia (`llms.txt` del
@@ -39,6 +39,12 @@ importi o versioni. Le modifiche alla specifica le approva Andrea.
 - Testi per l'utente, nomi di dominio (es. `Prenotazione`, `VersioneListino`), commenti e docstring
   (brevi) in **italiano**; in inglese solo gli identificatori tecnici generici. Nell'interfaccia
   niente sigle interne né codici di decisione (D-xx).
+
+## Segnalazioni
+- Le issue si aprono con `gh issue create --project "Segnalazioni AGESCI Campania"` e un'etichetta tra
+  `bug`, `richiesta` e `sicurezza`.
+- I repo sono pubblici: **mai dati personali** nelle issue. Le **vulnerabilità** si segnalano solo in
+  privato dalla scheda Security, mai con una issue.
 
 ## Stato e fasi
 | Fase | Contenuto | Stato |
