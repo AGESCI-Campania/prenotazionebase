@@ -10,6 +10,8 @@ Variabile nuova in `.env`, da aggiungere **prima** di aggiornare (anche vuota): 
 ### Novità
 
 - **Ruoli per Timone**: chi gestisce gli account regionali può vedere in Timone chi ha quali ruoli di gestione in Tana, in sola lettura. Nessun dato sulle prenotazioni. Resta spento finché non si imposta il token, da attivare dopo la pubblicazione dell'informativa.
+- **Aggiornamenti con meno interruzione**: la nuova versione si prepara con Tana in funzione; la manutenzione dura solo il tempo del backup e dell'avvio. L'aggiornamento controlla prima lo spazio su disco. Vale dagli aggiornamenti successivi a questa release.
+- La bozza dell'informativa per le nuove installazioni è completa di basi giuridiche, fornitori, tempi e recapiti. Quella già creata sul sito non cambia.
 
 ## v1.0.19 — 2027-01-01
 

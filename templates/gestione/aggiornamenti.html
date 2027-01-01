@@ -38,7 +38,7 @@
   <div class="lg:col-5">
     <div class="card"><div class="card-body">
       <h2 class="fs-lg">Come funziona</h2>
-      <p class="small">L'aggiornamento lo esegue il server con <code>scripts/aggiorna.sh</code>: mette Tana in manutenzione, fa il backup del database, installa la nuova versione e, se non risponde, torna alla precedente. Questa pagina resta raggiungibile e mostra l'avanzamento.</p>
+      <p class="small">L'aggiornamento lo esegue il server con <code>scripts/aggiorna.sh</code>: prepara la nuova versione con Tana in funzione, poi la mette in manutenzione, fa il backup del database, avvia la nuova versione e, se non risponde, torna alla precedente. Questa pagina resta raggiungibile e mostra l'avanzamento.</p>
       <h2 class="fs-lg mt-5">Storico</h2>
       <ul class="list-unstyled small mb-0">{% for r in storico %}<li class="mb-3">{{ r.richiesta_il|date:"d/m/Y H:i" }} · {{ r.versione_partenza }} → {{ r.versione }} · {{ r.get_stato_display }} · {{ r.richiesta_da_email }}</li>{% empty %}<li class="fg-2">Nessuna richiesta.</li>{% endfor %}</ul>
     </div></div>

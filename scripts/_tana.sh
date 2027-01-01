@@ -33,7 +33,7 @@ costruisci_immagini() {
 	done
 }
 
-# Immagini costruite in locale (docker-compose.yml): prima di costruire la versione nuova si
+# Immagini costruite in locale (docker-compose.yml): prima di passare alla versione nuova si
 # tengono quelle in uso con il tag "precedente", così il ritorno indietro non deve ricostruire.
 IMMAGINI_LOCALI=(tana tana-nginx)
 conserva_immagini() {
@@ -42,6 +42,36 @@ conserva_immagini() {
 		if docker image inspect "$img:locale" >/dev/null 2>&1; then
 			docker image tag "$img:locale" "$img:precedente"
 		fi
+	done
+}
+# Costruisce le immagini della versione nuova da una cartella a parte ($1: il suo codice, con .env),
+# con il tag "nuova": quelle in uso (tag "locale") non cambiano, quindi un riavvio del server nel
+# frattempo fa ripartire la versione di prima. Poi scarica le immagini esterne.
+costruisci_immagini_nuove() {
+	local codice="$1" servizio
+	local override="$codice/../immagini-nuove.yml"
+	local compose=(docker compose --project-directory "$codice" -f "$codice/docker-compose.yml" -f "$override")
+	printf 'services:\n  web:\n    image: tana:nuova\n  nginx:\n    image: tana-nginx:nuova\n' > "$override"
+	for servizio in web nginx; do
+		"${compose[@]}" build --pull "$servizio" || return 1
+	done
+	"${compose[@]}" pull --ignore-buildable --quiet \
+		|| avviso "Pull delle immagini esterne non riuscito: uso quelle presenti."
+}
+# Le immagini nuove prendono il posto di quelle in uso (prima: conserva_immagini)
+attiva_immagini_nuove() {
+	local img
+	for img in "${IMMAGINI_LOCALI[@]}"; do
+		docker image inspect "$img:nuova" >/dev/null 2>&1 || return 1
+	done
+	for img in "${IMMAGINI_LOCALI[@]}"; do
+		docker image tag "$img:nuova" "$img:locale" || return 1
+	done
+}
+togli_immagini_nuove() {
+	local img
+	for img in "${IMMAGINI_LOCALI[@]}"; do
+		docker image rm "$img:nuova" >/dev/null 2>&1 || true
 	done
 }
 ripristina_immagini() {

@@ -285,11 +285,19 @@ cd /opt/prenotazionebase && scripts/aggiorna.sh v0.2.0     # una release precisa
 ```
 
 Rifiuta di partire con modifiche locali, mostra le novità del `CHANGELOG.md`, si ferma se la release
-chiede variabili nuove in `.env` (aggiungerle seguendo i commenti di `.env.template`), mette Tana in
-manutenzione, fa il backup del database in `backups/` (ultimi 10), costruisce le immagini tenendo
-quelle in uso come "precedenti", riavvia e attende `healthy`, poi lancia `manage.py dati_iniziali`
-(crea solo i dati nuovi della release, es. gruppi e permessi, senza toccare quelli modificati dalla
-gestione) e toglie la manutenzione.
+chiede variabili nuove in `.env` (aggiungerle seguendo i commenti di `.env.template`) o se manca lo
+spazio su disco. Poi:
+
+1. **con Tana in funzione** costruisce le immagini nuove in una cartella temporanea; codice e immagini
+   in uso non cambiano, quindi un riavvio del server fa ripartire la versione di prima;
+2. mette Tana in manutenzione e fa il backup del database in `backups/` (ultimi 10);
+3. passa a codice e immagini nuovi (quelle di prima restano come "precedenti"), avvia, attende
+   `healthy` e controlla che risponda la versione nuova;
+4. lancia `manage.py dati_iniziali` (crea solo i dati nuovi della release, es. gruppi e permessi, senza
+   toccare quelli modificati dalla gestione) e toglie la manutenzione.
+
+Durante la costruzione il server lavora di più e Tana può rallentare. Se qualcosa va storto prima del
+punto 3, Tana resta alla versione di prima e la manutenzione si toglie da sola.
 
 - Se la versione nuova non risponde **torna da sola** alla precedente.
 - Se nel frattempo il database era già stato migrato **resta in manutenzione** e indica il backup da
@@ -307,6 +315,25 @@ systemctl list-timers prenotazionebase-backup.timer      # prossima esecuzione a
 ```
 
 Dalle release successive `aggiorna.sh` usa subito le funzioni della versione nuova.
+
+#### Aggiornamento interrotto a metà
+
+Se il server si spegne durante il punto 3, resta il file `backups/passaggio-in-corso` (versioni e
+backup fatto) e `aggiorna.sh` rifiuta di ripartire. Si completa così, con la versione nuova indicata
+nel file:
+
+```bash
+sudo -iu agesci
+cd /opt/prenotazionebase && cat backups/passaggio-in-corso
+git checkout --force vX.Y.Z
+bash -c 'source scripts/_comune.sh && source scripts/_tana.sh && costruisci_immagini'
+docker compose up -d --wait
+docker compose exec web uv run python manage.py dati_iniziali
+docker compose exec web uv run python manage.py manutenzione disattiva
+rm backups/passaggio-in-corso
+```
+
+Se la versione nuova non parte, tornare alla precedente con il backup indicato, come qui sotto.
 
 #### Aggiornamento non riuscito con il database cambiato
 

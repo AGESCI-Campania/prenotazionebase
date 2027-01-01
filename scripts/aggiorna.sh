@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Aggiorna Tana a una release (tag vX.Y.Z) — stesso modello di Plancia 3.0:
-# novità dal CHANGELOG.md, controllo delle variabili nuove, manutenzione, backup del database,
-# checkout del tag, build delle immagini, avvio e attesa "healthy". Se la versione nuova non
-# parte si torna da soli alla precedente; se nel frattempo il database è stato migrato, si resta
-# in manutenzione e si indica il backup da ripristinare.
+# novità dal CHANGELOG.md, controllo delle variabili nuove e dello spazio, costruzione delle
+# immagini in una cartella a parte con Tana in funzione, poi manutenzione, backup del database,
+# passaggio a codice e immagini nuovi, avvio e attesa "healthy". Fino al backup codice e immagini
+# in uso non cambiano. Se la versione nuova non parte si torna da soli alla precedente; se nel
+# frattempo il database è stato migrato, si resta in manutenzione e si indica il backup.
 #
 # Uso:  scripts/aggiorna.sh                 # l'ultima release (tag vX.Y.Z più alto)
 #       scripts/aggiorna.sh v0.2.0          # una release precisa
@@ -26,7 +27,30 @@ if [[ -z "${TANA_RADICE:-}" ]]; then
 	cp "${BASH_SOURCE[0]}" "$copia"
 	TANA_RADICE="$RADICE" TANA_COPIA="$copia" exec bash "$copia" "$@"
 fi
-trap 'rm -f "${TANA_COPIA:-}"' EXIT
+CANTIERE=""                      # cartella temporanea con il codice della versione nuova
+GIA_IN_MANUTENZIONE=false
+MANUTENZIONE_DA_TOGLIERE=false   # true da quando la mette questo script fino al passaggio
+togli_manutenzione() {
+	MANUTENZIONE_DA_TOGLIERE=false
+	$GIA_IN_MANUTENZIONE && return 0
+	manage manutenzione disattiva >/dev/null \
+		|| avviso "Togli la manutenzione con: docker compose exec web uv run python manage.py manutenzione disattiva"
+}
+# Comunque finisca: via i file temporanei e, se la versione nuova non è ancora entrata in uso, via
+# anche la manutenzione (Tana è ancora quella di prima).
+# shellcheck disable=SC2329  # chiamata dal trap
+alla_fine() {
+	if $MANUTENZIONE_DA_TOGLIERE; then togli_manutenzione || true; fi
+	if [[ -n "$CANTIERE" ]]; then
+		togli_immagini_nuove
+		rm -rf "$CANTIERE"
+	fi
+	rm -f "${TANA_COPIA:-}"
+}
+trap alla_fine EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
 cd "$RADICE"
 source scripts/_comune.sh
 source scripts/_tana.sh
@@ -37,7 +61,7 @@ STATO_FILE=""
 ID_RICHIESTA="null"
 LOG_FILE=""
 
-uso() { sed -n '2,19p' "$RADICE/scripts/aggiorna.sh" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+uso() { sed -n '2,20p' "$RADICE/scripts/aggiorna.sh" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 while [[ $# -gt 0 ]]; do
 	case "$1" in
 		--si) CONFERMA=false; shift ;;
@@ -127,8 +151,52 @@ migrazioni() {
 		'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -c "select app, name from django_migrations order by 1, 2"'
 }
 
+# MB liberi sul disco di una cartella (niente se non si può leggere)
+liberi() { df -Pm "$1" 2>/dev/null | awk 'NR == 2 { print $4 }'; }
+# C'è spazio per il backup (il doppio dell'ultimo, più 300 MB) e per le immagini nuove?
+SPAZIO_IMMAGINI=2048
+MOTIVO_SPAZIO=""
+basta_lo_spazio() {
+	local ultimo servono=300 disco
+	ultimo="$(find backups -maxdepth 1 -name 'tana-db-*.sql.gz' 2>/dev/null | sort | tail -n 1)"
+	[[ -z "$ultimo" ]] || servono=$((servono + $(wc -c < "$ultimo") * 2 / 1048576))
+	disco="$(liberi .)"
+	if [[ -n "$disco" ]] && (( disco < servono )); then
+		MOTIVO_SPAZIO="per il backup servono $servono MB e ce ne sono $disco"
+		return 1
+	fi
+	disco="$(liberi "$(docker info --format '{{.DockerRootDir}}' 2>/dev/null || echo .)")"
+	if [[ -n "$disco" ]] && (( disco < SPAZIO_IMMAGINI )); then
+		MOTIVO_SPAZIO="per le immagini servono $SPAZIO_IMMAGINI MB e ce ne sono $disco"
+		return 1
+	fi
+}
+# Servizi con l'immagine cambiata ma ancora nel container di prima ($1: «servizio id» per riga):
+# risponderebbe la versione vecchia al posto della nuova.
+contenitori_vecchi() {
+	local servizio id img
+	while read -r servizio id; do
+		case "$servizio" in web|scheduler) img=tana ;; nginx) img=tana-nginx ;; *) continue ;; esac
+		[[ -n "$id" && "$(docker compose ps -q "$servizio" 2>/dev/null)" == "$id" ]] || continue
+		[[ "$(docker image inspect -f '{{.Id}}' "$img:locale" 2>/dev/null)" \
+			== "$(docker image inspect -f '{{.Id}}' "$img:precedente" 2>/dev/null)" ]] || echo "$servizio"
+	done <<<"$1"
+}
+contenitori() {
+	local servizio
+	for servizio in web scheduler nginx; do
+		echo "$servizio $(docker compose ps -q "$servizio" 2>/dev/null || true)"
+	done
+}
+# Presente solo dal passaggio alla versione nuova fino all'esito: se resta, l'aggiornamento si è
+# interrotto a metà (es. server spento) e non va né ripetuto né dato per riuscito.
+PASSAGGIO="backups/passaggio-in-corso"
+
 # --- Quale versione ----------------------------------------------------------------------------
 stato presa_in_carico "Controllo della versione richiesta" 5
+if [[ -e "$PASSAGGIO" ]]; then
+	fallisci "Un aggiornamento si è interrotto a metà ($(tr '\n' ' ' < "$PASSAGGIO")): completarlo come in docs/installazione.md, «Aggiornamento interrotto a metà»."
+fi
 richiedi_albero_pulito
 git fetch --tags --force --quiet || fallisci "Non riesco a scaricare le versioni da GitHub (git fetch)."
 if [[ -z "$VERSIONE" ]]; then
@@ -169,24 +237,37 @@ if [[ -n "$mancanti" ]]; then
 	fallisci "Aggiungere a .env: $(tr '\n' ' ' <<<"$mancanti")e rilanciare l'aggiornamento."
 fi
 chiedi "Aggiornare ora a $VERSIONE?" || exit 1
+basta_lo_spazio || fallisci "Spazio insufficiente sul server: $MOTIVO_SPAZIO. Tana resta alla $NOME_PRIMA, senza interruzioni."
+
+# --- La versione nuova, costruita con Tana in funzione -------------------------------------------
+stato costruzione "Costruzione della $VERSIONE (qualche minuto, Tana resta in funzione)" 15
+info "Costruisco la $VERSIONE: Tana resta in funzione."
+CANTIERE="$(mktemp -d)"
+CODICE="$CANTIERE/codice"
+mkdir -m 755 "$CODICE"
+# Stessi permessi di un checkout, così le immagini sono identiche
+git -c tar.umask=022 archive "$VERSIONE" | tar -xf - -C "$CODICE" \
+	|| fallisci "Non riesco a preparare il codice della $VERSIONE: resto alla $NOME_PRIMA."
+ln -s "$RADICE/.env" "$CODICE/.env"   # serve a compose; .dockerignore lo tiene fuori dalle immagini
+# Le funzioni caricate all'avvio sono della versione precedente: da qui valgono quelle nuove
+# (es. unit systemd o immagini cambiate dalla release)
+source "$CODICE/scripts/_comune.sh"
+source "$CODICE/scripts/_tana.sh"
+costruisci_immagini_nuove "$CODICE" \
+	|| fallisci "La costruzione della $VERSIONE non è riuscita: Tana resta alla $NOME_PRIMA, senza interruzioni."
 
 # --- Manutenzione e backup ---------------------------------------------------------------------
-stato manutenzione "Attivo la manutenzione" 15
-GIA_IN_MANUTENZIONE=false
+stato manutenzione "Attivo la manutenzione" 55
 if [[ "$(manage manutenzione stato 2>/dev/null | tail -n 1)" == "attiva" ]]; then
 	GIA_IN_MANUTENZIONE=true
 	info "Tana era già in manutenzione: resterà così alla fine."
 else
+	MANUTENZIONE_DA_TOGLIERE=true
 	manage manutenzione attiva --messaggio "Aggiornamento di Tana a $VERSIONE in corso." >/dev/null \
 		|| avviso "Non riesco ad attivare la manutenzione: proseguo senza."
 fi
-togli_manutenzione() {
-	$GIA_IN_MANUTENZIONE && return 0
-	manage manutenzione disattiva >/dev/null \
-		|| avviso "Togli la manutenzione con: docker compose exec web uv run python manage.py manutenzione disattiva"
-}
 
-stato backup "Backup del database" 25
+stato backup "Backup del database" 60
 mkdir -p backups aggiornamenti
 BACKUP="backups/tana-db-$(date +%Y%m%d-%H%M%S)-pre-${VERSIONE#v}.sql.gz"
 info "Backup del database in $BACKUP"
@@ -195,37 +276,47 @@ info "Backup del database in $BACKUP"
 # shellcheck disable=SC2016  # variabili espanse nel container db
 if ! docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' | (umask 027; gzip > "$BACKUP") \
 	|| [[ ! -s "$BACKUP" ]]; then
+	rm -f "$BACKUP"
 	togli_manutenzione
-	fallisci "Backup del database non riuscito: aggiornamento annullato."
+	fallisci "Backup del database non riuscito: Tana resta alla $NOME_PRIMA."
 fi
 # Tengo gli ultimi 10 backup di aggiornamento
 find backups -maxdepth 1 -name 'tana-db-*.sql.gz' | sort -r | tail -n +11 | xargs rm -f
 MIGRAZIONI_PRIMA="$(migrazioni)"
 
-# --- La versione nuova ---------------------------------------------------------------------------
-stato download "Passo al codice della $VERSIONE" 35
-git -c advice.detachedHead=false checkout --quiet "$VERSIONE"
-# Le funzioni caricate all'avvio sono della versione precedente: da qui valgono quelle nuove
-# (es. unit systemd cambiate dalla release)
-source scripts/_comune.sh
-source scripts/_tana.sh
-stato build "Costruzione delle immagini (qualche minuto)" 45
+# --- Passaggio alla versione nuova ---------------------------------------------------------------
+stato passaggio "Passo alla $VERSIONE" 70
+CONTENITORI_PRIMA="$(contenitori)"
+# Da qui il database può cambiare: la manutenzione si toglie solo quando una versione risponde
+MANUTENZIONE_DA_TOGLIERE=false
+printf 'da %s a %s\nbackup %s\n' "$NOME_PRIMA" "$VERSIONE" "$BACKUP" > "$PASSAGGIO"
 conserva_immagini
-if ! costruisci_immagini --pull; then
-	git -c advice.detachedHead=false checkout --quiet "$PRIMA"
+if ! attiva_immagini_nuove || ! git -c advice.detachedHead=false checkout --quiet "$VERSIONE"; then
+	git -c advice.detachedHead=false checkout --quiet --force "$PRIMA"
 	ripristina_immagini || true
+	rm -f "$PASSAGGIO"
 	togli_manutenzione
-	fallisci "La costruzione della $VERSIONE non è riuscita: resto alla $NOME_PRIMA."
+	fallisci "Il passaggio alla $VERSIONE non è riuscito: Tana resta alla $NOME_PRIMA."
 fi
-docker compose pull --ignore-buildable --quiet || avviso "Pull delle immagini esterne non riuscito: uso quelle presenti."
-stato avvio "Avvio della $VERSIONE (migrazioni del database comprese)" 70
+stato avvio "Avvio della $VERSIONE (migrazioni del database comprese)" 75
 docker compose up -d --remove-orphans || true
 stato verifica "Attendo che tutti i servizi rispondano" 85
+SANI=false
 if servizi_sani 600 "${SERVIZI_SALUTE[@]}"; then
+	SANI=true
+	vecchi="$(contenitori_vecchi "$CONTENITORI_PRIMA")"
+	if [[ -n "$vecchi" ]]; then
+		avviso "Rispondono ancora i container della $NOME_PRIMA ($(tr '\n' ' ' <<<"$vecchi")): li ricreo."
+		docker compose up -d --force-recreate --remove-orphans || true
+		servizi_sani 600 "${SERVIZI_SALUTE[@]}" && [[ -z "$(contenitori_vecchi "$CONTENITORI_PRIMA")" ]] || SANI=false
+	fi
+fi
+if $SANI; then
 	# Dati iniziali della release (es. gruppi e permessi nuovi): idempotente, crea solo ciò che
 	# manca e non sovrascrive le modifiche della gestione. Un errore qui non annulla l'aggiornamento.
 	manage dati_iniziali | tail -n 1 \
 		|| avviso "Dati iniziali non aggiornati: rilancia docker compose exec web uv run python manage.py dati_iniziali"
+	rm -f "$PASSAGGIO"
 	togli_manutenzione
 	docker image prune -f >/dev/null || true
 	# Unit systemd: idempotenti, senza sudo stampano il comando per l'amministratore
@@ -248,19 +339,24 @@ if $CAMBIATO; then
 	# Immagini della versione precedente (coerenti con il codice appena ripristinato), web e
 	# scheduler fermi (senza riavvii continui) e nginx acceso con la pagina di manutenzione:
 	# al riavvio, dopo il ripristino del backup, parte la versione precedente.
+	# shellcheck disable=SC2119
 	ripristina_immagini || costruisci_immagini || avviso "Non riesco a ripristinare le immagini della $NOME_PRIMA: costruirle con docker compose build web nginx."
 	docker compose stop web scheduler || true
 	docker compose up -d --no-deps nginx || true
+	rm -f "$PASSAGGIO"
 	messaggio="La $VERSIONE ha già cambiato il database: prima di riavviare la $NOME_PRIMA ripristinare il backup $BACKUP (vedi docs/installazione.md, «Aggiornamento non riuscito con il database cambiato»). Tana resta in manutenzione."
 	avviso "$messaggio"
 	stato fine "$messaggio" "" fallito
 	exit 1
 fi
 # Le immagini della versione precedente sono ancora lì (conserva_immagini): niente build.
+# shellcheck disable=SC2119
 if ! ripristina_immagini && ! costruisci_immagini; then
+	rm -f "$PASSAGGIO"
 	stato fine "Non riesco a ripristinare la $NOME_PRIMA: Tana resta in manutenzione. Backup: $BACKUP" "" fallito
 	errore "Non riesco a ripristinare la $NOME_PRIMA. Backup: $BACKUP"
 fi
+rm -f "$PASSAGGIO"
 docker compose up -d --remove-orphans || true
 if servizi_sani 600 "${SERVIZI_SALUTE[@]}"; then
 	togli_manutenzione

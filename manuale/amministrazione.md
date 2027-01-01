@@ -168,8 +168,8 @@ pagina «Le strutture» si spuntano quelle da mostrare.
 ### Aggiornamenti
 
 Mostra la **versione installata** e l'**ultima release**, con le novità. **Aggiorna a …** avvia
-l'aggiornamento del server: Tana va in manutenzione, si fa il backup, si installa la nuova
-versione e, se qualcosa non va, si torna alla precedente.
+l'aggiornamento del server: la nuova versione si prepara **con Tana in funzione**, poi Tana va in
+manutenzione per il backup e l'avvio. Se qualcosa non va, si torna alla versione precedente.
 
 - Serve un **accesso recente** (ultimi 5 minuti): se richiesto, conferma la tua identità o esci e
   rientra con Sestante.
