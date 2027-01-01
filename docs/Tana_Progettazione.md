@@ -263,7 +263,8 @@ giornate di arrivo/partenza.
 ### D-18 — Dati personali minimi
 - Solo numeri aggregati di presenze (per area e per giorno, più ospiti) e dati del referente e del
   capo responsabile. **Nessun dato sui ragazzi.**
-- Titolare del trattamento: **Regione AGESCI Campania**.
+- Titolare del trattamento: **AGESCI Regione Campania** (nome legale registrato; altrove resta
+  «Regione AGESCI Campania»).
 - Conservazione: **10 anni** (contabilità), poi anonimizzazione dei dati personali delle prenotazioni
   (le statistiche restano). Comando periodico come per le scadenze (P-07).
 - Informativa privacy, che per i dati importati dichiara la provenienza dal sistema precedente.

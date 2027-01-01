@@ -1,7 +1,7 @@
 [
  {
   "type": "paragrafo",
-  "value": "<p><b>Bozza da approvare.</b> Questo testo descrive ciò che fa Tana. Prima di pubblicarlo la segreteria regionale lo fa verificare, conferma i fornitori e toglie questo avviso. Da non pubblicare finché Tana non cancella da sola account, registri e copie nei tempi indicati.</p>"
+  "value": "<p><b>Bozza da approvare.</b> Questo testo descrive ciò che fa Tana. Prima di pubblicarlo la segreteria regionale lo fa verificare, conferma i fornitori e toglie questo avviso.</p>"
  },
  {
   "type": "titolo",
@@ -9,7 +9,7 @@
  },
  {
   "type": "paragrafo",
-  "value": "<p>Il titolare del trattamento è la <b>Regione AGESCI Campania</b>, con sede legale in Strettola S. Anna alle Paludi 140, 80142 Napoli (NA), telefono 081 457721, email segreg@campania.agesci.it.</p>"
+  "value": "<p>Il titolare del trattamento è <b>AGESCI Regione Campania</b>, con sede legale in Strettola S. Anna alle Paludi 140, 80142 Napoli (NA), telefono 081 457721, email segreg@campania.agesci.it.</p>"
  },
  {
   "type": "paragrafo",
@@ -73,7 +73,7 @@
  },
  {
   "type": "paragrafo",
-  "value": "<ul><li><b>Account non più usati:</b> dopo 24 mesi senza accessi si cancellano, con un avviso via email 30 giorni prima. Le prenotazioni collegate restano per il tempo indicato sopra. Gli account con un ruolo di gestione restano finché il ruolo è attivo.</li><li><b>Registri tecnici e degli accessi:</b> 6 mesi, salvo che servano più a lungo per accertare un problema di sicurezza.</li><li><b>Copie di sicurezza:</b> le copie notturne 14 giorni, quelle fatte prima di un aggiornamento 30 giorni. Un dato cancellato da Tana può restare nelle copie fino alla loro scadenza.</li></ul>"
+  "value": "<ul><li><b>Account non più usati:</b> dopo 24 mesi senza accessi si cancellano, con un avviso via email 30 giorni prima. Le prenotazioni collegate restano per il tempo indicato sopra. Gli account con un ruolo di gestione restano finché il ruolo è attivo. Chi si registra di nuovo con la stessa email ritrova le sue prenotazioni.</li><li><b>Registrazioni mai confermate</b> via email: 30 giorni.</li><li><b>Chi ha operato sulle prenotazioni:</b> il nome resta nello storico e nei messaggi per il tempo di conservazione della prenotazione, anche dopo la cancellazione dell'account.</li><li><b>Registri tecnici e degli accessi:</b> 6 mesi, salvo che servano più a lungo per accertare un problema di sicurezza.</li><li><b>Copie di sicurezza:</b> le copie notturne 14 giorni, quelle fatte prima di un aggiornamento 30 giorni. Un dato cancellato da Tana può restare nelle copie fino alla loro scadenza.</li></ul>"
  },
  {
   "type": "titolo",

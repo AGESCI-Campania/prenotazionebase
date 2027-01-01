@@ -5,6 +5,14 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+### Novità
+
+- **Account non più usati**: dopo 24 mesi senza accessi Tana li cancella, con un avviso via email almeno 30 giorni prima. Per tenerli basta accedere. Restano sempre gli account con un ruolo attivo o con prenotazioni aperte; le prenotazioni restano, e chi si registra di nuovo con la stessa email le ritrova.
+- Le registrazioni mai confermate via email si cancellano dopo 30 giorni.
+- **Conservazione dei dati**: nuova pagina in Configurazione con quanti account sono in scadenza e cosa è stato cancellato, giorno per giorno, senza nomi.
+- I registri degli accessi e dell'app si cancellano dopo 6 mesi, le copie fatte prima degli aggiornamenti dopo 30 giorni. Il server web di Tana non registra più gli indirizzi IP.
+- La bozza dell'informativa per le nuove installazioni usa il nome legale «AGESCI Regione Campania» e descrive le nuove regole. Quella già pubblicata va aggiornata a mano.
+
 ## v1.0.20 — 2027-01-01
 
 Variabile nuova in `.env`, da aggiungere **prima** di aggiornare (anche vuota): `TIMONE_RUOLI_TOKEN=`.
