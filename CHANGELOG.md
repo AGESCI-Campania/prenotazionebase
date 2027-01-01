@@ -5,6 +5,8 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.19 — 2027-01-01
+
 ### Novità
 
 - Chi prenota o si registra con email e password dichiara di essere maggiorenne. Gli account già presenti sono considerati maggiorenni e non vedono la casella.
