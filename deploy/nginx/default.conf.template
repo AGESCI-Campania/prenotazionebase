@@ -11,9 +11,14 @@ resolver ${NGINX_LOCAL_RESOLVERS} valid=10s ipv6=off;
 # client, con una riserva di 30. X-Forwarded-For qui è quello di Caddy: l'indirizzo del client.
 limit_req_zone $http_x_forwarded_for zone=ruoli:1m rate=60r/m;
 
+# Registro degli accessi senza indirizzo IP, browser né pagina di provenienza (D-36): l'IP lo
+# registra già il proxy comune.
+log_format tana '[$time_local] "$request" $status $body_bytes_sent $request_time';
+
 server {
     listen 80;
     server_name _;
+    access_log /var/log/nginx/access.log tana;
 
     # Limite effettivo degli upload (ricevute dei bonifici, immagini e PDF di Wagtail)
     client_max_body_size 20m;
