@@ -21,6 +21,8 @@ from django.utils import timezone
 
 from tana.accounts.models import User
 
+from .conservazione_account import ricollega
+from .importazione import collega_a_utente
 from .models import RichiestaDaConfermare
 from .notifiche import PREFISSO_OGGETTO
 
@@ -82,6 +84,9 @@ def account(email: str) -> User:
         indirizzo.verified = True
         indirizzo.primary = not EmailAddress.objects.filter(user=utente, primary=True).exists()
         indirizzo.save()
+    # Questo accesso non passa dai segnali di allauth (signals.py)
+    collega_a_utente(utente, email)
+    ricollega(utente, email)
     return utente
 
 

@@ -120,6 +120,13 @@ class Nomina(models.Model):
         origine = " (Sestante)" if self.da_sso else ""
         return f"{self.utente}: {self.get_ruolo_display()}{origine}"
 
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        nuova = self._state.adding
+        super().save(*args, **kwargs)
+        if nuova:
+            # Un avviso di cancellazione già partito non vale più, anche se il ruolo poi finisce
+            User.objects.filter(pk=self.utente_id).update(avviso_cancellazione_il=None)
+
 
 class InvitoSestante(models.Model):
     """Invito su Sestante per un account pre-registrato (P-12, contratto SSO § 10).

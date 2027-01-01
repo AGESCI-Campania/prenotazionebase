@@ -32,6 +32,7 @@ from tana.core.models import EventoStorico, GiornoConservazione
 from tana.core.services import storico
 from tana.prenotazioni import conservazione, flusso, messaggi
 from tana.prenotazioni import conservazione_account as ca
+from tana.prenotazioni.importazione import collega_a_utente
 from tana.prenotazioni.models import (
     Contatto,
     Messaggio,
@@ -386,11 +387,6 @@ def test_ruolo_dato_e_poi_revocato_richiede_un_avviso_nuovo(mailoutbox):
     assert esiste(utente) and len(mailoutbox) == 2
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Difetto: ruolo dato e revocato fra due giri giornalieri, l'avviso vecchio resta "
-    "valido e l'account si cancella senza un avviso nuovo",
-)
 def test_ruolo_dato_e_revocato_fra_due_giri(mailoutbox):
     utente = User.objects.create_user(EMAIL)
     imposta(utente)
@@ -401,11 +397,6 @@ def test_ruolo_dato_e_revocato_fra_due_giri(mailoutbox):
     assert esiste(utente) and len(mailoutbox) == 2
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Difetto: in modalità demo gli avvisi superati non si annullano; dopo la demo "
-    "l'account che intanto ha avuto un ruolo si cancella senza un avviso nuovo",
-)
 def test_ruolo_avuto_durante_la_demo(mailoutbox):
     utente = User.objects.create_user(EMAIL)
     imposta(utente)
@@ -623,11 +614,6 @@ def test_il_contatto_della_prenotazione_conserva_l_email(storia):
     assert set(righe_con(EMAIL)) == {"prenotazioni_contatto"}
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Difetto: la scheda di gestione dice «per conto della gestione» per la prenotazione "
-    "fatta da un account poi cancellato",
-)
 def test_scheda_non_attribuisce_alla_gestione(storia, admin, client):
     _, prenotazione = storia("Giulia", "Bianchi")
     gira(ADESSO)
@@ -758,11 +744,6 @@ def test_ritorno_con_sestante(cancellato, settings):
     assert richiedente_di(cancellato) == utente
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Difetto: la conferma di una richiesta senza account verifica l'email e fa entrare "
-    "senza i segnali di allauth, quindi non ritrova le prenotazioni di prima",
-)
 def test_ritorno_con_una_richiesta_senza_account(
     cancellato, client, mailoutbox, django_capture_on_commit_callbacks
 ):
@@ -888,3 +869,16 @@ def test_ogni_relazione_verso_user_e_prevista():
         # Una relazione molti a molti nuova compare anche come tabella intermedia qui sopra
     assert trovate == RELAZIONI
     assert {f.name for f in User._meta.local_many_to_many} == {"groups", "user_permissions"}
+
+
+def test_importata_torna_all_account_e_non_al_referente(cancellato):
+    """Importata con un referente diverso dall'account cancellato: non passa al referente."""
+    contatto = Prenotazione.objects.get(pk=cancellato.pk).contatto
+    type(contatto).objects.filter(pk=contatto.pk).update(email="referente@example.org")
+    Prenotazione.objects.filter(pk=cancellato.pk).update(id_supersaas="acc-1")
+    referente = User.objects.create_user("referente@example.org")
+    assert collega_a_utente(referente, referente.email) == 0
+    ritorno = User.objects.create_user(EMAIL)
+    assert collega_a_utente(ritorno, EMAIL) == 0
+    assert ca.ricollega(ritorno, EMAIL) == 1
+    assert richiedente_di(cancellato) == ritorno

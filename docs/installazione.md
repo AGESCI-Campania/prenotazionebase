@@ -83,7 +83,9 @@ Lo script:
 
 1. controlla i prerequisiti e la rete `agesci-proxy` (e che non lo si stia eseguendo da root);
 2. crea `.env` da `.env.template` se manca e **genera i segreti vuoti** (`DJANGO_SECRET_KEY`,
-   `POSTGRES_PASSWORD`), `chmod 600`; i valori già presenti non li tocca mai;
+   `POSTGRES_PASSWORD`), `chmod 600`; i valori già presenti non li tocca mai. Se si cambia
+   `DJANGO_SECRET_KEY`, chi ha avuto l'account cancellato per inattività e si registra di nuovo non
+   ritrova più da solo le vecchie prenotazioni (D-36);
 3. avvisa se il repo non è su una release;
 4. costruisce le immagini `tana:locale` e `tana-nginx:locale` (una alla volta), avvia lo stack e
    attende che tutti i servizi siano `healthy` (il primo avvio applica le migrazioni: qualche minuto);

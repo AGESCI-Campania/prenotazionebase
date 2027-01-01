@@ -128,7 +128,7 @@
         {% if p.categoria_prioritaria_richiesta %}<dt>Categoria prioritaria</dt><dd>{% if p.categoria_prioritaria_concessa %}concessa{% else %}richiesta{% endif %}</dd>{% endif %}
         <dt>Referente</dt><dd>{% if p.contatto %}{{ p.contatto.nome }}{% if p.contatto.telefono %} · <a href="tel:{{ p.contatto.telefono }}">{{ p.contatto.telefono }}</a>{% endif %}{% if p.contatto.email %}<br><a href="mailto:{{ p.contatto.email }}">{{ p.contatto.email }}</a>{% endif %}{% else %}—{% endif %}</dd>
         {% if p.capo_responsabile %}<dt>Capo responsabile</dt><dd>{{ p.capo_responsabile.nome }}{% if p.capo_responsabile.telefono %} · <a href="tel:{{ p.capo_responsabile.telefono }}">{{ p.capo_responsabile.telefono }}</a>{% endif %}</dd>{% endif %}
-        <dt>Account</dt><dd>{{ p.richiedente|default:"per conto della gestione" }}</dd>
+        <dt>Account</dt><dd>{% if p.richiedente %}{{ p.richiedente }}{% elif p.impronta_richiedente %}cancellato perché non più usato{% else %}per conto della gestione{% endif %}</dd>
         {% if p.note %}<dt>Note</dt><dd>{{ p.note|linebreaksbr }}</dd>{% endif %}
         <dt>Richiesta del</dt><dd>{{ p.data_richiesta|date:"j F Y"|lower }}</dd>
       </dl>

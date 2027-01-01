@@ -89,5 +89,6 @@ o «Accoglienza» (solo arrivi e partenze).
 ## Conservazione dei dati: registro del proxy comune
 
 I tempi di account, registri e copie di Tana sono in D-36. Resta fuori il **registro del proxy
-comune**: la sua scadenza si imposta nel suo progetto. Controllarla prima di pubblicare
-l'informativa.
+comune**: la sua scadenza si imposta nel suo progetto. La
+configurazione (180 giorni) è pronta da consegnare; finché non è attiva, i 6 mesi dell'informativa
+non valgono per quel registro.
