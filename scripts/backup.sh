@@ -54,16 +54,31 @@ info "Creo l'archivio $dest/$nome"
 tar -czf "$dest/.$nome.parziale" -C "$lavoro" database.sql env versione media.tar privati.tar
 mv "$dest/.$nome.parziale" "$dest/$nome"
 
-# Rotazione: solo gli archivi di questo script, non quelli di aggiorna.sh (tana-db-*.sql.gz).
-# tana-2*: nome usato fino alla v1.0.15
+# Si cancella solo qui, a backup nuovo riuscito. Età in minuti, con mezz'ora di
+# margine: il timer parte con un ritardo casuale e una copia non deve durare una notte in più.
+minuti() { printf '%s' "+$(($1 * 1440 - 30))"; }
+
+# Archivi notturni di questo script (tana-2*: nome usato fino alla v1.0.15). Con BACKUP_GIORNI=0
+# resta solo l'archivio appena fatto.
+eta=()
+if (( 10#$giorni > 0 )); then
+	eta=(-mmin "$(minuti "$((10#$giorni))")")
+fi
 find "$dest" -maxdepth 1 \( -name 'prenotazionebase-2*.tar.gz' -o -name 'tana-2*.tar.gz' \) \
-	-mtime "+$giorni" -delete
+	! -name "$nome" "${eta[@]}" -delete
 find "$dest" -maxdepth 1 \( -name '.prenotazionebase-*.parziale' -o -name '.tana-*.parziale' \) \
 	-mmin +120 -delete
 
-# Dump di aggiorna.sh fatti fino alla v1.0.16: erano leggibili da tutti gli utenti del server
 if [[ -d backups ]]; then
+	# Copie del database fatte da aggiorna.sh: 30 giorni
+	find backups -maxdepth 1 -type f -name 'tana-db-*.sql.gz' -mmin "$(minuti 30)" -delete
+	# Quelle fatte fino alla v1.0.16 erano leggibili da tutti gli utenti del server
 	find backups -maxdepth 1 -name 'tana-db-*.sql.gz' -perm /007 -exec chmod o-rwx {} +
+fi
+
+# Log degli aggiornamenti: 180 giorni
+if [[ -d aggiornamenti/log ]]; then
+	find aggiornamenti/log -maxdepth 1 -type f -name 'aggiornamento-*.log' -mmin "$(minuti 180)" -delete
 fi
 
 info "Backup completato: $dest/$nome ($(du -h "$dest/$nome" | cut -f1))."

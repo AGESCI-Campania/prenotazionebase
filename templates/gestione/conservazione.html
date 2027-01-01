@@ -1,0 +1,29 @@
+{% extends "gestione/base.html" %}
+{% block titolo_pagina %}Conservazione dei dati · {% endblock %}
+{% block content %}
+<h1>Conservazione dei dati</h1>
+<p>Un account senza accessi da {{ mesi_senza_accessi }} mesi viene cancellato, con un avviso via email almeno {{ giorni_preavviso }} giorni prima; una registrazione con l'email mai confermata si cancella dopo {{ giorni_conferma }} giorni, senza avviso.</p>
+{% if demo %}<div class="alert theme-warning" role="status"><p>In modalità demo la conservazione è ferma: non partono avvisi e non si cancella nessun account.</p></div>{% endif %}
+<div class="card"><div class="card-body">
+  <p>Account in scadenza: <b>{{ in_scadenza }}</b></p>
+  {% if prima_cancellazione %}<p>Il primo si potrà cancellare dal <b>{{ prima_cancellazione|date:"j F Y"|lower }}</b>, se nel frattempo non accede.</p>{% endif %}
+  <p class="small fg-2 mb-0">Ultima esecuzione: {% if ultima %}{{ ultima.giorno|date:"j F Y"|lower }}{% else %}mai{% endif %}.</p>
+</div></div>
+<h2 class="fs-lg mt-7">Cosa è successo</h2>
+{% if con_errori %}<div class="alert theme-danger" role="status"><p>Ci sono stati errori: i dettagli sono nel registro del server.</p></div>{% endif %}
+{% if giorni %}
+  <p class="small fg-2">Gli ultimi 90 giorni in cui è successo qualcosa.</p>
+  <div class="table-responsive">
+    <table class="table small">
+      <thead><tr><th>Giorno</th><th class="text-end">Avvisi</th><th class="text-end">Cancellati</th><th class="text-end">Mai confermati</th><th class="text-end">Errori</th></tr></thead>
+      <tbody>
+        {% for g in giorni %}
+          <tr><td>{{ g.giorno|date:"d/m/Y" }}</td><td class="text-end">{{ g.avvisati }}</td><td class="text-end">{{ g.cancellati }}</td><td class="text-end">{{ g.non_confermati }}</td><td class="text-end">{{ g.errori }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="fg-2">Finora non c'è stato nessun avviso né cancellazione.</p>
+{% endif %}
+{% endblock %}

@@ -613,5 +613,7 @@ def collega_a_utente(utente: Any, email: str) -> int:
     return Prenotazione.objects.filter(
         richiedente__isnull=True,
         id_supersaas__isnull=False,
+        # Di un account cancellato (D-36): torna solo a chi ha quell'email, non al referente
+        impronta_richiedente="",
         contatto__email__iexact=email,
     ).update(richiedente=utente)

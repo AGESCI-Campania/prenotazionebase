@@ -48,6 +48,12 @@ class EventoStorico(models.Model):
         related_name="+",
         help_text="Chi ha operato nell'app.",
     )
+    utente_nome = models.CharField(
+        "nome di chi ha operato",
+        max_length=200,
+        blank=True,
+        help_text="Solo se il suo account è stato cancellato (D-36).",
+    )
     deciso_da = models.CharField(
         "deciso da", max_length=200, blank=True, help_text="Chi ha preso la decisione (P-03)."
     )
@@ -64,3 +70,24 @@ class EventoStorico(models.Model):
 
     def __str__(self) -> str:
         return f"{self.azione} ({self.creato_il:%d/%m/%Y %H:%M})"
+
+
+class GiornoConservazione(models.Model):
+    """Cosa ha fatto la conservazione degli account in un giorno (D-36): solo numeri, nessun nome.
+
+    La riga del giorno evita anche di ripetere il lavoro a ogni giro dello scheduler.
+    """
+
+    giorno = models.DateField(unique=True)
+    avvisati = models.PositiveIntegerField("avvisi inviati", default=0)
+    cancellati = models.PositiveIntegerField("account cancellati", default=0)
+    non_confermati = models.PositiveIntegerField("registrazioni mai confermate", default=0)
+    errori = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        verbose_name = "giorno di conservazione"
+        verbose_name_plural = "conservazione degli account"
+        ordering = ("-giorno",)
+
+    def __str__(self) -> str:
+        return f"{self.giorno}: {self.cancellati} cancellati, {self.avvisati} avvisati"

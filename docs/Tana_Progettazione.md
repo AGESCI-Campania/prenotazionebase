@@ -263,7 +263,8 @@ giornate di arrivo/partenza.
 ### D-18 — Dati personali minimi
 - Solo numeri aggregati di presenze (per area e per giorno, più ospiti) e dati del referente e del
   capo responsabile. **Nessun dato sui ragazzi.**
-- Titolare del trattamento: **Regione AGESCI Campania**.
+- Titolare del trattamento: **AGESCI Regione Campania** (nome legale registrato; altrove resta
+  «Regione AGESCI Campania»).
 - Conservazione: **10 anni** (contabilità), poi anonimizzazione dei dati personali delle prenotazioni
   (le statistiche restano). Comando periodico come per le scadenze (P-07).
 - Informativa privacy, che per i dati importati dichiara la provenienza dal sistema precedente.
@@ -524,6 +525,30 @@ Decisa da Andrea l'1/1/2027: Tana aderisce al contratto facoltativo
   solo dopo la pubblicazione dell'informativa.
 - **Limite** nell'nginx interno: 60 richieste al minuto per client, con una riserva di 30.
 - Nei log solo quante persone, mai chi.
+
+### D-36 — Conservazione di account, registri e copie
+Decisa da Andrea l'1/1/2027; i tempi sono quelli dell'informativa pubblicata.
+- **Account** senza accessi da **24 mesi** (dall'ultimo accesso o, se non c'è mai stato, dalla
+  creazione): cancellati dallo scheduler, con un **avviso via email almeno 30 giorni prima**. Per
+  conservarli basta accedere. Senza un avviso partito non si cancella nulla; in modalità demo
+  (D-32) non partono avvisi, quindi nemmeno cancellazioni. Un accesso o un ruolo nuovo annullano
+  l'avviso: se l'account torna inutilizzato ne serve un altro.
+- **Mai** cancellati: chi ha un ruolo di gestione attivo, chi ha prenotazioni ancora aperte, il
+  superutente tecnico.
+- **Le prenotazioni restano** per il loro tempo (D-18), senza account. Se la persona si registra di
+  nuovo con la **stessa email verificata** le ritrova: della vecchia email resta solo un'impronta non
+  leggibile, tolta all'anonimizzazione.
+- **Storico e messaggi** conservano il **nome** di chi ha operato, non l'email; senza nome,
+  «account cancellato». Il nome sparisce con l'anonimizzazione della prenotazione.
+- **Registrazioni mai confermate** via email: cancellate dopo **30 giorni**, senza avviso, se non
+  hanno prenotazioni né ruoli.
+- **Registri** degli accessi, dell'app e degli aggiornamenti: **6 mesi** (180 giorni); le sessioni
+  scadute si cancellano ogni giorno. L'nginx interno non registra gli indirizzi IP: lo fa già il
+  proxy comune, con la scadenza impostata nel suo progetto.
+- **Copie** prima degli aggiornamenti: **30 giorni**, tolte dal backup notturno (oltre al limite delle
+  ultime 10); copie notturne 14 giorni.
+- **Riepilogo** in Configurazione › Conservazione dei dati: quanti account sono in scadenza e cosa è
+  stato cancellato, giorno per giorno, senza nomi.
 
 ---
 

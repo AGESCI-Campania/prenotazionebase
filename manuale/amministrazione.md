@@ -177,6 +177,20 @@ manutenzione per il backup e l'avvio. Se qualcosa non va, si torna alla versione
   secondi non risponde e riprende da sola. Gli altri utenti vedono una pagina di manutenzione che
   si ricarica ogni 30 secondi.
 
+### Conservazione dei dati
+
+Riepiloga, senza nomi né email, cosa fa Tana con gli account non più usati (le regole sono in
+{doc}`automatismi`). È di sola consultazione.
+
+- **Account in scadenza**: quanti hanno ricevuto l'avviso e da allora non sono entrati, con la
+  data da cui si potrà cancellare il primo.
+- **Ultima esecuzione**: l'ultimo giorno in cui Tana ha fatto il controllo.
+- **Cosa è successo**: gli ultimi 90 giorni in cui è successo qualcosa, con **Giorno**,
+  **Avvisi**, **Cancellati**, **Mai confermati** (registrazioni) ed **Errori**. Se ci sono errori,
+  i dettagli sono nel registro del server.
+
+In **modalità demo** la pagina avvisa che la conservazione è ferma.
+
 ## Utenti e ruoli: Pattuglia e Redazione
 
 Menu Configurazione › **Utenti e ruoli**. Amministratore e responsabile possono assegnare e

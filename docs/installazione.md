@@ -83,7 +83,9 @@ Lo script:
 
 1. controlla i prerequisiti e la rete `agesci-proxy` (e che non lo si stia eseguendo da root);
 2. crea `.env` da `.env.template` se manca e **genera i segreti vuoti** (`DJANGO_SECRET_KEY`,
-   `POSTGRES_PASSWORD`), `chmod 600`; i valori già presenti non li tocca mai;
+   `POSTGRES_PASSWORD`), `chmod 600`; i valori già presenti non li tocca mai. Se si cambia
+   `DJANGO_SECRET_KEY`, chi ha avuto l'account cancellato per inattività e si registra di nuovo non
+   ritrova più da solo le vecchie prenotazioni (D-36);
 3. avvisa se il repo non è su una release;
 4. costruisce le immagini `tana:locale` e `tana-nginx:locale` (una alla volta), avvia lo stack e
    attende che tutti i servizi siano `healthy` (il primo avvio applica le migrazioni: qualche minuto);
@@ -290,7 +292,7 @@ spazio su disco. Poi:
 
 1. **con Tana in funzione** costruisce le immagini nuove in una cartella temporanea; codice e immagini
    in uso non cambiano, quindi un riavvio del server fa ripartire la versione di prima;
-2. mette Tana in manutenzione e fa il backup del database in `backups/` (ultimi 10);
+2. mette Tana in manutenzione e fa il backup del database in `backups/` (ultimi 10, per 30 giorni);
 3. passa a codice e immagini nuovi (quelle di prima restano come "precedenti"), avvia, attende
    `healthy` e controlla che risponda la versione nuova;
 4. lancia `manage.py dati_iniziali` (crea solo i dati nuovi della release, es. gruppi e permessi, senza
@@ -367,7 +369,8 @@ Plancia 3.0:
 - il runner sposta la richiesta in `in-corso.json`, lancia `scripts/aggiorna.sh --si --stato-file
   aggiornamenti/stato.json --id N --log aggiornamenti/log/…` e lascia l'esito in `stato.json`, che
   la pagina mostra (resta raggiungibile anche in manutenzione);
-- log completi in `aggiornamenti/log/` (ultimi 20). Un `in-corso.json` rimasto dopo un'interruzione
+- log completi in `aggiornamenti/log/` (ultimi 20, e per non più di 180 giorni: i più vecchi li
+  cancella il backup notturno). Un `in-corso.json` rimasto dopo un'interruzione
   blocca nuove richieste: controllare il log e rimuoverlo a mano.
 
 Verifica dopo l'installazione: `systemctl status prenotazionebase-aggiorna.path`.
@@ -378,7 +381,14 @@ Archivio notturno (03:00, con un ritardo casuale fino a 5 minuti)
 `backups/prenotazionebase-AAAAMMGG-HHMMSS.tar.gz` con `database.sql`, `env`, `versione` (la versione
 di Tana che ha fatto il backup), `media.tar`, `privati.tar`. A mano: `scripts/backup.sh`.
 Cartella e giorni di conservazione si cambiano in `.env` con `BACKUP_DIR` e `BACKUP_GIORNI`
-(facoltative: senza, `backups/` e 14 giorni).
+(facoltative: senza, `backups/` e 14 giorni; con `BACKUP_GIORNI=0` resta solo l'ultimo archivio).
+A backup riuscito lo stesso script cancella anche:
+
+- gli archivi notturni di `BACKUP_GIORNI` giorni o più;
+- le copie del database fatte da `aggiorna.sh` (`backups/tana-db-*.sql.gz`) di 30 giorni o più
+  (`aggiorna.sh` ne tiene comunque al massimo 10);
+- i log degli aggiornamenti (`aggiornamenti/log/aggiornamento-*.log`) di 180 giorni o più.
+
 Fino alla v1.0.15 gli archivi si chiamavano `tana-AAAAMMGG-hhmmss-<versione>.tar.gz`: quelli rimasti
 si cancellano da soli alla scadenza. Chi li copia altrove filtrando per nome deve aggiornare il filtro.
 Archivi e dump contengono dati personali: li leggono solo `agesci` e il suo gruppo (`-rw-r-----`).
@@ -418,8 +428,20 @@ docker compose stop          # ferma tutto; al boot successivo la unit lo riavvi
 cd /opt/prenotazionebase
 docker compose ps                               # stato e salute dei servizi
 docker compose logs --tail 100 web scheduler    # gunicorn e scadenze
-tail -f logs/tana.log                           # log Django
+tail -F logs/tana.log                           # log Django (-F: segue anche la rotazione)
 systemctl status prenotazionebase prenotazionebase-backup.timer
 ```
 
 Dopo ogni modifica a `.env`: `docker compose up -d`.
+
+### Registri
+
+- `logs/tana.log`: lo ruota lo `scheduler` a ogni nuovo giorno, o quando supera 5 MB, in
+  `logs/tana-AAAA-MM-GG.log` (se il nome esiste: `tana-AAAA-MM-GG-1.log`, `-2`, …). Con lo
+  scheduler fermo il file non ruota. Non serve `logrotate` sul server.
+- I file ruotati (compresi i vecchi `tana.log.1` … `tana.log.5`) si cancellano 180 giorni dopo
+  l'ultima scrittura; se ne tengono al massimo 400.
+- Lo `scheduler` cancella anche gli accessi registrati da django-axes dopo 180 giorni e le
+  sessioni scadute.
+- Il registro degli accessi dell'nginx interno (`docker compose logs nginx`) non contiene
+  indirizzi IP, browser né pagina di provenienza.

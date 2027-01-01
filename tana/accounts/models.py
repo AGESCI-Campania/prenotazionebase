@@ -54,6 +54,10 @@ class User(AbstractUser):
         "maggiore età", max_length=12, choices=MaggioreEta.choices, blank=True
     )
     maggiore_eta_il = models.DateTimeField("maggiore età dal", null=True, blank=True)
+    # Email «il tuo account sta per essere cancellato» (D-36): vuoto se non è in scadenza
+    avviso_cancellazione_il = models.DateTimeField(
+        "avviso di cancellazione del", null=True, blank=True, editable=False
+    )
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS: ClassVar[list[str]] = []
@@ -115,6 +119,13 @@ class Nomina(models.Model):
     def __str__(self) -> str:
         origine = " (Sestante)" if self.da_sso else ""
         return f"{self.utente}: {self.get_ruolo_display()}{origine}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        nuova = self._state.adding
+        super().save(*args, **kwargs)
+        if nuova:
+            # Un avviso di cancellazione già partito non vale più, anche se il ruolo poi finisce
+            User.objects.filter(pk=self.utente_id).update(avviso_cancellazione_il=None)
 
 
 class InvitoSestante(models.Model):
