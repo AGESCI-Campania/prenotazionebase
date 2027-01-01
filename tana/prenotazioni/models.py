@@ -602,6 +602,7 @@ class RichiestaTelefono(models.Model):
         IN_ATTESA = "IN_ATTESA", "in attesa"
         AUTORIZZATA = "AUTORIZZATA", "autorizzata"
         NEGATA = "NEGATA", "negata"
+        REVOCATA = "REVOCATA", "revocata"
 
     da = models.ForeignKey(Prenotazione, on_delete=models.CASCADE, related_name="telefoni_chiesti")
     a = models.ForeignKey(Prenotazione, on_delete=models.CASCADE, related_name="telefoni_richiesti")
@@ -610,6 +611,7 @@ class RichiestaTelefono(models.Model):
     )
     creata_il = models.DateTimeField(auto_now_add=True)
     risposta_il = models.DateTimeField(null=True, blank=True)
+    revocata_il = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         verbose_name = "richiesta del telefono"
