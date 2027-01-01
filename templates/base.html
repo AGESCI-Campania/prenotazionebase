@@ -100,6 +100,7 @@
     <div class="ag-footer__bottom tana-footer__fondo">
       <p>© Regione AGESCI Campania · Associazione Guide e Scouts Cattolici Italiani</p>
       <ul>
+        {% if informativa_url %}<li><a href="{{ informativa_url }}">Informativa privacy</a></li>{% endif %}
         <li><a href="https://campania.agesci.it" target="_blank" rel="noopener">campania.agesci.it</a></li>
       </ul>
     </div>

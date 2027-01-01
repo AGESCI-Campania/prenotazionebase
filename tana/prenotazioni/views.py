@@ -28,6 +28,7 @@ from django.utils.http import urlencode
 from django.views.decorators.http import require_POST
 
 from tana.accounts import permessi
+from tana.accounts.services import dichiara_maggiore_eta, e_adulto
 from tana.base.models import Area, Configurazione
 from tana.core.pdf import PdfNonDisponibile
 from tana.listini.models import Categoria
@@ -414,7 +415,10 @@ def nuova(request: HttpRequest, passo: int = 1) -> HttpResponse:
         if soggiorno is not None and request.method == "GET":
             form = soggiorno
     else:
-        form = PassoInvio(request.POST or None)
+        form = PassoInvio(
+            request.POST or None,
+            chiedi_maggiore_eta=not (request.user.is_authenticated and e_adulto(request.user)),
+        )
 
     if request.method == "POST" and form.is_valid():
         if passo < 3:
@@ -432,6 +436,7 @@ def nuova(request: HttpRequest, passo: int = 1) -> HttpResponse:
                 "1": _grezzi(request, "1"),
                 "2": _grezzi(request, "2"),
                 "note": form.cleaned_data.get("note", ""),
+                "maggiorenne": form.cleaned_data["maggiorenne"],
             }
             try:
                 richieste_da_confermare.crea(email, dati)
@@ -500,6 +505,8 @@ def _invia(
     soggiorno: dict[str, Any],
     invio: dict[str, Any],
 ) -> Prenotazione:
+    if invio.get("maggiorenne"):
+        dichiara_maggiore_eta(utente)
     referente = Contatto.objects.create(
         nome=richiedente["referente_nome"],
         email=richiedente["referente_email"],
@@ -547,7 +554,14 @@ def conferma_richiesta(request: HttpRequest, token: str) -> HttpResponse:
         with transaction.atomic():
             utente = richieste_da_confermare.account(richiesta.email)
             prenotazione = _invia(
-                utente, passo1.cleaned_data, passo2.cleaned_data, {"note": richiesta.dati["note"]}
+                utente,
+                passo1.cleaned_data,
+                passo2.cleaned_data,
+                # «maggiorenne» manca nelle richieste inviate prima della casella (D-34)
+                {
+                    "note": richiesta.dati["note"],
+                    "maggiorenne": richiesta.dati.get("maggiorenne", False),
+                },
             )
             richiesta.confermata_il = timezone.now()
             richiesta.save(update_fields=["confermata_il"])

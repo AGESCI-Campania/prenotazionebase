@@ -490,6 +490,21 @@ Decisa il 17/11/2026 (non complicare la vita a chi prenota).
 - «Registrati» resta, ma non serve più: nel menu «Richiedi una prenotazione» c'è anche per chi non
   ha fatto l'accesso. In modalità demo (D-32) chi non è della gestione non invia richieste.
 
+### D-34 — Maggiore età e informativa sul trattamento dei dati
+Decisa da Andrea l'1/1/2027.
+- I **ruoli di gestione** si danno solo a maggiorenni e chi **prenota** come referente è maggiorenne.
+- **«Dichiaro di essere maggiorenne»** è obbligatoria nella richiesta di prenotazione e nella
+  registrazione con email e password. Non la rivede chi risulta già adulto; chi entra con Sestante
+  senza ruoli la trova alla prima richiesta.
+- **Tana riconosce come adulto** chi ha o ha avuto un ruolo di gestione, anche revocato, oppure
+  risulta maggiorenne. Degli altri l'età non si sa. Nessuna data di nascita.
+- Gli **account già presenti** all'introduzione della casella sono considerati maggiorenni: risulta
+  come «considerata tale all'aggiornamento», distinta dalla dichiarazione della persona. Il
+  superutente può correggerlo dall'admin Django.
+- L'**informativa** (D-18) è la pagina del sito `/informativa-privacy/`, creata in **bozza** con un
+  testo ricavato da ciò che fa Tana. La pubblica la redazione dopo l'approvazione della segreteria
+  regionale; i collegamenti (piè di pagina, richiesta, registrazione) compaiono solo allora.
+
 ---
 
 ## 3. Modello dati

@@ -69,7 +69,9 @@ segnalato.
 
 Controlla il riepilogo (puoi tornare a modificare soggiorno o dati del gruppo), aggiungi le
 **Note per la gestione** (orari, esigenze particolari: nessun dato sui ragazzi), conferma di aver
-letto il regolamento e l'informativa e premi **Invia la richiesta**. Il pulsante non è attivo se le
+letto il regolamento e l'informativa, spunta **Dichiaro di essere maggiorenne** e premi
+**Invia la richiesta**. Chi prenota deve essere maggiorenne; la casella non compare se il tuo
+account risulta già di una persona maggiorenne. Il pulsante non è attivo se le
 date non sono libere.
 
 Da quel momento **le date sono riservate a te** mentre la Pattuglia esamina la richiesta, e ricevi

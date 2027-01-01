@@ -71,7 +71,7 @@ def _crea(genitore: Page, dati: dict[str, Any]) -> int:
             "slug": dati["slug"],
             "riassunto": dati.get("riassunto", ""),
             "corpo": corpo,
-            "show_in_menus": True,
+            "show_in_menus": dati.get("nei_menu", True),
         }
         if tipo is PaginaRegolamento:
             campi["aggiornato_a"] = dati.get("aggiornato_a", "")

@@ -38,7 +38,9 @@ def compila(client, email="mario@example.org", robot=False):
     passo_1(client, referente_email=email)
     soggiorno = {"tipo": "ACC", "arrivo": data(30), "partenza": data(33), "persone_acc": 20}
     client.post(reverse("prenotazioni:nuova_passo", kwargs={"passo": 2}), soggiorno)
-    invio = {"accetto": "on"} if robot else {"accetto": "on", "altcha": non_sono_un_robot(client)}
+    invio = {"accetto": "on", "maggiorenne": "on"}
+    if not robot:
+        invio["altcha"] = non_sono_un_robot(client)
     return client.post(reverse("prenotazioni:nuova_passo", kwargs={"passo": 3}), invio)
 
 

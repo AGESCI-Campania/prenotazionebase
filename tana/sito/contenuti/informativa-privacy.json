@@ -1,0 +1,94 @@
+[
+ {
+  "type": "paragrafo",
+  "value": "<p><b>Bozza da approvare.</b> Questo testo descrive ciò che fa Tana. Prima di pubblicarlo la segreteria regionale lo fa verificare, completa le parti «Da completare» e toglie questo avviso.</p>"
+ },
+ {
+  "type": "titolo",
+  "value": "Chi tratta i dati"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<p>Il titolare del trattamento è la <b>Regione AGESCI Campania</b>.</p>"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<p><b>Da completare:</b> indirizzo della sede, recapito per le richieste sui dati personali e, se nominato, responsabile della protezione dei dati.</p>"
+ },
+ {
+  "type": "titolo",
+  "value": "Quali dati raccogliamo"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<ul><li><b>Chi prenota:</b> nome, email e telefono del referente e, se indicato, del capo responsabile; gruppo o ente; date, numero di persone, unità presenti e note.</li><li><b>Pagamenti:</b> importi, date e ricevute dei bonifici caricate.</li><li><b>Messaggi</b> scambiati in Tana con la gestione e con gli altri gruppi, e consensi richiesti e dati.</li><li><b>Account:</b> email, password in forma cifrata e non leggibile, dichiarazione di maggiore età con la sua data. Gli account presenti prima dell'introduzione di questa dichiarazione sono considerati di persone maggiorenni.</li><li><b>Accesso con SSO AGESCI Campania (Sestante):</b> nome, email, identificativo dell'account, immagine del profilo e gruppi regionali da cui dipendono i ruoli.</li><li><b>Ruoli di gestione</b> della base, con chi li ha assegnati e quando.</li><li><b>Dati tecnici:</b> indirizzo IP, browser e pagine richieste, per il funzionamento e la sicurezza del sito.</li></ul>"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<p>Non chiediamo dati sui ragazzi: dei partecipanti serve solo il numero. Non scrivere nomi di minorenni nelle note o nei messaggi.</p>"
+ },
+ {
+  "type": "titolo",
+  "value": "Perché li usiamo"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<ul><li>gestire richieste, prenotazioni, pagamenti e soggiorni alla base;</li><li>scrivere a chi prenota e alla gestione sullo stato delle prenotazioni;</li><li>tenere la contabilità e le statistiche della base;</li><li>proteggere gli account e il sito da accessi non autorizzati.</li></ul>"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<p><b>Da completare:</b> base giuridica di ciascuna finalità.</p>"
+ },
+ {
+  "type": "titolo",
+  "value": "Chi può vederli"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<ul><li><b>La gestione della base</b> e la segreteria regionale, secondo il ruolo di ciascuno.</li><li><b>Gli altri gruppi</b> presenti negli stessi giorni vedono il nome del gruppo; il telefono solo se il referente lo autorizza. Il calendario pubblico mostra solo se le date sono libere.</li><li><b>Timone</b>, la piattaforma regionale con cui si gestiscono gli account di Sestante: riceve, quando il collegamento è attivo, se una persona maggiorenne ha un account in Tana e quali ruoli di gestione ha. Non riceve prenotazioni, telefoni o altri dati.</li><li><b>Servizi esterni:</b> il fornitore della posta elettronica per l'invio delle email. Aprendo le pagine, il browser scarica caratteri e componenti grafici da Google Fonts e jsDelivr, che ricevono il suo indirizzo IP; lo stesso vale per le mappe di Google Maps o OpenStreetMap, dove presenti.</li></ul>"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<p><b>Da completare:</b> fornitori nominati responsabili del trattamento (server, posta elettronica) ed eventuali trasferimenti fuori dall'Unione europea.</p>"
+ },
+ {
+  "type": "titolo",
+  "value": "Per quanto tempo li conserviamo"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<ul><li><b>Prenotazioni:</b> 10 anni dalla fine dell'anno del soggiorno. Poi nomi, email, telefoni, note, messaggi e ricevute si cancellano o si rendono anonimi; restano numeri, date e importi.</li><li><b>Richieste non confermate</b> con il link ricevuto per email: 24 ore.</li></ul>"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<p><b>Da completare:</b> conservazione degli account non più usati, dei registri tecnici e delle copie di sicurezza.</p>"
+ },
+ {
+  "type": "titolo",
+  "value": "Dati del sistema precedente"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<p>Una parte delle prenotazioni e dei contatti proviene da SuperSaaS, il sistema usato dalla base prima di Tana.</p>"
+ },
+ {
+  "type": "titolo",
+  "value": "Cookie"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<p>Tana usa solo cookie tecnici, necessari per l'accesso e la sicurezza dei moduli. Sul dispositivo può restare anche la scelta di non mostrare l'invito a installare l'app. Non ci sono cookie pubblicitari o di profilazione.</p>"
+ },
+ {
+  "type": "titolo",
+  "value": "I tuoi diritti"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<p>Puoi chiedere di vedere i tuoi dati, correggerli, cancellarli, limitarne l'uso, riceverne una copia e opporti al trattamento, e puoi presentare un reclamo al Garante per la protezione dei dati personali.</p>"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<p><b>Da completare:</b> come inviare la richiesta e in quanto tempo si riceve risposta; data dell'ultimo aggiornamento.</p>"
+ }
+]

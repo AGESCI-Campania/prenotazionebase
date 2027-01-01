@@ -35,6 +35,14 @@ class UserManager(BaseUserManager["User"]):
         return self._create_user(email, password, **extra)
 
 
+class MaggioreEta(models.TextChoices):
+    """Da che cosa risulta (D-34): la dichiarazione della persona non si confonde con gli account
+    già presenti all'introduzione della casella."""
+
+    DICHIARATA = "DICHIARATA", "dichiarata dalla persona"
+    CONSIDERATA = "CONSIDERATA", "considerata tale all'aggiornamento"
+
+
 class User(AbstractUser):
     username = None  # type: ignore[assignment]
     email = models.EmailField("email", unique=True)
@@ -42,6 +50,10 @@ class User(AbstractUser):
     # salvato e impronta del contenuto, per riconoscerla e riscriverla solo quando cambia
     avatar_sestante = models.CharField(max_length=255, blank=True, editable=False)
     avatar_sestante_sha256 = models.CharField(max_length=64, blank=True, editable=False)
+    maggiore_eta = models.CharField(
+        "maggiore età", max_length=12, choices=MaggioreEta.choices, blank=True
+    )
+    maggiore_eta_il = models.DateTimeField("maggiore età dal", null=True, blank=True)
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS: ClassVar[list[str]] = []

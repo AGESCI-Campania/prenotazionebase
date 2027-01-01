@@ -13,8 +13,10 @@ from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
 from django.db.models import TextChoices
 
+from tana.accounts.forms import ETICHETTA_MAGGIORE_ETA
 from tana.base.models import Area
 from tana.listini.models import Categoria
+from tana.sito.informativa import testo_con_link
 
 from .models import AttivitaGiornaliera, Unita
 
@@ -188,6 +190,17 @@ class PassoInvio(forms.Form):
         label="Ho letto il regolamento della base e l'informativa sul trattamento dei dati",
         required=True,
     )
+    maggiorenne = forms.BooleanField(label=ETICHETTA_MAGGIORE_ETA, required=True)
+
+    def __init__(self, *args: Any, chiedi_maggiore_eta: bool, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["accetto"].label = testo_con_link(
+            "Ho letto il regolamento della base e l'{link}",
+            "informativa sul trattamento dei dati",
+            senza_pagina=str(self.fields["accetto"].label),
+        )
+        if not chiedi_maggiore_eta:  # account che già risulta di un adulto (D-34)
+            del self.fields["maggiorenne"]
 
 
 class RicevutaForm(forms.Form):

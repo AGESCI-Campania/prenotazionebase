@@ -20,7 +20,10 @@ class UserAdmin(BaseUserAdmin):
     search_fields = ("email", "first_name", "last_name")
     fieldsets = (
         (None, {"fields": ("email", "password")}),
-        ("Dati personali", {"fields": ("first_name", "last_name")}),
+        (
+            "Dati personali",
+            {"fields": ("first_name", "last_name", "maggiore_eta", "maggiore_eta_il")},
+        ),
         (
             "Permessi",
             {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")},

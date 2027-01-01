@@ -4,8 +4,10 @@ from typing import Any
 
 from django.contrib.auth.models import Group
 from django.db import IntegrityError, transaction
+from django.db.models import Exists, OuterRef, Q, QuerySet
+from django.utils import timezone
 
-from .models import Nomina, Ruolo, User
+from .models import MaggioreEta, Nomina, Ruolo, User
 
 # Claim `groups` di Sestante → ruolo globale di Tana (D-28); gli altri gruppi si ignorano
 RUOLI_DA_SESTANTE = {
@@ -24,6 +26,26 @@ def ruoli_attivi(utente: User) -> set[str]:
     if not utente.is_authenticated:
         return set()
     return set(utente.nomine.filter(attiva=True).values_list("ruolo", flat=True))
+
+
+def solo_adulti(utenti: QuerySet[User]) -> QuerySet[User]:
+    """Chi Tana riconosce come adulto (D-34): ha o ha avuto un ruolo di gestione, oppure risulta
+    maggiorenne. Tana non conosce l'età di nessuno: gli altri non si sa."""
+    nomine = Nomina.objects.filter(utente=OuterRef("pk"))  # anche revocate
+    return utenti.filter(Q(Exists(nomine)) | ~Q(maggiore_eta=""))
+
+
+def e_adulto(utente: User) -> bool:
+    return solo_adulti(User.objects.filter(pk=utente.pk)).exists()
+
+
+def dichiara_maggiore_eta(utente: User) -> None:
+    """La persona ha spuntato la casella; la prima dichiarazione resta con la sua data."""
+    if utente.maggiore_eta == MaggioreEta.DICHIARATA:
+        return
+    utente.maggiore_eta = MaggioreEta.DICHIARATA
+    utente.maggiore_eta_il = timezone.now()
+    utente.save(update_fields=["maggiore_eta", "maggiore_eta_il"])
 
 
 def allinea_gruppi(utente: User) -> None:

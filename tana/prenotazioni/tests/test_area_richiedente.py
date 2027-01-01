@@ -93,7 +93,8 @@ def test_richiesta_in_tre_passi(
     assert cliente.post(risposta["Location"], {}).status_code == 200
     with django_capture_on_commit_callbacks(execute=True):
         risposta = cliente.post(
-            risposta["Location"], {"accetto": "on", "note": "Arriviamo alle 16"}
+            risposta["Location"],
+            {"accetto": "on", "maggiorenne": "on", "note": "Arriviamo alle 16"},
         )
     prenotazione = Prenotazione.objects.get()
     assert risposta["Location"] == reverse("prenotazioni:dettaglio", args=[prenotazione.numero])
@@ -149,7 +150,10 @@ def test_bivacco_e_uscita(cliente):
     cliente.post(
         url, {"tipo": "BIVACCO", "arrivo": data(30), "area_bivacco": "ACC", "persone_acc": 15}
     )
-    cliente.post(reverse("prenotazioni:nuova_passo", kwargs={"passo": 3}), {"accetto": "on"})
+    cliente.post(
+        reverse("prenotazioni:nuova_passo", kwargs={"passo": 3}),
+        {"accetto": "on", "maggiorenne": "on"},
+    )
     bivacco = Prenotazione.objects.get()
     assert (bivacco.partenza - bivacco.arrivo).days == 1
     passo_1(cliente)
@@ -162,7 +166,10 @@ def test_bivacco_e_uscita(cliente):
             "persone_uscita": 25,
         },
     )
-    cliente.post(reverse("prenotazioni:nuova_passo", kwargs={"passo": 3}), {"accetto": "on"})
+    cliente.post(
+        reverse("prenotazioni:nuova_passo", kwargs={"passo": 3}),
+        {"accetto": "on", "maggiorenne": "on"},
+    )
     uscita = Prenotazione.objects.exclude(pk=bivacco.pk).get()
     assert uscita.arrivo == uscita.partenza and not uscita.presenze.exists()
 
@@ -185,7 +192,7 @@ def test_date_occupate_non_si_inviano(cliente, richiedente, contatto):
     )
     url = reverse("prenotazioni:nuova_passo", kwargs={"passo": 3})
     assert "Accantonamento occupata" in cliente.get(url).content.decode()
-    risposta = cliente.post(url, {"accetto": "on"})
+    risposta = cliente.post(url, {"accetto": "on", "maggiorenne": "on"})
     assert risposta.status_code == 200
     assert Prenotazione.objects.count() == 1
 

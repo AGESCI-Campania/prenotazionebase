@@ -98,6 +98,7 @@ config/            settings/{base,dev,test,prod}.py, urls.py (rotta Wagtail SEMP
 tana/core/         healthz, manutenzione, scheduler, dati_iniziali, EventoStorico (P-03), storage privato
 tana/accounts/     User con login via email (AUTH_USER_MODEL = "accounts.User"), Nomina (ruoli = gruppi),
                    permessi.py (§6), adapters.py (Sestante, MFA), middleware MFA del superutente
+                   forms.py (registrazione), services.solo_adulti / dichiara_maggiore_eta (D-34)
                    backends.py (niente password per la gestione), inviti.py (inviti su Sestante, § 10 del contratto)
 tana/base/         Area, Struttura, Configurazione (singleton)
 tana/listini/      Listino, VersioneListino (immutabile se usata), VoceListino, Categoria; versione_applicabile (D-09)
@@ -112,7 +113,8 @@ tana/prenotazioni/ Prenotazione, PresenzaArea, Occupazione (exclusion constraint
 tana/listini/      views.py: /listino/ (listini in vigore); services.nuova_versione
 tana/gestione/     area /gestione/ (views, forms), statistiche.py, export.py (xlsx/csv); templates/gestione/
 tana/sito/         Wagtail: HomePage, PaginaContenuto, PaginaStrutture, PaginaRegolamento (PDF alla
-                   pubblicazione), PaginaRiservata; blocchi P-16; inizializza.py + contenuti_iniziali.py
+                   pubblicazione), PaginaRiservata; blocchi P-16; inizializza.py + contenuti_iniziali.py;
+                   informativa.py (pagina /informativa-privacy/, collegata solo se pubblicata, D-34)
 tana/aggiornamenti/ aggiornamento dal web (P-20): release GitHub, richiesta.json ↔ stato.json
 tana/core/pdf.py   WeasyPrint (import pigro); documenti delle prenotazioni in tana/prenotazioni/documenti.py
 templates/         base.html (estende agesci_theme/base.html); statiche e autonome (niente extends, tag o

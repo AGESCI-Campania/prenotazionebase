@@ -205,6 +205,7 @@ WAGTAIL_PASSWORD_RESET_ENABLED = False
 # --- allauth (D-15, D-28) ---------------------------------------------------------------
 ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
+ACCOUNT_FORMS = {"signup": "tana.accounts.forms.RegistrazioneForm"}  # maggiore età (D-34)
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_UNIQUE_EMAIL = True
 ACCOUNT_USER_MODEL_USERNAME_FIELD = None

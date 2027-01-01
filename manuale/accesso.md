@@ -13,7 +13,8 @@
   da solo quando si conferma la prima richiesta (vedi {doc}`richiedenti`), e per rientrare si
   imposta la password con **Password dimenticata?**. Chi preferisce può crearlo prima da
   «Registrati» (password di almeno 10 caratteri, non solo numeri, non troppo simile ai propri
-  dati), confermando l'indirizzo con il link ricevuto per email.
+  dati), dichiarando di essere maggiorenne e confermando l'indirizzo con il link ricevuto per
+  email.
 
   Chi ha un ruolo di gestione (Pattuglia, amministrazione, responsabile, redazione, segreteria)
   **non può entrare con email e password**, nemmeno se ne ha impostata una: entra sempre con

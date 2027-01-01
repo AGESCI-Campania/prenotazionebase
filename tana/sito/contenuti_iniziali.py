@@ -117,6 +117,17 @@ PAGINE: list[dict[str, Any]] = [
             },
         ],
     },
+    {
+        # Bozza scritta su ciò che fa Tana: la pubblica la redazione dopo l'approvazione della
+        # segreteria regionale (D-34); l'indirizzo è quello di `informativa.SLUG`
+        "slug": "informativa-privacy",
+        "tipo": "PaginaContenuto",
+        "titolo": "Informativa sul trattamento dei dati",
+        "riassunto": "Quali dati personali tratta Tana e perché.",
+        "corpo_da_file": "informativa-privacy.json",
+        "bozza": True,
+        "nei_menu": False,
+    },
 ]
 
 # Vecchi indirizzi del Google Site che cambiano (P-17): percorso → destinazione

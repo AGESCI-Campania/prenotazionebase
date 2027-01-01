@@ -42,6 +42,13 @@ A ogni pubblicazione della pagina **regolamento** Tana rigenera il PDF: compare 
 («Scarica il regolamento in PDF») e viene allegato alle email di conferma delle prenotazioni.
 Aggiorna anche la data «aggiornato a».
 
+## L'informativa sul trattamento dei dati
+
+La pagina **Informativa sul trattamento dei dati** nasce in bozza, con le parti «Da completare».
+**Pubblicala solo dopo l'approvazione della segreteria regionale**, tolto l'avviso iniziale. Da quel
+momento Tana la collega da sola in fondo a ogni pagina, nella richiesta di prenotazione e nella
+registrazione. Non cambiare il suo indirizzo (`informativa-privacy`): i collegamenti sparirebbero.
+
 ## Strutture
 
 Le strutture della base (nome, uso, ordine, descrizione, galleria di immagini facoltativa) sono

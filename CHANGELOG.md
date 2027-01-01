@@ -5,6 +5,11 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+### Novità
+
+- Chi prenota o si registra con email e password dichiara di essere maggiorenne. Gli account già presenti sono considerati maggiorenni e non vedono la casella.
+- **Informativa sul trattamento dei dati**: l'aggiornamento crea la pagina del sito in bozza, da completare e far approvare alla segreteria regionale. Quando la redazione la pubblica, compaiono i collegamenti in fondo alle pagine, nella richiesta e nella registrazione.
+
 ## v1.0.18 — 2026-12-30
 
 ### Novità
