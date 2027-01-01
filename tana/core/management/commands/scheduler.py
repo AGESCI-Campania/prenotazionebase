@@ -10,7 +10,8 @@ Scadenze (sempre servizi di dominio):
 - anonimizzazione dei dati personali dopo 10 anni (D-18);
 - account non più usati o mai confermati: avviso e cancellazione, una volta al giorno (D-36);
 - richieste senza account non confermate entro 24 ore: cancellate (D-33);
-- controllo giornaliero dell'ultima release per l'aggiornamento dal web (P-20).
+- controllo giornaliero dell'ultima release per l'aggiornamento dal web (P-20);
+- rotazione del registro e cancellazione di registri, accessi e sessioni scaduti (D-36).
 """
 
 import logging
@@ -23,6 +24,7 @@ from django.core.management.base import BaseCommand, CommandParser
 from django.db import close_old_connections
 
 from tana.aggiornamenti.services import controllo_periodico
+from tana.core.conservazione import pulisci_registri
 from tana.prenotazioni.consensi import scadi_consensi
 from tana.prenotazioni.conservazione import anonimizza_scadute
 from tana.prenotazioni.conservazione_account import conserva_account
@@ -40,6 +42,7 @@ SCADENZE: list[Callable[[], object]] = [
     conserva_account,
     pulisci_richieste_da_confermare,
     controllo_periodico,
+    pulisci_registri,
 ]
 
 

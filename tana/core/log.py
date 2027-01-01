@@ -33,10 +33,10 @@ def configurazione(cartella: Path) -> dict[str, Any]:
         "handlers": {
             "console": {"class": "logging.StreamHandler", "formatter": "semplice"},
             "file": {
-                "class": "logging.handlers.RotatingFileHandler",
+                # Più processi scrivono lo stesso file: lo ruota lo scheduler
+                # (tana.core.conservazione), qui si riapre quando viene rinominato
+                "class": "logging.handlers.WatchedFileHandler",
                 "filename": str(cartella / "tana.log"),
-                "maxBytes": 5 * 1024 * 1024,
-                "backupCount": 5,
                 "formatter": "semplice",
             },
             "mail_admins": {
