@@ -252,6 +252,9 @@ esenzione dell'acconto. P-03.
   con evidenza dei messaggi senza risposta per la Pattuglia.
 - I contatti telefonici dell'altro gruppo si condividono solo su richiesta e con l'autorizzazione
   dell'interessato; la gestione si limita a mediare la richiesta.
+- L'autorizzazione si può revocare in qualunque momento, anche a prenotazione annullata o
+  conclusa: l'altro gruppo non vede più il telefono. La revoca è definitiva, come il diniego, è
+  registrata nello storico e non manda email.
 
 ### D-17 — Calendario pubblico
 Solo libero/occupato per accantonamento e tende, nessun nome di gruppo. Mostra le mezze

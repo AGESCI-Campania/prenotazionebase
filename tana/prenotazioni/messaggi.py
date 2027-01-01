@@ -178,6 +178,24 @@ def rispondi_telefono(
     return richiesta
 
 
+@transaction.atomic
+def revoca_telefono(richiesta: RichiestaTelefono, *, utente: Any) -> RichiestaTelefono:
+    """Il referente non condivide più il telefono: definitivo, in qualunque stato della
+    prenotazione, senza email."""
+    if not permessi.e_titolare(utente, richiesta.a):
+        raise PermissionDenied("Solo il referente interessato può revocare.")
+    richiesta = RichiestaTelefono.objects.select_for_update().get(pk=richiesta.pk)
+    if richiesta.stato != StatoTelefono.AUTORIZZATA:
+        raise ValidationError("Il telefono non è condiviso con questo gruppo.")
+    richiesta.stato = StatoTelefono.REVOCATA
+    richiesta.revocata_il = timezone.now()
+    richiesta.save(update_fields=["stato", "revocata_il"])
+    registra_evento(
+        richiesta.a, "telefono revocato", utente=utente, dopo={"a": richiesta.da.numero}
+    )
+    return richiesta
+
+
 def telefoni_visibili(prenotazione: Prenotazione) -> list[tuple[Prenotazione, Contatto]]:
     """Referenti degli altri gruppi che hanno autorizzato a mostrare il telefono."""
     risultato = []

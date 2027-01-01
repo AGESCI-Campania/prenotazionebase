@@ -172,6 +172,9 @@ giornata genitori, serve il consenso del gruppo presente.
   «Messaggio» e premi **Invia**: l'altra parte riceve un'email.
 - **Gruppi negli stessi giorni**: puoi **chiedere il telefono** del referente di un altro gruppo;
   lo vedi solo se lui lo autorizza. Allo stesso modo puoi **autorizzare** o no chi chiede il tuo.
+  Se ci ripensi, accanto a ogni gruppo che hai autorizzato premi **Non condividere più**: da
+  subito non vede più il tuo telefono. La scelta è definitiva (quel gruppo non può chiederlo di
+  nuovo) e non gli arriva nessuna email.
 
 ### Documenti
 
