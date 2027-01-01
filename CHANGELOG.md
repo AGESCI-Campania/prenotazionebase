@@ -5,6 +5,8 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.21 — 2027-01-01
+
 ### Novità
 
 - **Account non più usati**: dopo 24 mesi senza accessi Tana li cancella, con un avviso via email almeno 30 giorni prima. Per tenerli basta accedere. Restano sempre gli account con un ruolo attivo o con prenotazioni aperte; le prenotazioni restano, e chi si registra di nuovo con la stessa email le ritrova.
