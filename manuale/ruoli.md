@@ -34,6 +34,7 @@ Chi ha un ruolo di gestione entra **solo** con «Accedi con SSO AGESCI Campania�
 | Prenotazioni per conto della gestione, date bloccate | | ✓ | | |
 | Listini, categorie, configurazione, modalità demo | | ✓ | | |
 | Aggiornamenti di Tana | | ✓ | | |
+| Riepilogo **Conservazione dei dati** | | ✓ | | |
 | Editor del sito: pagine, immagini, documenti | | ✓ | ✓ | |
 | Strutture nell'editor del sito | | ✓ | | |
 | Assegnare e revocare **Pattuglia** e **Redazione** (con l'invito su Sestante) | | ✓ | | ✓ |

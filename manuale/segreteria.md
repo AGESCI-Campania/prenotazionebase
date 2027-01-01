@@ -42,6 +42,9 @@ ricorda che la persona deve farsi creare l'account dalla Segreteria regionale.
 **Revocare**: accanto al ruolo, **revoca**. Se era l'ultimo ruolo di una persona non ancora
 iscritta su Sestante, anche l'invito viene revocato.
 
+Gli account con un **ruolo attivo** restano anche se non vengono usati (gli altri si cancellano
+dopo 24 mesi senza accessi: vedi {doc}`automatismi`).
+
 ```{figure} schermate/utenti-ruoli.png
 :alt: Utenti e ruoli: una riga per utente con tutti i suoi ruoli.
 

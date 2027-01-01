@@ -192,6 +192,18 @@ Finché la prenotazione è in esame, approvata o confermata puoi premere **Annul
 prenotazione**, con un motivo facoltativo. Le date tornano libere; l'acconto già versato resta alla
 base.
 
+## Account non usati
+
+- **Se non accedi da 24 mesi** il tuo account viene cancellato. Almeno **30 giorni prima** ricevi
+  l'email «Il tuo account di Tana sta per essere cancellato», con la data: **per tenerlo basta
+  accedere** prima di quel giorno (se non ricordi la password usa **Password dimenticata?** nella
+  pagina «Accedi»). Se non ti serve più non devi fare nulla.
+- L'account non viene cancellato finché hai una prenotazione ancora aperta.
+- Le prenotazioni già fatte restano alla base per la contabilità: se ti registri di nuovo con la
+  **stessa email** e la confermi, le ritrovi.
+- **Se ti registri da «Registrati», conferma l'email entro 30 giorni** con il link ricevuto: una
+  registrazione mai confermata viene poi cancellata, senza altri avvisi.
+
 ## Informazioni riservate
 
 La pagina «Info per chi è in base» (menu «La base» › «Info») è visibile solo ai gruppi con una
