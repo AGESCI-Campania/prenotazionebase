@@ -103,7 +103,7 @@
       </form>
     </div></div>
 
-    {% if vicini or telefoni_da_autorizzare %}
+    {% if vicini or telefoni_da_autorizzare or telefoni_autorizzati %}
       <div class="card mt-5"><div class="card-body">
         <h2 class="fs-lg">Gruppi negli stessi giorni</h2>
         {% for richiesta in telefoni_da_autorizzare %}
@@ -124,13 +124,24 @@
               {% if richiesta.stato == "AUTORIZZATA" %}
                 {% for altro, contatto in telefoni_visibili %}{% if altro.pk == vicino.pk %}<a href="tel:{{ contatto.telefono }}">{{ contatto.nome }} · {{ contatto.telefono }}</a>{% endif %}{% endfor %}
               {% elif richiesta.stato == "IN_ATTESA" %}<span class="small fg-2">telefono chiesto</span>
-              {% elif richiesta.stato == "NEGATA" %}<span class="small fg-2">telefono non condiviso</span>
+              {% elif richiesta.stato == "NEGATA" or richiesta.stato == "REVOCATA" %}<span class="small fg-2">telefono non condiviso</span>
               {% else %}
                 <form method="post" action="{% url 'prenotazioni:chiedi_telefono' p.numero vicino.numero %}">{% csrf_token %}<button class="btn-outline theme-primary" type="submit">Chiedi il telefono</button></form>
               {% endif %}
             </li>
           {% endfor %}
         </ul>
+        {% if telefoni_autorizzati %}
+          <p class="small fg-2 mt-5">Hai autorizzato a vedere il tuo telefono:</p>
+          <ul class="list-unstyled mb-0">
+            {% for richiesta in telefoni_autorizzati %}
+              <li class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <span>{{ richiesta.da.gruppo|default:richiesta.da.numero }}</span>
+                <form method="post" action="{% url 'prenotazioni:revoca_telefono' richiesta.pk %}">{% csrf_token %}<button class="btn-outline theme-danger" type="submit">Non condividere più</button></form>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
       </div></div>
     {% endif %}
   </div>

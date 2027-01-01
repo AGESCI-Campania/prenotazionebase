@@ -9,6 +9,7 @@ Variabile nuova in `.env`, da aggiungere **prima** di aggiornare (anche vuota): 
 
 ### Novità
 
+- **Non condividere più il telefono**: chi ha autorizzato un altro gruppo a vedere il suo telefono può ripensarci, dalla pagina della prenotazione. La revoca è immediata e definitiva.
 - **Ruoli per Timone**: chi gestisce gli account regionali può vedere in Timone chi ha quali ruoli di gestione in Tana, in sola lettura. Nessun dato sulle prenotazioni. Resta spento finché non si imposta il token, da attivare dopo la pubblicazione dell'informativa.
 
 ## v1.0.19 — 2027-01-01

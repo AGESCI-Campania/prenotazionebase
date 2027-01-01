@@ -13,6 +13,7 @@ urlpatterns = [
     path("conferma/<str:token>/", views.conferma_richiesta, name="conferma_richiesta"),
     path("consensi/<int:pk>/", views.rispondi_consenso, name="rispondi_consenso"),
     path("telefono/<int:pk>/", views.rispondi_telefono, name="rispondi_telefono"),
+    path("telefono/<int:pk>/revoca/", views.revoca_telefono, name="revoca_telefono"),
     path("<str:numero>/", views.dettaglio, name="dettaglio"),
     path("<str:numero>/ricevuta/", views.carica_ricevuta, name="carica_ricevuta"),
     path("<str:numero>/ricevute/<int:pk>/", views.ricevuta, name="ricevuta"),

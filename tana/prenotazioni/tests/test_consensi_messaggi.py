@@ -2,14 +2,23 @@ import datetime
 
 import pytest
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.urls import reverse
 from django.utils import timezone
 
 from tana.accounts.models import User
 from tana.base.models import Area, Configurazione
+from tana.core.models import EventoStorico
 from tana.listini.models import Listino, VersioneListino
 from tana.listini.services import listini_in_vigore
 from tana.prenotazioni import consensi, contributo, disponibilita, flusso, messaggi
-from tana.prenotazioni.models import AttivitaGiornaliera, Contatto, RichiestaConsenso, Stato
+from tana.prenotazioni.models import (
+    AttivitaGiornaliera,
+    Contatto,
+    Prenotazione,
+    RichiestaConsenso,
+    RichiestaTelefono,
+    Stato,
+)
 from tana.prenotazioni.services import crea_blocco
 
 from .utils import CASELLA_BASE, richiesta, tra
@@ -312,3 +321,95 @@ def test_telefono_solo_se_autorizzato(email, richiedente, contatto, secondo, con
     ((altro, referente),) = messaggi.telefoni_visibili(cambio)
     assert altro == primo and referente.telefono == "3331234567"
     assert messaggi.telefoni_visibili(primo) == []  # non è reciproco
+
+
+# --- Revoca del telefono ----------------------------------------------------------------
+
+
+@pytest.fixture
+def condiviso(richiedente, contatto, secondo, contatto2):
+    """Il secondo gruppo vede il telefono del primo."""
+    primo = richiesta(richiedente, contatto, arrivo=10, partenza=15)
+    cambio = richiesta(secondo, contatto2, arrivo=15, partenza=18, gruppo="Salerno 3")
+    domanda = messaggi.chiedi_telefono(cambio, primo, utente=secondo)
+    return messaggi.rispondi_telefono(domanda, utente=richiedente, autorizza=True)
+
+
+def test_revoca_del_telefono(email, condiviso, richiedente, secondo):
+    primo, cambio = condiviso.a, condiviso.da
+    consenso_il = condiviso.risposta_il
+    inviate = len(email.inviate)
+    revocata = email(messaggi.revoca_telefono, condiviso, utente=richiedente)
+    assert revocata.stato == "REVOCATA" and revocata.revocata_il
+    assert revocata.risposta_il == consenso_il
+    assert messaggi.telefoni_visibili(cambio) == []
+    assert len(email.inviate) == inviate
+    evento = EventoStorico.objects.get(azione="telefono revocato")
+    assert evento.object_id == str(primo.pk) and evento.utente == richiedente
+    assert evento.dati_dopo == {"a": cambio.numero}
+    # Definitiva: non si richiede di nuovo, né si autorizza
+    assert messaggi.chiedi_telefono(cambio, primo, utente=secondo).stato == "REVOCATA"
+    with pytest.raises(ValidationError):
+        messaggi.rispondi_telefono(revocata, utente=richiedente, autorizza=True)
+
+
+def test_revoca_solo_dal_referente_interessato(condiviso, secondo, admin):
+    for utente in (secondo, admin):
+        with pytest.raises(PermissionDenied):
+            messaggi.revoca_telefono(condiviso, utente=utente)
+    condiviso.refresh_from_db()
+    assert condiviso.stato == "AUTORIZZATA" and condiviso.revocata_il is None
+
+
+def test_doppia_revoca(condiviso, richiedente):
+    copia = RichiestaTelefono.objects.get(pk=condiviso.pk)
+    messaggi.revoca_telefono(condiviso, utente=richiedente)
+    # Anche con un oggetto letto prima della revoca vale lo stato nel database
+    with pytest.raises(ValidationError):
+        messaggi.revoca_telefono(copia, utente=richiedente)
+    assert EventoStorico.objects.filter(azione="telefono revocato").count() == 1
+
+
+@pytest.mark.parametrize("stato", ["IN_ATTESA", "NEGATA"])
+def test_revoca_solo_da_autorizzata(condiviso, richiedente, stato):
+    RichiestaTelefono.objects.filter(pk=condiviso.pk).update(stato=stato)
+    with pytest.raises(ValidationError):
+        messaggi.revoca_telefono(condiviso, utente=richiedente)
+    condiviso.refresh_from_db()
+    assert condiviso.stato == stato and condiviso.revocata_il is None
+
+
+@pytest.mark.parametrize("stato", [Stato.ANNULLATA, Stato.CHIUSA])
+def test_revoca_con_prenotazione_non_piu_attiva(client, condiviso, richiedente, stato):
+    Prenotazione.objects.filter(pk=condiviso.a_id).update(stato=stato)
+    client.force_login(richiedente)
+    url = reverse("prenotazioni:revoca_telefono", args=[condiviso.pk])
+    pagina = client.get(reverse("prenotazioni:dettaglio", args=[condiviso.a.numero]))
+    assert url in pagina.content.decode()  # il riquadro c'è anche senza gruppi vicini
+    client.post(url)
+    condiviso.refresh_from_db()
+    assert condiviso.stato == "REVOCATA"
+
+
+def test_revoca_dalla_pagina(client, condiviso, richiedente, secondo):
+    url = reverse("prenotazioni:revoca_telefono", args=[condiviso.pk])
+    del_primo = reverse("prenotazioni:dettaglio", args=[condiviso.a.numero])
+    del_secondo = reverse("prenotazioni:dettaglio", args=[condiviso.da.numero])
+    assert client.post(url).status_code == 302  # senza login: alla pagina di accesso
+    client.force_login(secondo)
+    assert "tel:3331234567" in client.get(del_secondo).content.decode()
+    assert client.post(url).status_code == 404
+    client.force_login(richiedente)
+    assert client.get(url).status_code == 405
+    condiviso.refresh_from_db()
+    assert condiviso.stato == "AUTORIZZATA"
+    pagina = client.get(del_primo).content.decode()
+    assert "Non condividere più" in pagina and "Salerno 3" in pagina
+    risposta = client.post(url, follow=True)
+    assert risposta.redirect_chain == [(del_primo, 302)]
+    pagina = risposta.content.decode()
+    assert "non è più condiviso" in pagina and url not in pagina
+    client.force_login(secondo)
+    pagina = client.get(del_secondo).content.decode()
+    assert "3331234567" not in pagina and "telefono non condiviso" in pagina
+    assert "Chiedi il telefono" not in pagina

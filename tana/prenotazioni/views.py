@@ -153,6 +153,9 @@ def dettaglio(request: HttpRequest, numero: str) -> HttpResponse:
             stato=RichiestaTelefono.StatoRichiesta.IN_ATTESA
         ).select_related("da"),
         "telefoni_visibili": messaggi.telefoni_visibili(prenotazione),
+        "telefoni_autorizzati": prenotazione.telefoni_richiesti.filter(
+            stato=RichiestaTelefono.StatoRichiesta.AUTORIZZATA
+        ).select_related("da"),
         "documenti": [(t, documenti.TIPI[t]) for t in documenti.disponibili(prenotazione)],
     }
     return render(request, "prenotazioni/dettaglio.html", contesto)
@@ -249,6 +252,19 @@ def rispondi_telefono(request: HttpRequest, pk: int) -> HttpResponse:
         )
     except ValidationError as errore:
         _errori(request, errore)
+    return redirect(prenotazione_url(richiesta.a))
+
+
+@login_required
+@require_POST
+def revoca_telefono(request: HttpRequest, pk: int) -> HttpResponse:
+    richiesta = get_object_or_404(RichiestaTelefono, pk=pk, a__richiedente=request.user)
+    try:
+        messaggi.revoca_telefono(richiesta, utente=request.user)
+    except ValidationError as errore:
+        _errori(request, errore)
+    else:
+        messages.success(request, "Il tuo telefono non è più condiviso con quel gruppo.")
     return redirect(prenotazione_url(richiesta.a))
 
 
