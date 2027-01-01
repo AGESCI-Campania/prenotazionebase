@@ -25,4 +25,5 @@ urlpatterns = [
     path("statistiche/", views.statistiche_anno, name="statistiche"),
     path("export/", views.esporta, name="export"),
     path("aggiornamenti/", views.aggiornamenti, name="aggiornamenti"),
+    path("conservazione/", views.conservazione, name="conservazione"),
 ]

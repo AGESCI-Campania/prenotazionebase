@@ -28,10 +28,19 @@ from tana.accounts.services import nomina_per_email, revoca
 from tana.aggiornamenti import services as servizi_aggiornamenti
 from tana.aggiornamenti.models import ReleaseGitHub, RichiestaAggiornamento
 from tana.base.models import Area, Configurazione
+from tana.core.models import GiornoConservazione
 from tana.core.services import storico
 from tana.listini.models import Categoria, Listino, VersioneListino
 from tana.listini.services import nuova_versione
-from tana.prenotazioni import consensi, contributo, demo, documenti, flusso, messaggi
+from tana.prenotazioni import (
+    consensi,
+    conservazione_account,
+    contributo,
+    demo,
+    documenti,
+    flusso,
+    messaggi,
+)
 from tana.prenotazioni.models import (
     BloccoTecnico,
     Occupazione,
@@ -108,6 +117,7 @@ SEZIONI_MENU = {
         "categorie",
         "configurazione",
         "aggiornamenti",
+        "conservazione",
         "utenti",
     },
     "report": {"statistiche", "export"},
@@ -1085,5 +1095,34 @@ def aggiornamenti(request: HttpRequest) -> HttpResponse:
             "ultima": in_corso,
             "storico": RichiestaAggiornamento.objects.all()[:20],
             "recente": servizi_aggiornamenti.autenticazione_recente(request),
+        },
+    )
+
+
+# --- Conservazione dei dati (D-36) ------------------------------------------------------
+
+
+@accesso(permessi.e_amministrazione)
+def conservazione(request: HttpRequest) -> HttpResponse:
+    adesso = timezone.now()
+    # Solo i giorni in cui è successo qualcosa
+    giorni = list(
+        GiornoConservazione.objects.exclude(
+            avvisati=0, cancellati=0, non_confermati=0, errori=0
+        ).order_by("-giorno")[:90]
+    )
+    return _render(
+        request,
+        "gestione/conservazione.html",
+        "conservazione",
+        {
+            "mesi_senza_accessi": conservazione_account.ANNI_SENZA_ACCESSI * 12,
+            "giorni_preavviso": conservazione_account.PREAVVISO.days,
+            "giorni_conferma": conservazione_account.ATTESA_CONFERMA.days,
+            "in_scadenza": conservazione_account.avvisati(adesso).count(),
+            "prima_cancellazione": conservazione_account.prima_cancellazione(adesso),
+            "giorni": giorni,
+            "con_errori": any(g.errori for g in giorni),
+            "ultima": GiornoConservazione.objects.order_by("-giorno").first(),
         },
     )
