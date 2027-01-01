@@ -89,15 +89,6 @@
   .tana-calendario__area b { display: none; }
 }
 
-/* Piè di pagina in fondo alla finestra sulle pagine corte (il main cresce fino al footer); sulle
-   pagine lunghe scorre con il contenuto. Non resta fisso: a differenza di Plancia non c'è una
-   barra laterale e occuperebbe spazio a ogni schermata. */
-.ag-scroll-area {
-  display: flex;
-  flex-direction: column;
-}
-.ag-scroll-area > main { flex: 1 0 auto; }
-
 /* Piè di pagina compatto, senza spazi vuoti. Una riga
    (marchio, link, contatti) che va a capo sugli schermi stretti, più la barra in fondo. */
 .tana-footer { padding-block: 0.75rem; }
@@ -142,10 +133,6 @@
   margin-top: 0.5rem;
   padding-top: 0.5rem;
 }
-@media (max-width: 1023.98px) {
-  body { min-height: 100dvh; }
-}
-
 /* Gestione su telefono e tablet: barra del menu a tutta larghezza, che resta in cima mentre si
    scorre senza coprire il contenuto. Il contenitore del tema ha overflow hidden, che bloccherebbe
    position: sticky: qui diventa clip. */

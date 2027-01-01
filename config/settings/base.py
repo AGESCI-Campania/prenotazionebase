@@ -179,7 +179,8 @@ STORAGES = {
 
 # --- Tema regionale (D-21, P-08) --------------------------------------------------------
 AGESCI_THEME_BRANCA = "eg"  # base verde, ricolorata con la palette della base in tana.css
-AGESCI_THEME_NOME = "Base Scout «Gianni Sabatino»"
+AGESCI_THEME_NOME = "Base Scout Regionale Gianni Sabatino"
+AGESCI_THEME_SOTTOTITOLO = "Aiello del Sabato (AV)"  # sotto il nome nella testata, da 768px
 AGESCI_THEME_LOGO_NAVBAR = "tana/img/logo/lupo-base-aiello.svg"
 
 # --- Wagtail (D-30) ---------------------------------------------------------------------

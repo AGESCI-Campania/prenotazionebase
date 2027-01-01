@@ -5,6 +5,13 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.23 — 2027-01-01
+
+### Novità
+
+- Il nome in testata, nel titolo delle pagine e nel piè di pagina è «Base Scout Regionale Gianni Sabatino». Da tablet e computer, sotto il nome in testata c'è anche «Aiello del Sabato (AV)».
+- Tema regionale 3.0.0a11, che ora gestisce da solo il piè di pagina in fondo alle pagine corte.
+
 ## v1.0.22 — 2027-01-01
 
 ### Novità

@@ -88,7 +88,7 @@ Aggiorna questa tabella e `CHANGELOG.md` alla fine di ogni fase.
 - Python **≥ 3.14**, Django **6.1**, PostgreSQL **18** (necessario: `daterange` + exclusion
   constraint con `btree_gist`), **uv** (mai pip), mise facoltativo.
 - **Wagtail 8.1** per il sito della base (licenza BSD-3-Clause), integrato nello stesso progetto.
-- Tema **`django-agesci-campania-theme` 3.0.0a10** (Bootstrap 6 **alpha**: non usare classi o
+- Tema **`django-agesci-campania-theme` 3.0.0a11** (Bootstrap 6 **alpha**: non usare classi o
   JavaScript di Bootstrap 5; regole in <https://django-agesci-campania-theme.readthedocs.io/it/latest/llms.txt>),
   branca `eg` ricolorata con la palette della base in `static/tana/css/tana.css` (P-08).
   Aggiornamento del tema: `uv add --prerelease allow django-agesci-campania-theme`.
