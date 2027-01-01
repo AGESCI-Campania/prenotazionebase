@@ -5,6 +5,14 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.22 — 2027-01-01
+
+### Novità
+
+- **Meno dati a servizi esterni**: caratteri e componenti grafici ora arrivano dal sito di Tana. Chi visita le pagine non comunica più il suo indirizzo IP a Google Fonts e jsDelivr. Le mappe restano di Google Maps o OpenStreetMap.
+- Tema regionale 3.0.0a10: testi di avvisi, etichette e pulsanti più leggibili; verde e rosso pieni leggermente più scuri.
+- La bozza dell'informativa per le nuove installazioni non cita più Google Fonts e jsDelivr. Quella già pubblicata va aggiornata a mano, dopo l'aggiornamento.
+
 ## v1.0.21 — 2027-01-01
 
 ### Novità
