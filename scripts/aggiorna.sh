@@ -272,7 +272,7 @@ stato backup "Backup del database" 60
 mkdir -p backups aggiornamenti
 BACKUP="backups/tana-db-$(date +%Y%m%d-%H%M%S)-pre-${VERSIONE#v}.sql.gz"
 # Nome provvisorio fino alla fine: un dump interrotto non deve sembrare un backup
-PARZIALE="backups/.$(basename "$BACKUP").parziale"
+PARZIALE="backups/.${BACKUP#backups/}.parziale"
 info "Backup del database in $BACKUP"
 # Contiene dati personali: leggibile solo da proprietario e gruppo, come gli archivi di backup.sh.
 # umask solo qui: per tutto lo script cambierebbe anche i permessi del codice copiato nelle immagini
