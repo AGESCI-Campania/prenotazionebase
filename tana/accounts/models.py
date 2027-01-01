@@ -54,6 +54,10 @@ class User(AbstractUser):
         "maggiore età", max_length=12, choices=MaggioreEta.choices, blank=True
     )
     maggiore_eta_il = models.DateTimeField("maggiore età dal", null=True, blank=True)
+    # Email «il tuo account sta per essere cancellato» (D-36): vuoto se non è in scadenza
+    avviso_cancellazione_il = models.DateTimeField(
+        "avviso di cancellazione del", null=True, blank=True, editable=False
+    )
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS: ClassVar[list[str]] = []

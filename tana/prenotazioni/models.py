@@ -98,6 +98,14 @@ class Prenotazione(models.Model):
         blank=True,
         related_name="prenotazioni",
     )
+    impronta_richiedente = models.CharField(
+        max_length=64,
+        blank=True,
+        editable=False,
+        db_index=True,
+        help_text="Impronta dell'email dell'account cancellato (D-36): se la persona si registra "
+        "di nuovo con la stessa email ritrova la prenotazione.",
+    )
     contatto = models.ForeignKey(
         Contatto,
         on_delete=models.PROTECT,
@@ -579,7 +587,14 @@ class Messaggio(models.Model):
         help_text="Gruppo che scrive; vuoto se scrive la gestione.",
     )
     mittente = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="messaggi_inviati"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="messaggi_inviati",
+    )
+    mittente_nome = models.CharField(
+        max_length=200, blank=True, help_text="Solo se il suo account è stato cancellato (D-36)."
     )
     testo = models.TextField()
     letto = models.BooleanField(default=False, help_text="Letto dall'altra parte.")

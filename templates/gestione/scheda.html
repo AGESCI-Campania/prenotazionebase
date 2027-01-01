@@ -97,7 +97,7 @@
       <h2 class="fs-lg">Messaggi con il gruppo</h2>
       {% for m in conversazione.messaggi.all %}
         <div class="mb-5{% if not m.da_prenotazione_id %} text-end{% endif %}">
-          <div class="small fg-2">{{ m.inviato_il|date:"j F, H:i"|lower }} · {% if m.da_prenotazione_id %}{{ p.gruppo|default:"gruppo" }}{% else %}Pattuglia ({{ m.mittente }}){% endif %}</div>
+          <div class="small fg-2">{{ m.inviato_il|date:"j F, H:i"|lower }} · {% if m.da_prenotazione_id %}{{ p.gruppo|default:"gruppo" }}{% else %}Pattuglia ({{ m.mittente|default:m.mittente_nome }}){% endif %}</div>
           <div class="border rounded-5 p-3 d-inline-block text-start">{{ m.testo|linebreaksbr }}</div>
         </div>
       {% empty %}<p class="small fg-2">Nessun messaggio.</p>{% endfor %}
@@ -111,7 +111,7 @@
       <h2 class="fs-lg">Storico</h2>
       <ul class="list-unstyled small mb-0">
         {% for e in storico %}
-          <li class="mb-3"><b>{{ e.creato_il|date:"d/m/Y H:i" }}</b> · {{ e.azione }}{% if e.utente %} · {{ e.utente }}{% endif %}{% if e.deciso_da %} · deciso da {{ e.deciso_da }}{% endif %}{% if e.motivazione %}<br><span class="fg-2">{{ e.motivazione }}</span>{% endif %}</li>
+          <li class="mb-3"><b>{{ e.creato_il|date:"d/m/Y H:i" }}</b> · {{ e.azione }}{% if e.utente or e.utente_nome %} · {{ e.utente|default:e.utente_nome }}{% endif %}{% if e.deciso_da %} · deciso da {{ e.deciso_da }}{% endif %}{% if e.motivazione %}<br><span class="fg-2">{{ e.motivazione }}</span>{% endif %}</li>
         {% empty %}<li class="fg-2">Nessun evento.</li>{% endfor %}
       </ul>
     </div></div>

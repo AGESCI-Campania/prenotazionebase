@@ -10,7 +10,7 @@ from django.db.models import QuerySet
 from django.utils import timezone
 
 from tana.base.models import Configurazione
-from tana.core.services import registra_evento
+from tana.core.services import registra_evento, storico
 
 from .models import Contatto, Conversazione, Prenotazione
 
@@ -50,9 +50,12 @@ def anonimizza(prenotazione: Prenotazione) -> None:
     prenotazione.telefoni_chiesti.all().delete()
     prenotazione.telefoni_richiesti.all().delete()
     prenotazione.richiedente = None
+    prenotazione.impronta_richiedente = ""
     prenotazione.note = ""
     prenotazione.anonimizzata_il = timezone.now()
     prenotazione.save()
+    # Nello storico non resta il nome di chi ha operato (D-36)
+    storico(prenotazione).update(utente=None, utente_nome="")
     for contatto in contatti:
         _anonimizza_contatto(contatto)
     registra_evento(prenotazione, "dati personali anonimizzati (D-18)")

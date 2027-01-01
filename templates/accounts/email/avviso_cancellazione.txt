@@ -1,0 +1,13 @@
+{% autoescape off %}Buongiorno,
+
+non usi il tuo account di Tana, la piattaforma di prenotazione della Base Scout «Gianni Sabatino», da quasi due anni. Per non conservare dati che non servono più, lo cancelleremo dal {{ dal|date:"j F Y"|lower }}.
+
+Se vuoi tenerlo basta accedere prima di quella data:
+
+{{ accesso }}
+
+Se invece non ti serve più non devi fare nulla. Le prenotazioni già fatte restano alla base per la contabilità; se un giorno ti registri di nuovo con questo indirizzo le ritrovi.
+
+Se non riesci ad accedere, rispondi a questa email.
+
+{% include "prenotazioni/email/_firma.txt" %}{% endautoescape %}
