@@ -531,7 +531,8 @@ Decisa da Andrea l'1/1/2027; i tempi sono quelli dell'informativa pubblicata.
 - **Account** senza accessi da **24 mesi** (dall'ultimo accesso o, se non c'è mai stato, dalla
   creazione): cancellati dallo scheduler, con un **avviso via email almeno 30 giorni prima**. Per
   conservarli basta accedere. Senza un avviso partito non si cancella nulla; in modalità demo
-  (D-32) non partono avvisi, quindi nemmeno cancellazioni.
+  (D-32) non partono avvisi, quindi nemmeno cancellazioni. Un accesso o un ruolo nuovo annullano
+  l'avviso: se l'account torna inutilizzato ne serve un altro.
 - **Mai** cancellati: chi ha un ruolo di gestione attivo, chi ha prenotazioni ancora aperte, il
   superutente tecnico.
 - **Le prenotazioni restano** per il loro tempo (D-18), senza account. Se la persona si registra di

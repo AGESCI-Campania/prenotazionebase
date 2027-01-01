@@ -349,11 +349,13 @@ def test_prenotazioni_chiuse_non_trattengono(stato, dati):
 
 
 def test_ruoli_revocati_non_trattengono():
-    utente = scaduto()
+    utente = User.objects.create_user(EMAIL)
     nomina(utente, Ruolo.PATTUGLIA)
     revoca(utente, Ruolo.PATTUGLIA)
     allinea_ruoli_globali(utente, ["segreteria"])
     allinea_ruoli_globali(utente, [])
+    # Un ruolo nuovo annulla gli avvisi: questo è partito dopo la fine dei ruoli
+    imposta(utente, avviso=ADESSO - 40 * GIORNO)
     gira(ADESSO)
     assert not esiste(utente) and not Nomina.objects.exists()
 
