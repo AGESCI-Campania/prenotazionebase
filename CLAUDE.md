@@ -111,6 +111,8 @@ tana/prenotazioni/ Prenotazione, PresenzaArea, Occupazione (exclusion constraint
                    consensi.py (D-06), messaggi.py (D-16, telefoni), disponibilita.py (calendario, D-17)
                    views.py + urls.py: area del richiedente /prenotazioni/; views_pubbliche.py: /disponibilita/
                    conservazione.py: anonimizzazione dopo 10 anni (D-18, scheduler)
+                   conservazione_account.py: avviso e cancellazione degli account non usati (D-36,
+                   scheduler); riepilogo in /gestione/conservazione/
                    importazione.py + manage.py import_supersaas (§7): proposte, revisione xlsx, apply
 tana/listini/      views.py: /listino/ (listini in vigore); services.nuova_versione
 tana/gestione/     area /gestione/ (views, forms), statistiche.py, export.py (xlsx/csv); templates/gestione/

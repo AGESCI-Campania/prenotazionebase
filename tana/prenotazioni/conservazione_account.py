@@ -107,6 +107,19 @@ def mai_confermati(adesso: datetime.datetime) -> QuerySet[User]:
     )
 
 
+def data_cancellazione(
+    ultimo_accesso: datetime.datetime, avvisato_il: datetime.datetime
+) -> datetime.datetime:
+    """Da quando un account avvisato si può cancellare: la stessa data per email e gestione."""
+    return max(avvisato_il + PREAVVISO, _tra_anni(ultimo_accesso, ANNI_SENZA_ACCESSI))
+
+
+def prima_cancellazione(adesso: datetime.datetime) -> datetime.datetime | None:
+    """La data più vicina fra gli account in scadenza; None se non ce ne sono."""
+    righe = avvisati(adesso).values_list("ultimo_accesso", "avviso_cancellazione_il")
+    return min((data_cancellazione(*riga) for riga in righe), default=None)
+
+
 def _impronta(email: str) -> str:
     """Impronta non leggibile dell'email; serve la SECRET_KEY per confrontarla."""
     return salted_hmac(
@@ -133,7 +146,7 @@ def _annulla_avvisi_superati(adesso: datetime.datetime) -> None:
 
 def _avvisa(utente: Any, adesso: datetime.datetime) -> None:
     """L'avviso vale solo se l'email è partita: altrimenti si riprova il giorno dopo."""
-    dal = max(adesso + PREAVVISO, _tra_anni(utente.ultimo_accesso, ANNI_SENZA_ACCESSI))
+    dal = data_cancellazione(utente.ultimo_accesso, adesso)
     EmailMessage(
         PREFISSO_OGGETTO + "Il tuo account di Tana sta per essere cancellato",
         render_to_string(

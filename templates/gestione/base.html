@@ -44,6 +44,7 @@
             <li><a class="ag-sidebar__nav-link" href="{% url 'wagtailsnippets_base_struttura:list' %}">{% include "gestione/_icona.html" with icona="strutture" %}<span class="ag-sidebar__label">Strutture</span></a></li>
             <li><a class="ag-sidebar__nav-link" href="{% url 'wagtailadmin_home' %}">{% include "gestione/_icona.html" with icona="sito" %}<span class="ag-sidebar__label">Pagine del sito</span></a></li>
             {% include "gestione/_voce.html" with nome="aggiornamenti" url_nome="gestione:aggiornamenti" etichetta="Aggiornamenti" icona="aggiornamenti" %}
+            {% include "gestione/_voce.html" with nome="conservazione" url_nome="gestione:conservazione" etichetta="Conservazione dei dati" icona="conservazione" %}
           {% endif %}
           {% if puo.ruoli %}
             {% include "gestione/_voce.html" with nome="utenti" url_nome="gestione:utenti" etichetta="Utenti e ruoli" icona="utenti" %}
