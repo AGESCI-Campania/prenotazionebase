@@ -5,6 +5,8 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.20 — 2027-01-01
+
 Variabile nuova in `.env`, da aggiungere **prima** di aggiornare (anche vuota): `TIMONE_RUOLI_TOKEN=`.
 
 ### Novità
