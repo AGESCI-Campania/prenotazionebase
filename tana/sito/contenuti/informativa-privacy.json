@@ -49,7 +49,7 @@
  },
  {
   "type": "paragrafo",
-  "value": "<ul><li><b>La gestione della base</b> e la segreteria regionale, secondo il ruolo di ciascuno.</li><li><b>Gli altri gruppi</b> presenti negli stessi giorni vedono il nome del gruppo; il telefono solo se il referente lo autorizza. Il calendario pubblico mostra solo se le date sono libere.</li><li><b>Timone</b>, la piattaforma regionale con cui si gestiscono gli account di Sestante: riceve, quando il collegamento è attivo, se una persona maggiorenne ha un account in Tana e quali ruoli di gestione ha. Non riceve prenotazioni, telefoni o altri dati.</li><li><b>Servizi esterni:</b> il fornitore della posta elettronica per l'invio delle email. Aprendo le pagine, il browser scarica caratteri e componenti grafici da Google Fonts e jsDelivr, che ricevono il suo indirizzo IP; lo stesso vale per le mappe di Google Maps o OpenStreetMap, dove presenti.</li></ul>"
+  "value": "<ul><li><b>La gestione della base</b> e la segreteria regionale, secondo il ruolo di ciascuno.</li><li><b>Gli altri gruppi</b> presenti negli stessi giorni vedono il nome del gruppo; il telefono solo se il referente lo autorizza. Il calendario pubblico mostra solo se le date sono libere.</li><li><b>Timone</b>, la piattaforma regionale con cui si gestiscono gli account di Sestante: riceve, quando il collegamento è attivo, se una persona maggiorenne ha un account in Tana e quali ruoli di gestione ha. Non riceve prenotazioni, telefoni o altri dati.</li><li><b>Servizi esterni:</b> il fornitore della posta elettronica per l'invio delle email. Nelle pagine con una mappa, il browser la scarica da Google Maps o OpenStreetMap, che ricevono il suo indirizzo IP.</li></ul>"
  },
  {
   "type": "paragrafo",
@@ -61,7 +61,7 @@
  },
  {
   "type": "paragrafo",
-  "value": "<p><b>Trasferimenti fuori dall'Unione europea:</b> Tana conserva i suoi dati su un server in Italia. Google e Microsoft, e i servizi che forniscono caratteri, componenti grafici e mappe, possono trattare alcuni dati anche fuori dall'Unione europea, compresi gli Stati Uniti. In questi casi il trasferimento avviene sulla base di una decisione di adeguatezza della Commissione europea o delle clausole contrattuali tipo (artt. 45 e 46 del GDPR).</p>"
+  "value": "<p><b>Trasferimenti fuori dall'Unione europea:</b> Tana conserva i suoi dati su un server in Italia. Google e Microsoft, e i servizi che forniscono le mappe, possono trattare alcuni dati anche fuori dall'Unione europea, compresi gli Stati Uniti. In questi casi il trasferimento avviene sulla base di una decisione di adeguatezza della Commissione europea o delle clausole contrattuali tipo (artt. 45 e 46 del GDPR).</p>"
  },
  {
   "type": "titolo",

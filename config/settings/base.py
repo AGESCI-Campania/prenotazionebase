@@ -84,18 +84,14 @@ MIDDLEWARE = [
 ]
 
 # CSP uguale in sviluppo, test e produzione (le violazioni si vedono subito in locale).
-# Il tema 3.0.0a5 carica Bootstrap 6 da jsDelivr e i font da Google Fonts (base.html del tema)
+# Dalla 3.0.0a10 il tema serve Bootstrap e i font dal sito: nessun dominio esterno per script,
+# stili e font.
 SECURE_CSP = {
     "default-src": [CSP.SELF],
-    "script-src": [CSP.SELF, CSP.UNSAFE_INLINE, "https://cdn.jsdelivr.net"],
-    "style-src": [
-        CSP.SELF,
-        CSP.UNSAFE_INLINE,
-        "https://cdn.jsdelivr.net",
-        "https://fonts.googleapis.com",
-    ],
+    "script-src": [CSP.SELF, CSP.UNSAFE_INLINE],
+    "style-src": [CSP.SELF, CSP.UNSAFE_INLINE],
     "img-src": [CSP.SELF, "data:", "https:"],
-    "font-src": [CSP.SELF, "data:", "https://fonts.gstatic.com", "https://cdn.jsdelivr.net"],
+    "font-src": [CSP.SELF, "data:"],
     "connect-src": [CSP.SELF],
     "frame-src": [CSP.SELF, "https://www.google.com", "https://www.openstreetmap.org"],
     "object-src": [CSP.NONE],

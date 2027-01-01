@@ -53,3 +53,17 @@ def test_scheduler_un_giro_aggiorna_il_battito(tmp_path, settings):
 def test_ip_client_dietro_proxy(xff, atteso):
     richiesta = RequestFactory().get("/", HTTP_X_FORWARDED_FOR=xff, REMOTE_ADDR="10.0.0.1")
     assert ip_client_dietro_proxy(richiesta) == atteso
+
+
+@pytest.mark.parametrize("indirizzo", ["/", "/disponibilita/", "/accounts/login/"])
+def test_nessuna_risorsa_da_servizi_esterni(client, indirizzo):
+    """Font e librerie dal sito: nessun indirizzo IP dei visitatori a CDN o Google Fonts."""
+    risposta = client.get(indirizzo)
+    assert risposta.status_code == 200
+    pagina, csp = risposta.content.decode(), risposta["Content-Security-Policy"]
+    for dominio in ("jsdelivr.net", "googleapis.com", "gstatic.com"):
+        assert dominio not in pagina
+        assert dominio not in csp
+    direttive = {d.split()[0]: d.split()[1:] for d in csp.split(";") if d.strip()}
+    for nome in ("script-src", "style-src", "font-src"):
+        assert not [f for f in direttive[nome] if f.startswith("http")]

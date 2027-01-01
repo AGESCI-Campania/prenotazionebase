@@ -11,10 +11,14 @@
   --bs-primary-focus-ring: color-mix(in srgb, #076633 50%, white);
   --bs-primary-contrast: #ffffff;
   --ag-primary: #076633;
-  --ag-primary-hover: #0d8e36;
+  --ag-primary-solid: #076633;
+  --ag-primary-hover: #0b7a2e; /* bianco leggibile (5,5:1): #0d8e36 si ferma a 4,25:1 */
   --ag-primary-active: #055228;
   --ag-primary-subtle: #e8f3ea;
   --ag-on-primary: #ffffff;
+  --ag-on-primary-subtle: #076633;
+  --ag-primary-chiaro: #80c077;
+  --bs-link-color: var(--bs-primary-fg);
   --tana-verde-chiaro: #80c077;
   --tana-verde-medio: #0d8e36;
 }
