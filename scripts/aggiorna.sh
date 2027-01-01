@@ -45,7 +45,7 @@ alla_fine() {
 		togli_immagini_nuove
 		rm -rf "$CANTIERE"
 	fi
-	rm -f "${TANA_COPIA:-}"
+	rm -f "${TANA_COPIA:-}" "${PARZIALE:-}"
 }
 trap alla_fine EXIT
 trap 'exit 129' HUP
@@ -76,7 +76,8 @@ done
 [[ "$ID_RICHIESTA" == "null" || "$ID_RICHIESTA" =~ ^[0-9]+$ ]] || errore "--id non valido."
 if [[ -n "$LOG_FILE" ]]; then
 	mkdir -p "$(dirname "$LOG_FILE")"
-	exec > >(tee -a "$LOG_FILE") 2>&1
+	# tee ignora i segnali: se systemd ferma tutto il gruppo, la pulizia finale deve poter scrivere
+	exec > >(trap '' HUP INT TERM; exec tee -a "$LOG_FILE") 2>&1
 fi
 
 richiedi_comandi docker git gzip
@@ -270,16 +271,17 @@ fi
 stato backup "Backup del database" 60
 mkdir -p backups aggiornamenti
 BACKUP="backups/tana-db-$(date +%Y%m%d-%H%M%S)-pre-${VERSIONE#v}.sql.gz"
+# Nome provvisorio fino alla fine: un dump interrotto non deve sembrare un backup
+PARZIALE="backups/.$(basename "$BACKUP").parziale"
 info "Backup del database in $BACKUP"
 # Contiene dati personali: leggibile solo da proprietario e gruppo, come gli archivi di backup.sh.
 # umask solo qui: per tutto lo script cambierebbe anche i permessi del codice copiato nelle immagini
 # shellcheck disable=SC2016  # variabili espanse nel container db
-if ! docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' | (umask 027; gzip > "$BACKUP") \
-	|| [[ ! -s "$BACKUP" ]]; then
-	rm -f "$BACKUP"
+if ! docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' | (umask 027; gzip > "$PARZIALE"); then
 	togli_manutenzione
 	fallisci "Backup del database non riuscito: Tana resta alla $NOME_PRIMA."
 fi
+mv "$PARZIALE" "$BACKUP"
 # Tengo gli ultimi 10 backup di aggiornamento
 find backups -maxdepth 1 -name 'tana-db-*.sql.gz' | sort -r | tail -n +11 | xargs rm -f
 MIGRAZIONI_PRIMA="$(migrazioni)"
