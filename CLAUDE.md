@@ -8,7 +8,7 @@ Questo progetto segue le linee guida delle piattaforme AGESCI Campania. Leggerle
 prima di toccare struttura, stack, autenticazione, deploy o rilascio (versione sempre aggiornata):
 <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
 
-- **Linee guida: v2.1** — se la versione pubblicata è più recente, leggere le «Azioni per i
+- **Linee guida: v2.2** — se la versione pubblicata è più recente, leggere le «Azioni per i
   progetti» nel suo `CHANGELOG.md` e segnalarle ad Andrea; non applicarle senza conferma.
 - **Archetipo**: A, Django con interfaccia server-rendered e tema AGESCI (§ 5.3).
 - Contratti vincolanti: frontend e SSO (link in «Server e deploy»), ruoli per Timone
@@ -53,7 +53,8 @@ sempre.
 - Le issue sono pubbliche: mai dati personali. Vulnerabilità solo in privato, dalla scheda Security.
 - Nei commit `Refs #n`, mai `Fixes #n` o `Closes #n`.
 - Si chiude dopo il rilascio e la verifica di chi l'ha chiesta, con un commento: cosa è cambiato e
-  in quale versione.
+  in quale versione. La chiudi tu, se la modifica è in questo repo, dopo la conferma di chi l'ha
+  chiesta; se cambia solo la documentazione, appena pubblicata.
 - Quando l'utente chiede di leggere le issue: `gh issue list`, poi `gh issue view <n> --comments`;
   riassumile con una proposta di priorità e lavora a quelle che sceglie.
 - Per chiedere una modifica a un altro progetto apri una issue nel suo repo
