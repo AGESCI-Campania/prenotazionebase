@@ -25,7 +25,7 @@ def gruppo(ruolo: str) -> Group:
 def ruoli_attivi(utente: User) -> set[str]:
     if not utente.is_authenticated:
         return set()
-    return set(utente.nomine.filter(attiva=True).values_list("ruolo", flat=True))
+    return set(utente.nomine.valide().values_list("ruolo", flat=True))
 
 
 def solo_adulti(utenti: QuerySet[User]) -> QuerySet[User]:

@@ -8,10 +8,11 @@ Questo progetto segue le linee guida delle piattaforme AGESCI Campania. Leggerle
 prima di toccare struttura, stack, autenticazione, deploy o rilascio (versione sempre aggiornata):
 <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
 
-- **Linee guida: v1.2** — se la versione pubblicata è più recente, leggere le «Azioni per i
+- **Linee guida: v1.4** — se la versione pubblicata è più recente, leggere le «Azioni per i
   progetti» nel suo `CHANGELOG.md` e segnalarle ad Andrea; non applicarle senza conferma.
 - **Archetipo**: A, Django con interfaccia server-rendered e tema AGESCI (§ 5.3).
-- Contratti vincolanti: frontend e SSO (link in «Server e deploy»), interfaccia (`llms.txt` del
+- Contratti vincolanti: frontend e SSO (link in «Server e deploy»), ruoli per Timone
+  (`INTEGRAZIONE-RUOLI.md` delle linee guida, D-35), interfaccia (`llms.txt` del
   tema, link in «Stack»).
 
 ### Deroghe alle linee guida
@@ -98,6 +99,7 @@ config/            settings/{base,dev,test,prod}.py, urls.py (rotta Wagtail SEMP
 tana/core/         healthz, manutenzione, scheduler, dati_iniziali, EventoStorico (P-03), storage privato
 tana/accounts/     User con login via email (AUTH_USER_MODEL = "accounts.User"), Nomina (ruoli = gruppi),
                    permessi.py (§6), adapters.py (Sestante, MFA), middleware MFA del superutente
+                   ruoli_timone.py + views.py: ruoli comunicati a Timone (D-35), spento senza token
                    forms.py (registrazione), services.solo_adulti / dichiara_maggiore_eta (D-34)
                    backends.py (niente password per la gestione), inviti.py (inviti su Sestante, § 10 del contratto)
 tana/base/         Area, Struttura, Configurazione (singleton)

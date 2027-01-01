@@ -505,6 +505,23 @@ Decisa da Andrea l'1/1/2027.
   testo ricavato da ciò che fa Tana. La pubblica la redazione dopo l'approvazione della segreteria
   regionale; i collegamenti (piè di pagina, richiesta, registrazione) compaiono solo allora.
 
+### D-35 — Ruoli comunicati a Timone
+Decisa da Andrea l'1/1/2027: Tana aderisce al contratto facoltativo
+[`INTEGRAZIONE-RUOLI.md`](https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/INTEGRAZIONE-RUOLI.md)
+(versione 1) delle linee guida.
+- `POST /api/integrazioni/v1/ruoli`, in sola lettura: per le persone chieste da Timone dice se hanno
+  un account attivo e i **ruoli validi in quel momento**, con la stessa regola dei permessi (§6).
+  Nulla su prenotazioni, telefoni o altri dati.
+- **Adulti**: solo chi Tana riconosce come tale (D-34); gli altri sono `non_trovata`, come il
+  superutente e chi non ha mai confermato l'email della registrazione.
+- **Date**: `dal` è il giorno dell'assegnazione per i ruoli dati in Tana; è vuoto per quelli di
+  Sestante, di cui Tana sa solo quando li ha visti al login. `al` è sempre vuoto: i ruoli non
+  hanno scadenza. `ambito` sempre vuoto.
+- **Token** in `TIMONE_RUOLI_TOKEN`, almeno 32 caratteri: senza, il servizio è spento (404). Si attiva
+  solo dopo la pubblicazione dell'informativa.
+- **Limite** nell'nginx interno: 60 richieste al minuto per client, con una riserva di 30.
+- Nei log solo quante persone, mai chi.
+
 ---
 
 ## 3. Modello dati

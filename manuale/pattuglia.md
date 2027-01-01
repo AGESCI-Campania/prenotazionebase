@@ -81,6 +81,12 @@ gli orari standard della configurazione). Il gruppo riceve un'email.
 In **Messaggi con il gruppo** scrivi nel campo «Risposta della Pattuglia» e premi **Invia**. I
 messaggi a cui la gestione non ha ancora risposto sono nella voce «Messaggi» del menu.
 
+### Richieste sui dati personali
+
+Chi vuole vedere, correggere o cancellare i propri dati scrive alla casella della base. Avvisa
+**subito la segreteria regionale**: la risposta va data entro 7 giorni lavorativi. Non cancellare
+nulla da solo.
+
 ### Storico
 
 Ogni passaggio (cambi di stato, decisioni, pagamenti, modifiche) resta nello **Storico**, con chi

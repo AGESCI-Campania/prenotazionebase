@@ -48,6 +48,7 @@ La pagina **Informativa sul trattamento dei dati** nasce in bozza, con le parti 
 **Pubblicala solo dopo l'approvazione della segreteria regionale**, tolto l'avviso iniziale. Da quel
 momento Tana la collega da sola in fondo a ogni pagina, nella richiesta di prenotazione e nella
 registrazione. Non cambiare il suo indirizzo (`informativa-privacy`): i collegamenti sparirebbero.
+A ogni modifica del testo aggiorna anche la data in fondo.
 
 ## Strutture
 

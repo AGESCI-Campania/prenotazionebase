@@ -7,6 +7,10 @@
 # aggiorna.sh ricrea il container web (nuovo IP) non resta un indirizzo vecchio in cache (502).
 resolver ${NGINX_LOCAL_RESOLVERS} valid=10s ipv6=off;
 
+# Ruoli per Timone (contratto INTEGRAZIONE-RUOLI.md § 6): al massimo 60 richieste al minuto per
+# client, con una riserva di 30. X-Forwarded-For qui è quello di Caddy: l'indirizzo del client.
+limit_req_zone $http_x_forwarded_for zone=ruoli:1m rate=60r/m;
+
 server {
     listen 80;
     server_name _;
@@ -41,6 +45,14 @@ server {
         root /usr/share/nginx/tana;
         add_header Cache-Control "no-store" always;
         add_header Retry-After 120 always;
+    }
+
+    location = /api/integrazioni/v1/ruoli {
+        limit_req zone=ruoli burst=30 nodelay;
+        limit_req_status 429;
+        set $app http://web:8000;
+        proxy_pass $app;
+        include /etc/nginx/templates/proxy-django.inc;
     }
 
     # Tutto il resto a Django (pagine di Tana, sito Wagtail, statici con WhiteNoise)

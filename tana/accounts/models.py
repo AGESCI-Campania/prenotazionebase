@@ -76,6 +76,12 @@ class Ruolo(models.TextChoices):
     SEGRETERIA = "SEGRETERIA", "Segreteria regionale"
 
 
+class NominaQuerySet(models.QuerySet["Nomina"]):
+    def valide(self) -> NominaQuerySet:
+        """Le nomine che danno i permessi adesso: unica regola per permessi e Timone (D-35)."""
+        return self.filter(attiva=True)
+
+
 class Nomina(models.Model):
     """Ruolo di gestione di un utente. Più persone possono avere lo stesso ruolo (diarchia)."""
 
@@ -90,6 +96,8 @@ class Nomina(models.Model):
     )
     assegnata_il = models.DateTimeField(auto_now_add=True)
     aggiornata_il = models.DateTimeField(auto_now=True)
+
+    objects = NominaQuerySet.as_manager()
 
     class Meta:
         verbose_name = "nomina"

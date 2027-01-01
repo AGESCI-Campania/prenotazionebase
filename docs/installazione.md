@@ -149,7 +149,18 @@ Quando si spegne il vecchio sito Google (§ 12) si aggiunge anche il redirect da
    (account di servizio creato dal blueprint `provider-tana.yaml` di Sestante) in
    `SESTANTE_INVITI_TOKEN`. Vuoto = nessun invito: la persona si fa creare l'account dalla
    segreteria regionale.
-5. `docker compose up -d` (ricrea i container: `restart` non rilegge `.env`).
+5. Facoltativo, **ruoli per Timone** (chi gestisce gli account di Sestante vede in Timone chi ha
+   quali ruoli in Tana): **solo dopo aver pubblicato l'informativa** sul trattamento dei dati.
+   Generare il token con `openssl rand -hex 32`, metterlo in `TIMONE_RUOLI_TOKEN` e consegnarlo in
+   modo riservato a chi configura Timone (mai per email o chat). Vuoto = servizio spento. Per
+   sostituirlo si cambia qui e in Timone.
+6. `docker compose up -d` (ricrea i container: `restart` non rilegge `.env`).
+
+Verifica del servizio per Timone, senza token: `404` se è spento, `401` se è attivo.
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' -X POST https://baseaiello.agescicampania.net/api/integrazioni/v1/ruoli
+```
 
 Callback registrata: `https://baseaiello.agescicampania.net/accounts/oidc/sestante/login/callback/`
 (slug `tana`, issuer `https://auth.agescicampania.net/application/o/tana/`).

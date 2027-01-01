@@ -1,7 +1,7 @@
 [
  {
   "type": "paragrafo",
-  "value": "<p><b>Bozza da approvare.</b> Questo testo descrive ciò che fa Tana. Prima di pubblicarlo la segreteria regionale lo fa verificare, completa le parti «Da completare» e toglie questo avviso.</p>"
+  "value": "<p><b>Bozza da approvare.</b> Questo testo descrive ciò che fa Tana. Prima di pubblicarlo la segreteria regionale lo fa verificare, conferma i fornitori e toglie questo avviso. Da non pubblicare finché Tana non cancella da sola account, registri e copie nei tempi indicati.</p>"
  },
  {
   "type": "titolo",
@@ -9,11 +9,15 @@
  },
  {
   "type": "paragrafo",
-  "value": "<p>Il titolare del trattamento è la <b>Regione AGESCI Campania</b>.</p>"
+  "value": "<p>Il titolare del trattamento è la <b>Regione AGESCI Campania</b>, con sede legale in Strettola S. Anna alle Paludi 140, 80142 Napoli (NA), telefono 081 457721, email segreg@campania.agesci.it.</p>"
  },
  {
   "type": "paragrafo",
-  "value": "<p><b>Da completare:</b> indirizzo della sede, recapito per le richieste sui dati personali e, se nominato, responsabile della protezione dei dati.</p>"
+  "value": "<p>Per le richieste sui dati personali scrivi a <b>baseaiellodelsabato@campania.agesci.it</b>.</p>"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<p><b>Da completare:</b> recapito del responsabile della protezione dei dati, solo se è stato nominato.</p>"
  },
  {
   "type": "titolo",
@@ -33,11 +37,11 @@
  },
  {
   "type": "paragrafo",
-  "value": "<ul><li>gestire richieste, prenotazioni, pagamenti e soggiorni alla base;</li><li>scrivere a chi prenota e alla gestione sullo stato delle prenotazioni;</li><li>tenere la contabilità e le statistiche della base;</li><li>proteggere gli account e il sito da accessi non autorizzati.</li></ul>"
+  "value": "<ul><li><b>Gestire richieste, prenotazioni, pagamenti e soggiorni</b>, comprese le email e i messaggi necessari: per rispondere alla richiesta ed eseguire l'accordo sull'uso della base (art. 6, par. 1, lett. b del GDPR). Se la persona agisce per un gruppo o un ente, o è indicata come capo responsabile, per il legittimo interesse a organizzare il soggiorno con chi lo segue (lett. f).</li><li><b>Tenere la contabilità e conservarne i documenti</b>: per rispettare gli obblighi di legge (lett. c).</li><li><b>Preparare le statistiche sull'uso della base</b>: per il legittimo interesse a gestirla e migliorarla (lett. f).</li><li><b>Mostrare il telefono del referente a un altro gruppo</b> presente negli stessi giorni: solo con il suo consenso (lett. a), che può revocare in ogni momento. La revoca non cambia quanto avvenuto prima.</li><li><b>Gestire account e ruoli, raccogliere la dichiarazione di maggiore età e proteggere il sito</b>: per il legittimo interesse a far usare Tana solo a chi ne ha titolo e in sicurezza (lett. f). Vale anche per i ruoli comunicati a Timone.</li></ul>"
  },
  {
   "type": "paragrafo",
-  "value": "<p><b>Da completare:</b> base giuridica di ciascuna finalità.</p>"
+  "value": "<p>I dati obbligatori nei moduli servono per gestire la richiesta: senza, non è possibile prenotare. Autorizzare la visione del telefono è facoltativo.</p>"
  },
  {
   "type": "titolo",
@@ -49,7 +53,15 @@
  },
  {
   "type": "paragrafo",
-  "value": "<p><b>Da completare:</b> fornitori nominati responsabili del trattamento (server, posta elettronica) ed eventuali trasferimenti fuori dall'Unione europea.</p>"
+  "value": "<p><b>Fornitori che trattano i dati per conto della Regione</b>, come responsabili del trattamento:</p>"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<ul><li><b>Aruba S.p.A.</b>: server su cui funziona Tana, in Italia.</li><li><b>Google</b> (Google Workspace): invio delle email di Tana.</li><li><b>Microsoft</b> (Microsoft 365): caselle @campania.agesci.it, dove arrivano le risposte alle email.</li></ul>"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<p><b>Trasferimenti fuori dall'Unione europea:</b> Tana conserva i suoi dati su un server in Italia. Google e Microsoft, e i servizi che forniscono caratteri, componenti grafici e mappe, possono trattare alcuni dati anche fuori dall'Unione europea, compresi gli Stati Uniti. In questi casi il trasferimento avviene sulla base di una decisione di adeguatezza della Commissione europea o delle clausole contrattuali tipo (artt. 45 e 46 del GDPR).</p>"
  },
  {
   "type": "titolo",
@@ -61,7 +73,7 @@
  },
  {
   "type": "paragrafo",
-  "value": "<p><b>Da completare:</b> conservazione degli account non più usati, dei registri tecnici e delle copie di sicurezza.</p>"
+  "value": "<ul><li><b>Account non più usati:</b> dopo 24 mesi senza accessi si cancellano, con un avviso via email 30 giorni prima. Le prenotazioni collegate restano per il tempo indicato sopra. Gli account con un ruolo di gestione restano finché il ruolo è attivo.</li><li><b>Registri tecnici e degli accessi:</b> 6 mesi, salvo che servano più a lungo per accertare un problema di sicurezza.</li><li><b>Copie di sicurezza:</b> le copie notturne 14 giorni, quelle fatte prima di un aggiornamento 30 giorni. Un dato cancellato da Tana può restare nelle copie fino alla loro scadenza.</li></ul>"
  },
  {
   "type": "titolo",
@@ -89,6 +101,10 @@
  },
  {
   "type": "paragrafo",
-  "value": "<p><b>Da completare:</b> come inviare la richiesta e in quanto tempo si riceve risposta; data dell'ultimo aggiornamento.</p>"
+  "value": "<p>Per esercitare i tuoi diritti scrivi a <b>baseaiellodelsabato@campania.agesci.it</b>, possibilmente dall'indirizzo email che usi in Tana. Rispondiamo entro <b>7 giorni lavorativi</b>. Se la richiesta è complessa può servire più tempo: in quel caso te lo diciamo entro lo stesso termine, e la risposta arriva comunque nei tempi previsti dalla legge. Se hai dato un consenso puoi revocarlo in ogni momento.</p>"
+ },
+ {
+  "type": "paragrafo",
+  "value": "<p><b>Da completare:</b> data dell'ultimo aggiornamento.</p>"
  }
 ]

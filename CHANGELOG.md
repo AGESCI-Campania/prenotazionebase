@@ -5,6 +5,12 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+Variabile nuova in `.env`, da aggiungere **prima** di aggiornare (anche vuota): `TIMONE_RUOLI_TOKEN=`.
+
+### Novità
+
+- **Ruoli per Timone**: chi gestisce gli account regionali può vedere in Timone chi ha quali ruoli di gestione in Tana, in sola lettura. Nessun dato sulle prenotazioni. Resta spento finché non si imposta il token, da attivare dopo la pubblicazione dell'informativa.
+
 ## v1.0.19 — 2027-01-01
 
 ### Novità

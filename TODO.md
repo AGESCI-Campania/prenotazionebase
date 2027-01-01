@@ -85,3 +85,15 @@ o «Accoglienza» (solo arrivi e partenze).
    Pattuglia e Redazione.
 4. **Granularità**: bastano le righe della tabella attuale, o alcune vanno separate (per esempio
    «verificare le ricevute» e «registrare i pagamenti», oggi nella stessa riga)?
+
+## Conservazione dei dati (prossima release, da analizzare con Andrea)
+
+Tempi decisi da Andrea l'1/1/2027, salvo verifica dei legali, già scritti nella bozza
+dell'informativa: **non pubblicarla prima di averli realizzati**.
+
+- **Account** senza accessi da 24 mesi: cancellati, con un avviso via email 30 giorni prima. Esclusi
+  quelli con un ruolo di gestione attivo; le prenotazioni restano per il loro tempo (D-18).
+- **Registri** tecnici e degli accessi: 6 mesi. Oggi quelli di django-axes non si cancellano mai e
+  quelli dell'app ruotano per dimensione. Il registro del proxy comune si imposta nel suo progetto.
+- **Copie**: notturne 14 giorni (già così), quelle prima di un aggiornamento 30 giorni (oggi le
+  ultime 10).

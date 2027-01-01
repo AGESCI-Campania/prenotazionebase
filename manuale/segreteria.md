@@ -52,3 +52,7 @@ Utenti e ruoli: una riga per utente con tutti i suoi ruoli.
 I ruoli con l'etichetta **Sestante** (Amministratore e Segreteria regionale) arrivano dal login
 unico regionale e si ricalcolano a ogni accesso: non si revocano da Tana ma su Sestante.
 :::
+
+**In Timone**: quando il collegamento è attivo, chi gestisce gli account di Sestante vede in Timone i
+ruoli di gestione che una persona ha in Tana. Può solo consultarli: si assegnano e si revocano
+sempre da questa pagina. Non vede prenotazioni né telefoni.
