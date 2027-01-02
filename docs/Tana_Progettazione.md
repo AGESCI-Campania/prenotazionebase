@@ -389,7 +389,7 @@ già Tana); implementazione di riferimento: Plancia (`docs/guide/sso_sestante.md
   account parziale; email arrivate da Sestante marcate verificate; auto-signup solo per `sestante`.
 - **Ruoli globali** dal claim `groups`, ricalcolati a ogni login SSO (create/revocate come nomine
   `da_sso=True`): `admin-multipiattaforma` → **Amministratore**, `segreteria` → **Segreteria
-  regionale**, `tecnici` → **Tecnico** (D-37). I ruoli locali (Pattuglia, Amministratore assegnato in Tana, Responsabile, Redazione)
+  regionale**, `tecnici` → **Tecnico** (D-37); quanto durano senza un nuovo accesso: D-38. I ruoli locali (Pattuglia, Amministratore assegnato in Tana, Responsabile, Redazione)
   li assegna la segreteria in Tana (P-12) e il flusso SSO non li tocca mai.
 - **Immagine del profilo** (scope `avatar`, contratto § 5.1): a ogni login SSO il claim `picture`
   di `userinfo` diventa l'immagine del profilo dell'editor del sito, solo per chi vi accede (dati
@@ -560,6 +560,24 @@ Decisa da Andrea il 2/1/2027 (linee guida v2.5, § 9 e § 10), per la futura pat
 - **Conferma dell'identità** prima di avviare: per tutti vale solo un accesso con **Sestante** degli
   ultimi 5 minuti, che rilegge i gruppi; chi ha perso il ruolo non avvia niente. Password e MFA locali
   valgono solo per il superutente di emergenza.
+
+### D-38 — Durata dei ruoli globali di Sestante
+Decisa da Andrea il 2/1/2027 come regola comune delle piattaforme. Riguarda Amministratore, Segreteria
+regionale e Tecnico quando arrivano da Sestante; ruoli locali e superutente di emergenza non cambiano.
+- **Nella sessione**: il ruolo vale solo se la sessione è aperta con Sestante e per **4 ore** dall'ultima
+  lettura dei gruppi. Aprendo una pagina della gestione o dell'editor del sito dopo **3 ore** si ripassa
+  da Sestante e si torna alla stessa pagina: resta così almeno un'ora per inviare un modulo. Dopo 4 ore
+  un modulo non viene salvato e la persona è avvisata. Per avviare un aggiornamento restano 5 minuti
+  (D-37).
+- **Ripassa da Sestante chiunque abbia un ruolo globale**, anche se ne ha pure uno locale; fuori da quelle
+  pagine i ruoli locali continuano a valere.
+- **Sospensione**: dopo **30 giorni** senza una nuova lettura il ruolo è sospeso ovunque, comprese le email
+  di gestione e i ruoli comunicati a Timone (D-35). Torna al primo accesso con Sestante. All'introduzione
+  della regola i 30 giorni si contano dall'ultimo accesso.
+- **La sospensione toglie permessi, mai protezioni**: con un ruolo sospeso o scaduto nella sessione si
+  continua a entrare solo con Sestante, mai con la password (P-13).
+- Un account con il solo ruolo sospeso segue le regole degli account non usati (D-36).
+- La revoca immediata, appena il gruppo viene tolto su Sestante, è rimandata.
 
 ---
 
@@ -788,6 +806,7 @@ configurare (D-08).
   L'amministratore resta un ruolo tecnico, non necessariamente coincidente con il responsabile.
 - Redazione (P-15): ruolo aggiuntivo, assegnato dalla segreteria, che dà accesso solo all'editor
   delle pagine del sito.
+- I ruoli che arrivano da Sestante valgono 4 ore per sessione e 30 giorni senza nuovi accessi (D-38).
 - Tecnico (D-37): ruolo aggiuntivo che arriva solo da Sestante e apre solo gli Aggiornamenti.
 - Diarchia: i ruoli sono assegnazioni multiple, nessun ruolo è limitato a una persona.
 

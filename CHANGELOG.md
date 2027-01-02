@@ -5,6 +5,13 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.28 — 2027-01-02
+
+### Novità
+
+- **Ruoli che arrivano da Sestante** (Amministratore, Segreteria regionale, Tecnico): durante il lavoro Tana chiede ogni poche ore di confermare l'accesso con Sestante, poi torna alla stessa pagina. I ruoli assegnati in Tana non cambiano.
+- Chi ha un ruolo di Sestante e non entra da 30 giorni lo ritrova al primo accesso: nel frattempo è sospeso e non riceve le email di gestione. In «Utenti e ruoli» compare l'etichetta «sospeso».
+
 ## v1.0.27 — 2027-01-02
 
 ### Novità

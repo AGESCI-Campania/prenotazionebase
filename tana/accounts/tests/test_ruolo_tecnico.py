@@ -113,6 +113,7 @@ def _indirizzi_gestione():
 
 def test_solo_la_pagina_aggiornamenti(tecnico, client):
     client.force_login(tecnico)
+    accesso(client, tecnico)
     provati = 0
     for nome, indirizzo in _indirizzi_gestione():
         for metodo in (client.get, client.post):
@@ -143,6 +144,7 @@ def test_pagina_senza_dati_di_altri(tecnico, client):
         stato=StatoRichiesta.COMPLETATO,
     )
     client.force_login(tecnico)
+    accesso(client, tecnico)
     risposta = client.get(PAGINA)
     pagina = risposta.content.decode()
     assert risposta.context["contatori"] == {}
@@ -179,6 +181,7 @@ def test_redazione_e_tecnico_arriva_alla_home(tecnico, client, rf):
     richiesta.user = tecnico
     assert TanaAccountAdapter().get_login_redirect_url(richiesta) == "/"
     client.force_login(tecnico)
+    accesso(client, tecnico)
     assert client.get("/?pwa=1").url == reverse("prenotazioni:elenco")
     assert client.get(PAGINA).status_code == 200
 

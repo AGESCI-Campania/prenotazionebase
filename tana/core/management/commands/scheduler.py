@@ -8,6 +8,7 @@ Scadenze (sempre servizi di dominio):
 - prenotazioni confermate con la partenza passata → SVOLTA (§4);
 - richieste di consenso senza risposta entro il termine → negate (D-06);
 - anonimizzazione dei dati personali dopo 10 anni (D-18);
+- ruoli globali non riletti da Sestante da 30 giorni: sospesi (D-38);
 - account non più usati o mai confermati: avviso e cancellazione, una volta al giorno (D-36);
 - richieste senza account non confermate entro 24 ore: cancellate (D-33);
 - controllo giornaliero dell'ultima release per l'aggiornamento dal web (P-20);
@@ -23,6 +24,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandParser
 from django.db import close_old_connections
 
+from tana.accounts.services import sospendi_ruoli_globali
 from tana.aggiornamenti.services import controllo_periodico
 from tana.core.conservazione import pulisci_registri
 from tana.prenotazioni.consensi import scadi_consensi
@@ -39,6 +41,7 @@ SCADENZE: list[Callable[[], object]] = [
     segna_svolte,
     scadi_consensi,
     anonimizza_scadute,
+    sospendi_ruoli_globali,
     conserva_account,
     pulisci_richieste_da_confermare,
     controllo_periodico,

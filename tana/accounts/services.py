@@ -1,13 +1,16 @@
 """Ruoli di gestione: nomine e gruppi Django collegati (§6, P-12, D-28)."""
 
+import logging
 from typing import Any
 
 from django.contrib.auth.models import Group
-from django.db import IntegrityError, transaction
+from django.db import DatabaseError, IntegrityError, transaction
 from django.db.models import Exists, OuterRef, Q, QuerySet
 from django.utils import timezone
 
 from .models import MaggioreEta, Nomina, Ruolo, User
+
+log = logging.getLogger("tana.accounts")
 
 # Claim `groups` di Sestante → ruolo globale di Tana (D-28); gli altri gruppi si ignorano
 RUOLI_DA_SESTANTE = {
@@ -25,10 +28,27 @@ def gruppo(ruolo: str) -> Group:
     return gruppo
 
 
-def ruoli_attivi(utente: User) -> set[str]:
+def gruppi_spenti(ruoli: set[str]) -> list[str]:
+    """Nomi dei gruppi dei ruoli che l'utente non ha fra quelli indicati."""
+    return [r.label for r in Ruolo if r not in ruoli]
+
+
+def ruoli_validi(utente: User) -> set[str]:
+    """Ruoli dell'utente a prescindere dalla sessione: email, gruppi, Timone."""
     if not utente.is_authenticated:
         return set()
     return set(utente.nomine.valide().values_list("ruolo", flat=True))
+
+
+def ruoli_attivi(utente: User) -> set[str]:
+    """Ruoli che danno permessi adesso: nella sessione di chi ha letto i gruppi da troppo tempo
+    i ruoli globali non contano (D-38, `sessione.py`)."""
+    if not utente.is_authenticated:
+        return set()
+    nomine = utente.nomine.valide()
+    if not utente.ruoli_sestante_in_sessione:
+        nomine = nomine.filter(da_sso=False)
+    return set(nomine.values_list("ruolo", flat=True))
 
 
 def solo_adulti(utenti: QuerySet[User]) -> QuerySet[User]:
@@ -57,7 +77,7 @@ def allinea_gruppi(utente: User) -> None:
     Nell'admin Django entra solo il superutente tecnico (`is_staff`): strutture e categorie si
     modificano nell'editor del sito e nella gestione.
     """
-    attivi = ruoli_attivi(utente)
+    attivi = ruoli_validi(utente)
     for ruolo in Ruolo:
         if ruolo in attivi:
             utente.groups.add(gruppo(ruolo))
@@ -115,13 +135,39 @@ def revoca(utente: User, ruolo: str) -> None:
 def allinea_ruoli_globali(utente: User, groups: list[str]) -> None:
     """Ruoli globali dal claim `groups` di Sestante, ricalcolati a ogni login SSO (D-28).
 
-    Crea le nomine `da_sso` mancanti e revoca quelle non più nel claim; le nomine locali non si
-    toccano mai.
+    Crea le nomine `da_sso` mancanti, conferma le altre (D-38) e revoca quelle non più nel claim;
+    le nomine locali non si toccano mai.
     """
+    # In fila con lo scheduler, che potrebbe sospendere i ruoli in questo momento
+    User.objects.select_for_update().filter(pk=utente.pk).first()
     attesi = {RUOLI_DA_SESTANTE[g] for g in groups if g in RUOLI_DA_SESTANTE}
     nomine_sso = utente.nomine.filter(da_sso=True, attiva=True)
     nomine_sso.exclude(ruolo__in=attesi).update(attiva=False)
+    nomine_sso.update(confermata_il=timezone.now())
     presenti = set(nomine_sso.values_list("ruolo", flat=True))
     for ruolo in attesi - presenti:
         Nomina.objects.create(utente=utente, ruolo=ruolo, da_sso=True)
     allinea_gruppi(utente)
+
+
+def sospendi_ruoli_globali() -> int:
+    """Scadenza dello scheduler: chi ha un ruolo globale sospeso (D-38) esce dal gruppo del ruolo,
+    quindi dalle email di gestione e dall'editor. Rientra al primo accesso con Sestante."""
+    sospesi = 0
+    scadute = Nomina.objects.filter(da_sso=True, attiva=True).exclude(
+        pk__in=Nomina.objects.valide().values("pk")
+    )
+    for utente in User.objects.filter(nomine__in=scadute).distinct():
+        try:
+            with transaction.atomic():
+                # Un accesso contemporaneo può averli appena confermati
+                User.objects.select_for_update().filter(pk=utente.pk).first()
+                if not utente.groups.filter(name__in=gruppi_spenti(ruoli_validi(utente))).exists():
+                    continue
+                allinea_gruppi(utente)
+        except DatabaseError:
+            log.exception("Ruoli globali non sospesi per l'utente n. %s", utente.pk)
+            continue
+        log.info("Ruoli globali sospesi per l'utente n. %s", utente.pk)
+        sospesi += 1
+    return sospesi

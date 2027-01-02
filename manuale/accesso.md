@@ -83,6 +83,20 @@ I ruoli (Pattuglia, Amministratore, Responsabile della base, Redazione, Segreter
 assegna la Segreteria regionale: vedi {doc}`segreteria`. Amministratore e Segreteria possono
 arrivare anche da Sestante, insieme all'account regionale; il ruolo Tecnico arriva solo da lì.
 
+(conferma-sestante)=
+## Quando Tana chiede di confermare l'accesso con Sestante
+
+Succede a chi ha un ruolo che arriva da Sestante (Amministratore, Segreteria regionale, Tecnico):
+
+- **dopo circa 3 ore di lavoro**, aprendo una pagina della gestione o dell'editor del sito. Conferma
+  l'accesso e torni alla stessa pagina;
+- **se invii un modulo dopo più di 4 ore** dall'ultimo accesso con Sestante: compare «L'accesso con
+  Sestante è scaduto e i dati inviati non sono stati salvati». Conferma l'accesso e compila di nuovo;
+- **se non entri da 30 giorni** il ruolo è sospeso: non ricevi più le email di gestione. Torna da solo
+  appena entri con Sestante.
+
+I ruoli assegnati in Tana non scadono.
+
 ## Il piè di pagina
 
 In fondo a ogni pagina ci sono i link «Disponibilità», «Listino prezzi», «Le mie prenotazioni»

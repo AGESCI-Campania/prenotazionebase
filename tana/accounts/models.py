@@ -6,11 +6,13 @@ nome, così i permessi (es. le notifiche di gestione) si assegnano ai ruoli dall
 `da_sso` sono i ruoli globali di Sestante, ricalcolati a ogni login SSO (D-28).
 """
 
+import datetime
 from typing import Any, ClassVar
 
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
+from django.utils import timezone
 
 
 class UserManager(BaseUserManager["User"]):
@@ -59,6 +61,9 @@ class User(AbstractUser):
         "avviso di cancellazione del", null=True, blank=True, editable=False
     )
 
+    # Spento da `RuoliSestanteMiddleware` nella sessione con una lettura dei gruppi troppo vecchia
+    ruoli_sestante_in_sessione = True
+
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS: ClassVar[list[str]] = []
 
@@ -81,10 +86,19 @@ class Ruolo(models.TextChoices):
     TECNICO = "TECNICO", "Tecnico"  # solo da Sestante, apre solo gli Aggiornamenti (D-37)
 
 
+# Senza una nuova lettura dei gruppi da Sestante un ruolo globale è sospeso (D-38)
+DURATA_RUOLI_SESTANTE = datetime.timedelta(days=30)
+
+
 class NominaQuerySet(models.QuerySet["Nomina"]):
     def valide(self) -> NominaQuerySet:
-        """Le nomine che danno i permessi adesso: unica regola per permessi e Timone (D-35)."""
-        return self.filter(attiva=True)
+        """Le nomine che danno i permessi adesso: unica regola per permessi e Timone (D-35).
+        Senza i ruoli globali sospesi; quanto valgono in una sessione lo dice `sessione.py`."""
+        return self.filter(
+            models.Q(da_sso=False)
+            | models.Q(confermata_il__gt=timezone.now() - DURATA_RUOLI_SESTANTE),
+            attiva=True,
+        )
 
 
 class Nomina(models.Model):
@@ -96,6 +110,9 @@ class Nomina(models.Model):
         "da Sestante", default=False, help_text="Ruolo globale dal claim groups di Sestante."
     )
     attiva = models.BooleanField(default=True)
+    confermata_il = models.DateTimeField(
+        "confermata da Sestante il", null=True, blank=True, editable=False
+    )
     assegnata_da = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
     )
@@ -128,10 +145,20 @@ class Nomina(models.Model):
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         nuova = self._state.adding
+        if nuova and self.da_sso and self.confermata_il is None:
+            self.confermata_il = timezone.now()
         super().save(*args, **kwargs)
         if nuova:
             # Un avviso di cancellazione già partito non vale più, anche se il ruolo poi finisce
             User.objects.filter(pk=self.utente_id).update(avviso_cancellazione_il=None)
+
+    @property
+    def sospesa(self) -> bool:
+        """Ruolo globale non riletto da Sestante da troppo tempo (D-38)."""
+        return self.da_sso and (
+            self.confermata_il is None
+            or self.confermata_il <= timezone.now() - DURATA_RUOLI_SESTANTE
+        )
 
 
 class InvitoSestante(models.Model):

@@ -78,6 +78,7 @@ MIDDLEWARE = [
     "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "allauth.account.middleware.AccountMiddleware",
     "tana.accounts.middleware.MFAObbligatoriaMiddleware",
+    "tana.accounts.sessione.RuoliSestanteMiddleware",
     "tana.core.middleware.ManutenzioneMiddleware",
     "wagtail.contrib.redirects.middleware.RedirectMiddleware",
     "axes.middleware.AxesMiddleware",

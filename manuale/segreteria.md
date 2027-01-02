@@ -54,7 +54,10 @@ Utenti e ruoli: una riga per utente con tutti i suoi ruoli.
 
 :::{note}
 I ruoli con l'etichetta **Sestante** (Amministratore, Segreteria regionale e Tecnico) arrivano dal login
-unico regionale e si ricalcolano a ogni accesso: non si revocano da Tana ma su Sestante.
+unico regionale e si ricalcolano a ogni accesso: non si revocano da Tana ma su Sestante. Un ruolo tolto
+su Sestante smette di aprire le pagine di Tana entro 4 ore; se la persona non rientra, le email di
+gestione si fermano entro 30 giorni. L'etichetta **sospeso fino al prossimo accesso con
+Sestante** indica chi non entra da 30 giorni: non ha più i permessi né le email di gestione.
 :::
 
 **In Timone**: quando il collegamento è attivo, chi gestisce gli account di Sestante vede in Timone i

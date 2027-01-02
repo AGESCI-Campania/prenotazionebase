@@ -14,14 +14,14 @@ from dataclasses import dataclass
 from typing import Any
 
 from django.conf import settings
-from django.contrib.auth.models import Permission
+from django.contrib.auth.models import Group, Permission
 from django.core.mail import EmailMessage
 from django.db import transaction
 from django.db.models import Q
 from django.template.loader import render_to_string
 from django.urls import reverse
 
-from tana.accounts.models import User
+from tana.accounts.models import Nomina, Ruolo, User
 from tana.accounts.permessi import PERMESSO_NOTIFICHE
 from tana.base.models import Configurazione
 
@@ -78,11 +78,21 @@ def destinatari_richiedente(prenotazione: Prenotazione) -> list[str]:
 
 
 def destinatari_gestione() -> list[str]:
-    # Permesso dai gruppi dei ruoli o assegnato all'utente; i superutenti non contano
+    # Permesso da un ruolo valido (mai sospeso, D-38), da un altro gruppo o assegnato all'utente; i
+    # superutenti non contano
     app, codice = PERMESSO_NOTIFICHE.split(".")
     permesso = Permission.objects.get(content_type__app_label=app, codename=codice)
+    gruppi = Group.objects.filter(permissions=permesso)
+    nomi = set(gruppi.values_list("name", flat=True))
     utenti = User.objects.filter(
-        Q(groups__permissions=permesso) | Q(user_permissions=permesso), is_active=True
+        Q(
+            nomine__in=Nomina.objects.valide().filter(
+                ruolo__in=[r for r in Ruolo if r.label in nomi]
+            )
+        )
+        | Q(groups__in=gruppi.exclude(name__in=Ruolo.labels))
+        | Q(user_permissions=permesso),
+        is_active=True,
     ).distinct()
     indirizzi = [settings.EMAIL_REPLY_TO, *utenti.values_list("email", flat=True)]
     return _unici([i for i in indirizzi if i])
@@ -92,7 +102,7 @@ def _solo_utenti_con_ruolo(indirizzi: list[str]) -> list[str]:
     con_ruolo = {
         e.lower()
         for e in User.objects.filter(
-            Q(nomine__attiva=True) | Q(is_superuser=True), is_active=True
+            Q(nomine__in=Nomina.objects.valide()) | Q(is_superuser=True), is_active=True
         ).values_list("email", flat=True)
     }
     tenuti = [i for i in indirizzi if i.lower() in con_ruolo]

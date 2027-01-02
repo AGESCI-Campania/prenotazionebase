@@ -19,7 +19,7 @@ from wagtail.fields import StreamField
 from wagtail.models import Page
 from wagtail.search import index
 
-from tana.accounts import permessi
+from tana.accounts import permessi, sessione
 
 from .blocchi import Corpo
 
@@ -145,6 +145,8 @@ class PaginaRiservata(PaginaContenuto):
 
     def serve(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         if not permessi.vede_info_interne(request.user):
+            if sessione.da_rinnovare(request):
+                return sessione.passa_da_sestante(request)
             return TemplateResponse(
                 request, "sito/accesso_riservato.html", {"page": self, "self": self}, status=403
             )
@@ -173,9 +175,10 @@ class HomePage(Page):
         cruscotto, chi ha solo il ruolo tecnico agli Aggiornamenti (D-37), chi ha fatto l'accesso
         alle sue prenotazioni, gli altri vedono la home."""
         if "pwa" in request.GET and request.user.is_authenticated:
-            if permessi.vede_tutte_le_prenotazioni(request.user):
+            utente = permessi.con_ruoli_sestante(request.user)
+            if permessi.vede_tutte_le_prenotazioni(utente):
                 return redirect("gestione:cruscotto")
-            if permessi.solo_tecnico(request.user):
+            if permessi.solo_tecnico(utente):
                 return redirect("gestione:aggiornamenti")
             return redirect("prenotazioni:elenco")
         return super().serve(request, *args, **kwargs)

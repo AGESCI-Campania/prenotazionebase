@@ -44,7 +44,8 @@ Chi ha un ruolo di gestione entra **solo** con «Accedi con SSO AGESCI Campania�
 
 - **Amministratore** e **Responsabile della base** hanno gli stessi permessi in Tana.
 - Amministratore e Segreteria regionale con l'etichetta **Sestante** arrivano dal login unico
-  regionale: valgono come quelli assegnati in Tana, ma si tolgono su Sestante.
+  regionale: valgono come quelli assegnati in Tana, ma si tolgono su Sestante e vanno confermati
+  ogni poche ore (vedi {ref}`conferma-sestante`).
 - **Tecnico** arriva solo da Sestante e apre solo la pagina Aggiornamenti: nessuna prenotazione,
   nessun dato di persone, nessuna impostazione. Non si assegna né si toglie da Tana.
 - La **Segreteria regionale** vede tutto ma non modifica le prenotazioni.

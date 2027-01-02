@@ -239,6 +239,10 @@ In sintesi:
 - Ruoli globali solo da `admin-multipiattaforma` (Amministratore), `segreteria` (Segreteria) e
   `tecnici` (Tecnico, D-37: solo la pagina Aggiornamenti, mai assegnabile da Tana), ricalcolati a ogni
   login SSO; i ruoli locali non si toccano mai dal flusso SSO.
+- **Durata dei ruoli globali** (D-38, `tana/accounts/sessione.py`): 4 ore nella sessione, 30 giorni
+  senza accessi. Per i permessi usare `permessi.*` con `request.user` (mai un utente riletto dal
+  database) e `Nomina.objects.valide()`; le protezioni dell'account contano `attiva=True`, cioè anche i
+  ruoli sospesi.
 - MFA saltata solo se la **sessione** è autenticata con Sestante (mai per l'esistenza di un
   account collegato); il superutente di emergenza ha la MFA TOTP obbligatoria.
 - Il login email dei richiedenti resta: non disattivarlo. Mai segreti nel repo.

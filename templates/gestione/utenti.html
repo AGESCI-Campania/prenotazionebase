@@ -15,7 +15,7 @@
             {% if inviti_attivi %}<form method="post" data-invio-unico>{% csrf_token %}<button class="btn-subtle theme-primary" name="invita" value="{{ r.utente.pk }}">{% if r.invito %}Rimanda l'invito{% else %}Invita su Sestante{% endif %}</button></form>{% endif %}
           {% endif %}</td>
             <td><ul class="list-unstyled mb-0">{% for n in r.nomine %}
-              <li class="d-flex flex-wrap align-items-center gap-3">{{ n.get_ruolo_display }}{% if n.da_sso %} <span class="badge theme-info">Sestante</span>{% elif n.ruolo in assegnabili %}<form method="post" data-invio-unico>{% csrf_token %}<button class="btn-subtle theme-danger" name="revoca" value="{{ n.pk }}" aria-label="Revoca {{ n.get_ruolo_display }} a {{ r.utente }}">revoca</button></form>{% endif %}</li>
+              <li class="d-flex flex-wrap align-items-center gap-3">{{ n.get_ruolo_display }}{% if n.da_sso %} <span class="badge theme-info">Sestante</span>{% if n.sospesa %} <span class="badge theme-warning">sospeso fino al prossimo accesso con Sestante</span>{% endif %}{% elif n.ruolo in assegnabili %}<form method="post" data-invio-unico>{% csrf_token %}<button class="btn-subtle theme-danger" name="revoca" value="{{ n.pk }}" aria-label="Revoca {{ n.get_ruolo_display }} a {{ r.utente }}">revoca</button></form>{% endif %}</li>
             {% endfor %}</ul></td></tr>
         {% empty %}<tr><td colspan="2" class="fg-2">Nessun ruolo assegnato.</td></tr>{% endfor %}
       </tbody>

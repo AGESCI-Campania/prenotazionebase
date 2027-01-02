@@ -1,5 +1,6 @@
 """Permessi di Tana (§6): unica fonte di verità per viste, servizi, PDF ed export."""
 
+import copy
 from typing import Any
 
 from .models import Ruolo
@@ -20,6 +21,16 @@ def _ha(utente: Any, ruoli: frozenset[str]) -> bool:
     if not getattr(utente, "is_authenticated", False) or not utente.is_active:
         return False
     return utente.is_superuser or bool(ruoli_attivi(utente) & ruoli)
+
+
+def con_ruoli_sestante(utente: Any) -> Any:
+    """L'utente come sarà dopo essere ripassato da Sestante (D-38): per menu e pagina iniziale, mai
+    per autorizzare qualcosa."""
+    if not getattr(utente, "is_authenticated", False):
+        return utente
+    copia = copy.copy(utente)
+    copia.ruoli_sestante_in_sessione = True
+    return copia
 
 
 def e_amministrazione(utente: Any) -> bool:
@@ -72,9 +83,10 @@ def assegna_ruoli(utente: Any) -> bool:
 def solo_sso(utente: Any) -> bool:
     """Chi ha un ruolo di gestione entra solo con Sestante, mai con la password (P-13).
 
+    Contano anche i ruoli sospesi (D-38): la sospensione toglie permessi, mai protezioni.
     Unica eccezione il superutente tecnico di emergenza, che ha la MFA TOTP obbligatoria.
     """
-    return not utente.is_superuser and bool(ruoli_attivi(utente))
+    return not utente.is_superuser and utente.nomine.filter(attiva=True).exists()
 
 
 def e_titolare(utente: Any, prenotazione: Any) -> bool:
