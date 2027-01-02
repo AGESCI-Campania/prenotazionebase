@@ -109,11 +109,15 @@
       <ul>
         {% if informativa_url %}<li><a href="{{ informativa_url }}">Informativa privacy</a></li>{% endif %}
         <li><a href="https://campania.agesci.it" target="_blank" rel="noopener">campania.agesci.it</a></li>
-        {% if request.user.is_authenticated %}
-        <li>App v{{ versione_tana }}</li>
-        <li>Server v<span data-versione-server="{% url 'versione' %}">{{ versione_tana }}</span></li>
-        {% endif %}
       </ul>
+      {% if request.user.is_authenticated %}
+      {# Come in Plancia; «Aggiorna» compare se le due versioni sono diverse (versione.js) #}
+      <p class="tana-footer__versioni">
+        <span class="badge theme-secondary" title="Versione con cui è stata aperta la pagina">App v<span data-versione-app>{{ versione_tana }}</span></span>
+        <span class="badge theme-secondary" title="Versione installata sul server">Server v<span data-versione-server="{% url 'versione' %}">{{ versione_tana }}</span></span>
+        <button type="button" class="btn-solid btn-xs theme-warning" data-versione-aggiorna hidden>Aggiorna</button>
+      </p>
+      {% endif %}
     </div>
   </div>
 </footer>

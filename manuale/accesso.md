@@ -91,5 +91,6 @@ contatti della base e al link al sito della Regione AGESCI Campania.
 
 Dopo l'accesso ci sono anche due versioni di Tana: **App** è quella con cui hai aperto la pagina,
 **Server** quella installata ora. Se sono diverse, Tana è stata aggiornata mentre la pagina era
-aperta: ricaricala per usare la versione nuova. «Server» si controlla da sola ogni 15 minuti e quando
+aperta: accanto compare **Aggiorna**, che la ricarica. Prima invia o copia ciò che hai scritto in un
+modulo, altrimenti si perde. «Server» si controlla da sola ogni 15 minuti e quando
 torni sulla pagina.

@@ -57,8 +57,9 @@ def test_versioni_nel_pie_di_pagina_solo_dopo_l_accesso(client, richiedente):
 
     client.force_login(richiedente)
     html = client.get("/").content.decode()
-    assert f"App v{versione_installata()}<" in html and "versione.js" in html
+    assert f"data-versione-app>{versione_installata()}<" in html and "versione.js" in html
     assert f'data-versione-server="/versione/">{versione_installata()}<' in html
+    assert "data-versione-aggiorna hidden" in html
     risposta = client.get(reverse("versione"))
     assert risposta.json() == {"versione": versione_installata()}
     assert risposta["Cache-Control"] == "no-store"

@@ -137,6 +137,16 @@ main.p-0 > [data-app-invito] { margin: 1rem; }
   padding-top: 0.5rem;
 }
 .ag-footer .tana-footer__fondo li { font-size: 0.85rem; }
+.tana-footer__versioni .badge { gap: 0; }
+.ag-footer .tana-footer__versioni {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+@media (min-width: 768px) { .ag-footer .tana-footer__versioni { justify-content: flex-end; } }
 /* Gestione su telefono e tablet: barra del menu a tutta larghezza, che resta in cima mentre si
    scorre senza coprire il contenuto. Il contenitore del tema ha overflow hidden, che bloccherebbe
    position: sticky: qui diventa clip. */

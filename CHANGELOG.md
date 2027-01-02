@@ -5,6 +5,12 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.25 — 2027-01-02
+
+### Novità
+
+- Le versioni «App» e «Server» nel piè di pagina sono due etichette ben leggibili, sempre affiancate. Se sono diverse compare il pulsante «Aggiorna», che ricarica la pagina con la versione nuova.
+
 ## v1.0.24 — 2027-01-02
 
 ### Novità
