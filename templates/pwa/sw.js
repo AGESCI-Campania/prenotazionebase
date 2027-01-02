@@ -16,6 +16,7 @@ self.addEventListener("activate", (evento) => {
 });
 
 self.addEventListener("fetch", (evento) => {
-  if (evento.request.mode !== "navigate") return;
+  // I riquadri (anteprima dell'editor) li chiede il browser: dal service worker sembrerebbero pagine
+  if (evento.request.mode !== "navigate" || evento.request.destination !== "document") return;
   evento.respondWith(fetch(evento.request).catch(() => caches.match(PAGINA)));
 });

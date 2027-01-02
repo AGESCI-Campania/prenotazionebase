@@ -40,7 +40,8 @@ def eta_lettura(request: Any) -> datetime.timedelta | None:
 def _apre_una_pagina(request: HttpRequest) -> bool:
     """Navigazione del browser, non la richiesta di uno script o di un riquadro come l'anteprima
     dell'editor, che non possono passare da Sestante."""
-    if request.headers.get("Sec-Fetch-Dest", "document") != "document":
+    # «empty» è anche una pagina chiesta dal service worker (D-22): lì decide Sec-Fetch-Mode
+    if request.headers.get("Sec-Fetch-Dest", "document") not in ("document", "empty"):
         return False
     modo = request.headers.get("Sec-Fetch-Mode")
     if modo:

@@ -5,6 +5,12 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.31 — 2027-01-02
+
+### Correzioni
+
+- Dopo qualche ora dall'accesso con Sestante la gestione mostrava «Accesso non consentito» invece di chiedere la conferma, anche nell'app installata. Ora chiede la conferma e torna alla stessa pagina.
+
 ## v1.0.30 — 2027-01-02
 
 ### Correzioni

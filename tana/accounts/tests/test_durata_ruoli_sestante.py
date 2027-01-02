@@ -132,8 +132,24 @@ def test_invio_di_un_modulo(admin, client):
     assert doppia.url == SESTANTE + "?next=%2Fgestione%2F"
 
 
+@pytest.mark.parametrize(
+    "intestazioni",
+    [
+        {},
+        {"Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "document"},
+        # Pagina chiesta dal service worker, misurata con Chromium e WebKit
+        {"Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "empty", "Accept": "text/html,*/*;q=0.8"},
+    ],
+)
+@pytest.mark.parametrize("ore", [3.5, 5])
+def test_ogni_apertura_di_pagina_porta_a_sestante(admin, client, intestazioni, ore):
+    accesso(client, admin, secondi_fa=ore * ORA)
+    for pagina in (CRUSCOTTO, "/cms/"):
+        assert client.get(pagina, headers=intestazioni).url.startswith(SESTANTE)
+
+
 def test_richieste_degli_script(admin, client):
-    script = {"Sec-Fetch-Mode": "cors"}
+    script = {"Sec-Fetch-Mode": "cors", "Sec-Fetch-Dest": "empty"}
     accesso(client, admin, secondi_fa=3.5 * ORA)
     assert client.get(CRUSCOTTO, headers=script).status_code == 200
     riquadro = {"Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "iframe"}  # anteprima dell'editor
