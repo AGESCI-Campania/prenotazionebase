@@ -25,7 +25,13 @@ from django.utils import timezone
 from wagtail.users.models import UserProfile
 
 from tana.accounts.models import Nomina, Ruolo, User
-from tana.accounts.services import allinea_ruoli_globali, nomina, nomina_per_email, revoca
+from tana.accounts.services import (
+    RUOLI_SOLO_SESTANTE,
+    allinea_ruoli_globali,
+    nomina,
+    nomina_per_email,
+    revoca,
+)
 from tana.aggiornamenti.models import RichiestaAggiornamento
 from tana.base.models import Configurazione
 from tana.core.models import EventoStorico, GiornoConservazione
@@ -270,14 +276,14 @@ def intatto_dopo_un_ciclo(utente, posta):
     assert esiste(utente) and avviso_di(utente) is None and not posta
 
 
-@pytest.mark.parametrize("ruolo", list(Ruolo))
+@pytest.mark.parametrize("ruolo", [r for r in Ruolo if r not in RUOLI_SOLO_SESTANTE])
 def test_ruolo_locale_attivo(ruolo, mailoutbox):
     utente = User.objects.create_user(EMAIL)
     nomina(utente, ruolo)
     intatto_dopo_un_ciclo(utente, mailoutbox)
 
 
-@pytest.mark.parametrize("gruppo", ["admin-multipiattaforma", "segreteria"])
+@pytest.mark.parametrize("gruppo", ["admin-multipiattaforma", "segreteria", "tecnici"])
 def test_ruolo_da_sestante(gruppo, mailoutbox):
     utente = User.objects.create_user(EMAIL)
     allinea_ruoli_globali(utente, [gruppo])

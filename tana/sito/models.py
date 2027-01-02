@@ -170,10 +170,13 @@ class HomePage(Page):
 
     def serve(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         """Avvio dell'app installata (start_url del manifest, `/?pwa=1`, D-22): la gestione va al
-        cruscotto, chi ha fatto l'accesso alle sue prenotazioni, gli altri vedono la home."""
+        cruscotto, chi ha solo il ruolo tecnico agli Aggiornamenti (D-37), chi ha fatto l'accesso
+        alle sue prenotazioni, gli altri vedono la home."""
         if "pwa" in request.GET and request.user.is_authenticated:
             if permessi.vede_tutte_le_prenotazioni(request.user):
                 return redirect("gestione:cruscotto")
+            if permessi.solo_tecnico(request.user):
+                return redirect("gestione:aggiornamenti")
             return redirect("prenotazioni:elenco")
         return super().serve(request, *args, **kwargs)
 

@@ -52,7 +52,7 @@ legate a SSO e installazione sul modello di Plancia 3.0.
 | P-17 | ✅ Approvata il 17/11/2026. Migrazione manuale delle poche pagine del Google Site (testi e immagini) in F6, mantenendo gli stessi indirizzi relativi (`/la-storia/`, `/gianni-sabatino/`, `/le-strutture/`, `/info/regolamento/`) | D-30 | Comando di importazione automatica |
 | P-18 | ✅ Decisa il 17/11/2026. Il Google Site (migrato su `agescicampania.net` il 15/11, raggiungibile su `www.baseaiello.agescicampania.net`) resta online **così com'è, senza manutenzione**, solo come fonte dei contenuti: all'avvio di Tana i contenuti sono già tutti in Wagtail e il sito Google si **spegne** | D-30 | — |
 | P-19 | Chi entra con Sestante senza alcun ruolo di gestione (es. un capo AGESCI) può **prenotare come richiedente** con lo stesso account, senza registrarsi di nuovo; i richiedenti esterni restano con la registrazione email | D-15, D-28 | Sestante solo per la gestione |
-| P-20 | ✅ Approvata il 17/11/2026. **Aggiornamento dal web** come in Plancia 3.0: pagina *Configurazione › Aggiornamenti* (solo amministratore, con riautenticazione), che scrive una richiesta letta da una unit systemd `.path` sull'host; il container non ha mai accesso a Docker | §9.1 | Solo `scripts/aggiorna.sh` da terminale |
+| P-20 | ✅ Approvata il 17/11/2026. **Aggiornamento dal web** come in Plancia 3.0: pagina *Configurazione › Aggiornamenti* (amministratore e ruolo tecnico di Sestante, D-37, con riautenticazione), che scrive una richiesta letta da una unit systemd `.path` sull'host; il container non ha mai accesso a Docker | §9.1 | Solo `scripts/aggiorna.sh` da terminale |
 | P-21 | Slug Sestante **`tana`** (provider "Tana – Prenotazioni Base Aiello", blueprint `provider-tana.yaml`) | D-28 | `prenotazionebase` come il repo |
 
 ---
@@ -389,7 +389,7 @@ già Tana); implementazione di riferimento: Plancia (`docs/guide/sso_sestante.md
   account parziale; email arrivate da Sestante marcate verificate; auto-signup solo per `sestante`.
 - **Ruoli globali** dal claim `groups`, ricalcolati a ogni login SSO (create/revocate come nomine
   `da_sso=True`): `admin-multipiattaforma` → **Amministratore**, `segreteria` → **Segreteria
-  regionale**. I ruoli locali (Pattuglia, Amministratore assegnato in Tana, Responsabile, Redazione)
+  regionale**, `tecnici` → **Tecnico** (D-37). I ruoli locali (Pattuglia, Amministratore assegnato in Tana, Responsabile, Redazione)
   li assegna la segreteria in Tana (P-12) e il flusso SSO non li tocca mai.
 - **Immagine del profilo** (scope `avatar`, contratto § 5.1): a ogni login SSO il claim `picture`
   di `userinfo` diventa l'immagine del profilo dell'editor del sito, solo per chi vi accede (dati
@@ -549,6 +549,17 @@ Decisa da Andrea l'1/1/2027; i tempi sono quelli dell'informativa pubblicata.
   ultime 10); copie notturne 14 giorni.
 - **Riepilogo** in Configurazione › Conservazione dei dati: quanti account sono in scadenza e cosa è
   stato cancellato, giorno per giorno, senza nomi.
+
+### D-37 — Ruolo tecnico di Sestante
+Decisa da Andrea il 2/1/2027 (linee guida v2.5, § 9 e § 10), per la futura pattuglia informatica.
+- Il gruppo `tecnici` di Sestante dà il ruolo **Tecnico**, revocato al login se il gruppo non c'è più.
+  Nessuno lo assegna o lo toglie da Tana, neanche la segreteria. Si somma agli altri ruoli.
+- Apre **solo** la pagina Aggiornamenti: versione, controllo, avvio e annullamento. Niente prenotazioni,
+  contatori, persone, impostazioni o editor del sito; nello storico non vede l'email di chi ha chiesto
+  gli aggiornamenti. Chi ha solo questo ruolo arriva lì appena entra.
+- **Conferma dell'identità** prima di avviare: per tutti vale solo un accesso con **Sestante** degli
+  ultimi 5 minuti, che rilegge i gruppi; chi ha perso il ruolo non avvia niente. Password e MFA locali
+  valgono solo per il superutente di emergenza.
 
 ---
 
@@ -768,6 +779,7 @@ configurare (D-08).
 | Approvare/rifiutare; decisioni discrezionali (D-14) | | | | ✓ | |
 | Prenotazioni prioritarie senza contatti, blocchi tecnici | | | | ✓ | |
 | Listini, strutture, configurazione | | | | ✓ | |
+| Aggiornamenti della piattaforma (P-20; anche il ruolo Tecnico, D-37) | | | | ✓ | |
 | Pagine del sito in Wagtail (anche il ruolo Redazione, P-15) | | | | ✓ | |
 | Assegnare i ruoli di gestione in Tana (account di Sestante, anche pre-registrati per email e invitati su Sestante), nominare il responsabile della base | | | | | ✓ |
 | Assegnare e revocare Pattuglia e Redazione, con l'invito su Sestante (P-12) | | | | ✓ | ✓ |
@@ -776,6 +788,7 @@ configurare (D-08).
   L'amministratore resta un ruolo tecnico, non necessariamente coincidente con il responsabile.
 - Redazione (P-15): ruolo aggiuntivo, assegnato dalla segreteria, che dà accesso solo all'editor
   delle pagine del sito.
+- Tecnico (D-37): ruolo aggiuntivo che arriva solo da Sestante e apre solo gli Aggiornamenti.
 - Diarchia: i ruoli sono assegnazioni multiple, nessun ruolo è limitato a una persona.
 
 ---

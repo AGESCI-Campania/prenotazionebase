@@ -37,7 +37,7 @@
   {% endif %}{% endfor %}
   {% if request.user.is_authenticated %}
     <li class="nav-item"><a href="{% url 'prenotazioni:elenco' %}" class="nav-link{% if sezione == 'prenotazioni' %} active{% endif %}">Le mie prenotazioni</a></li>
-    {% if menu_gestione %}<li class="nav-item"><a href="{% url 'gestione:cruscotto' %}" class="nav-link{% if voce_attiva %} active{% endif %}">Gestione</a></li>{% endif %}
+    {% if menu_gestione %}<li class="nav-item"><a href="{% url menu_gestione %}" class="nav-link{% if voce_attiva %} active{% endif %}">Gestione</a></li>{% endif %}
   {% endif %}
 {% endblock %}
 
@@ -52,7 +52,7 @@
   {% endif %}{% endfor %}
   {% if request.user.is_authenticated %}
     <li><a href="{% url 'prenotazioni:elenco' %}" class="nav-link">Le mie prenotazioni</a></li>
-    {% if menu_gestione %}<li><a href="{% url 'gestione:cruscotto' %}" class="nav-link">Gestione</a></li>{% endif %}
+    {% if menu_gestione %}<li><a href="{% url menu_gestione %}" class="nav-link">Gestione</a></li>{% endif %}
     <li><a href="{% url 'account_logout' %}" class="nav-link">Esci</a></li>
   {% else %}
     <li><a href="{% url 'prenotazioni:nuova' %}" class="nav-link">Richiedi una prenotazione</a></li>

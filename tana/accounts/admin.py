@@ -2,15 +2,26 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
 from .models import Nomina, User
-from .services import allinea_gruppi
+from .services import RUOLI_SOLO_SESTANTE, allinea_gruppi
 
 
 class NominaInline(admin.TabularInline):
+    """Senza i ruoli che arrivano solo da Sestante (D-37): non si danno né si tolgono da qui."""
+
     model = Nomina
     fk_name = "utente"
     extra = 0
     fields = ("ruolo", "da_sso", "attiva", "assegnata_da", "assegnata_il")
     readonly_fields = ("da_sso", "assegnata_da", "assegnata_il")
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).exclude(ruolo__in=RUOLI_SOLO_SESTANTE)
+
+    def formfield_for_choice_field(self, db_field, request, **kwargs):
+        campo = super().formfield_for_choice_field(db_field, request, **kwargs)
+        if db_field.name == "ruolo":
+            campo.choices = [(v, e) for v, e in campo.choices if v not in RUOLI_SOLO_SESTANTE]
+        return campo
 
 
 @admin.register(User)

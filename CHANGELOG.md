@@ -5,6 +5,13 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.27 — 2027-01-02
+
+### Novità
+
+- **Ruolo Tecnico**: chi è nel gruppo «tecnici» di Sestante apre la pagina Aggiornamenti, e nient'altro. Non vede prenotazioni né dati di persone. Il ruolo si assegna e si toglie solo su Sestante.
+- Per avviare un aggiornamento la conferma dell'identità passa sempre da Sestante, che ricontrolla i ruoli. Fa eccezione il superutente di emergenza.
+
 ## v1.0.26 — 2027-01-02
 
 ### Manutenzione

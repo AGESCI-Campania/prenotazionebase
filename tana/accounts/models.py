@@ -78,6 +78,7 @@ class Ruolo(models.TextChoices):
     RESPONSABILE = "RESPONSABILE", "Responsabile della base"
     REDAZIONE = "REDAZIONE", "Redazione"
     SEGRETERIA = "SEGRETERIA", "Segreteria regionale"
+    TECNICO = "TECNICO", "Tecnico"  # solo da Sestante, apre solo gli Aggiornamenti (D-37)
 
 
 class NominaQuerySet(models.QuerySet["Nomina"]):
@@ -113,6 +114,11 @@ class Nomina(models.Model):
                 fields=("utente", "ruolo", "da_sso"),
                 condition=models.Q(attiva=True),
                 name="nomina_attiva_unica",
+            ),
+            # Il ruolo tecnico arriva solo da Sestante, per qualunque strada (D-37)
+            models.CheckConstraint(
+                condition=~models.Q(ruolo="TECNICO") | models.Q(da_sso=True),
+                name="nomina_tecnico_solo_da_sestante",
             ),
         )
 

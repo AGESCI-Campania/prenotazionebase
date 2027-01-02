@@ -82,6 +82,18 @@ class TanaAccountAdapter(DefaultAccountAdapter):
 
         return not Configurazione.corrente().modalita_demo
 
+    def get_login_redirect_url(self, request: Any) -> str:
+        """Chi ha solo il ruolo tecnico arriva agli Aggiornamenti (D-37), gli altri alla home."""
+        if permessi.solo_tecnico(request.user):
+            return reverse("gestione:aggiornamenti")
+        return super().get_login_redirect_url(request)
+
+    def get_signup_redirect_url(self, request: Any) -> str:
+        """Primo accesso con Sestante: per allauth è una registrazione."""
+        if request.user.is_authenticated and permessi.solo_tecnico(request.user):
+            return reverse("gestione:aggiornamenti")
+        return super().get_signup_redirect_url(request)
+
     def authenticate(self, request: Any, **credentials: Any) -> Any:
         utente = super().authenticate(request, **credentials)
         if utente is None:

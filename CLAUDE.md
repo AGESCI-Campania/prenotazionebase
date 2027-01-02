@@ -8,7 +8,7 @@ Questo progetto segue le linee guida delle piattaforme AGESCI Campania. Leggerle
 prima di toccare struttura, stack, autenticazione, deploy o rilascio (versione sempre aggiornata):
 <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
 
-- **Linee guida: v2.4** — se la versione pubblicata è più recente, leggere le «Azioni per i
+- **Linee guida: v2.5** — se la versione pubblicata è più recente, leggere le «Azioni per i
   progetti» nel suo `CHANGELOG.md` e segnalarle ad Andrea; non applicarle senza conferma.
 - **Archetipo**: A, Django con interfaccia server-rendered e tema AGESCI (§ 5.3).
 - Contratti vincolanti: frontend e SSO (link in «Server e deploy»), ruoli per Timone
@@ -236,8 +236,9 @@ In sintesi:
   `reverse("openid_connect_callback", kwargs={"provider_id": "sestante"})` prima di consegnare il
   blueprint; non cambiarla senza aggiornare il blueprint.
 - Senza `SOCIAL_SESTANTE_CLIENT_ID` il provider non si configura e l'app parte comunque.
-- Ruoli globali solo da `admin-multipiattaforma` (Amministratore) e `segreteria` (Segreteria),
-  ricalcolati a ogni login SSO; i ruoli locali non si toccano mai dal flusso SSO.
+- Ruoli globali solo da `admin-multipiattaforma` (Amministratore), `segreteria` (Segreteria) e
+  `tecnici` (Tecnico, D-37: solo la pagina Aggiornamenti, mai assegnabile da Tana), ricalcolati a ogni
+  login SSO; i ruoli locali non si toccano mai dal flusso SSO.
 - MFA saltata solo se la **sessione** è autenticata con Sestante (mai per l'esistenza di un
   account collegato); il superutente di emergenza ha la MFA TOTP obbligatoria.
 - Il login email dei richiedenti resta: non disattivarlo. Mai segreti nel repo.

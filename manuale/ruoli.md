@@ -33,7 +33,7 @@ Chi ha un ruolo di gestione entra **solo** con «Accedi con SSO AGESCI Campania�
 | Modificare date e persone, annullare, preventivo e voci di prezzo | | ✓ | | |
 | Prenotazioni per conto della gestione, date bloccate | | ✓ | | |
 | Listini, categorie, configurazione, modalità demo | | ✓ | | |
-| Aggiornamenti di Tana | | ✓ | | |
+| Aggiornamenti di Tana (anche il ruolo **Tecnico**) | | ✓ | | |
 | Riepilogo **Conservazione dei dati** | | ✓ | | |
 | Editor del sito: pagine, immagini, documenti | | ✓ | ✓ | |
 | Strutture nell'editor del sito | | ✓ | | |
@@ -45,6 +45,8 @@ Chi ha un ruolo di gestione entra **solo** con «Accedi con SSO AGESCI Campania�
 - **Amministratore** e **Responsabile della base** hanno gli stessi permessi in Tana.
 - Amministratore e Segreteria regionale con l'etichetta **Sestante** arrivano dal login unico
   regionale: valgono come quelli assegnati in Tana, ma si tolgono su Sestante.
+- **Tecnico** arriva solo da Sestante e apre solo la pagina Aggiornamenti: nessuna prenotazione,
+  nessun dato di persone, nessuna impostazione. Non si assegna né si toglie da Tana.
 - La **Segreteria regionale** vede tutto ma non modifica le prenotazioni.
 - In **modalità demo** inseriscono prenotazioni solo Pattuglia, amministratore e responsabile.
 - Le email di gestione arrivano di serie ad amministratore e responsabile, oltre che alla casella

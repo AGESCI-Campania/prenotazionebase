@@ -171,8 +171,10 @@ Mostra la **versione installata** e l'**ultima release**, con le novità. **Aggi
 l'aggiornamento del server: la nuova versione si prepara **con Tana in funzione**, poi Tana va in
 manutenzione per il backup e l'avvio. Se qualcosa non va, si torna alla versione precedente.
 
-- Serve un **accesso recente** (ultimi 5 minuti): se richiesto, conferma la tua identità o esci e
-  rientra con Sestante.
+- Serve un **accesso con Sestante** degli ultimi 5 minuti: se richiesto, premi **conferma la tua
+  identità**. Chi nel frattempo ha perso il ruolo non può avviare l'aggiornamento.
+- La pagina è aperta anche a chi ha il ruolo **Tecnico** di Sestante, che però non vede l'email di chi
+  ha chiesto gli aggiornamenti.
 - Durante l'aggiornamento la pagina mostra l'avanzamento; mentre Tana si riavvia indica da quanti
   secondi non risponde e riprende da sola. Gli altri utenti vedono una pagina di manutenzione che
   si ricarica ogni 30 secondi.

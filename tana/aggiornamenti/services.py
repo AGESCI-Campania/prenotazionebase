@@ -164,14 +164,21 @@ def leggi_stato() -> dict[str, Any] | None:
 
 
 def autenticazione_recente(request: Any) -> bool:
-    """Login o riautenticazione allauth (password, MFA, Sestante) più recente del limite di
-    allauth (5 minuti)."""
+    """Identità confermata da meno di 5 minuti (limite di allauth).
+
+    Vale solo l'accesso con Sestante, che rilegge i gruppi: chi ha perso il ruolo non avvia niente
+    (D-37). Password e MFA locali contano solo per il superutente di emergenza.
+    """
     from allauth.account import app_settings
     from allauth.account.internal.flows.login import get_authentication_records
 
     adesso = time.time()
     return any(
         isinstance(r, dict)
+        and (
+            request.user.is_superuser
+            or (r.get("method"), r.get("provider")) == ("socialaccount", "sestante")
+        )
         and adesso - float(r.get("at") or 0) < app_settings.REAUTHENTICATION_TIMEOUT
         for r in get_authentication_records(request, request.user)
     )
@@ -243,9 +250,11 @@ def annulla_richiesta(utente: Any) -> RichiestaAggiornamento:
     with contextlib.suppress(OSError):
         (cartella() / FILE_RICHIESTA).unlink()
     richiesta.stato = StatoRichiesta.ANNULLATO
-    richiesta.messaggio = f"Annullato da {utente}."[:500]
+    # Senza nome: la pagina la vede anche il ruolo tecnico (D-37)
+    richiesta.messaggio = "Richiesta annullata."
     richiesta.completato_il = timezone.now()
     richiesta.save()
+    log.info("Richiesta %s annullata dall'utente n. %s", richiesta.pk, utente.pk)
     return richiesta
 
 

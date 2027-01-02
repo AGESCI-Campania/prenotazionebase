@@ -15,6 +15,7 @@
   </button>
   {# Sezioni a fisarmonica: <details> con lo stesso name, una sola aperta alla volta (aperta quella della pagina) #}
   <ul class="ag-sidebar__nav">
+    {% if puo.prenotazioni %}
     <li>
       <details class="tana-sidebar__gruppo" name="tana-menu"{% if sezione_attiva == "prenotazioni" %} open{% endif %}>
         <summary class="tana-sidebar__sezione">Prenotazioni{% if contatori_totale %} <span class="badge theme-warning">{{ contatori_totale }}</span>{% endif %}{% include "gestione/_icona.html" with icona="chevron" %}</summary>
@@ -31,7 +32,8 @@
         </ul>
       </details>
     </li>
-    {% if puo.amministrazione or puo.ruoli %}
+    {% endif %}
+    {% if puo.amministrazione or puo.ruoli or puo.aggiornamenti %}
     <li>
       <details class="tana-sidebar__gruppo" name="tana-menu"{% if sezione_attiva == "configurazione" %} open{% endif %}>
         <summary class="tana-sidebar__sezione">Configurazione{% include "gestione/_icona.html" with icona="chevron" %}</summary>
@@ -43,7 +45,11 @@
             {% include "gestione/_voce.html" with nome="configurazione" url_nome="gestione:configurazione" etichetta="Configurazione" icona="configurazione" %}
             <li><a class="ag-sidebar__nav-link" href="{% url 'wagtailsnippets_base_struttura:list' %}">{% include "gestione/_icona.html" with icona="strutture" %}<span class="ag-sidebar__label">Strutture</span></a></li>
             <li><a class="ag-sidebar__nav-link" href="{% url 'wagtailadmin_home' %}">{% include "gestione/_icona.html" with icona="sito" %}<span class="ag-sidebar__label">Pagine del sito</span></a></li>
+          {% endif %}
+          {% if puo.aggiornamenti %}
             {% include "gestione/_voce.html" with nome="aggiornamenti" url_nome="gestione:aggiornamenti" etichetta="Aggiornamenti" icona="aggiornamenti" %}
+          {% endif %}
+          {% if puo.amministrazione %}
             {% include "gestione/_voce.html" with nome="conservazione" url_nome="gestione:conservazione" etichetta="Conservazione dei dati" icona="conservazione" %}
           {% endif %}
           {% if puo.ruoli %}
@@ -53,6 +59,7 @@
       </details>
     </li>
     {% endif %}
+    {% if puo.prenotazioni %}
     <li>
       <details class="tana-sidebar__gruppo" name="tana-menu"{% if sezione_attiva == "report" %} open{% endif %}>
         <summary class="tana-sidebar__sezione">Report{% include "gestione/_icona.html" with icona="chevron" %}</summary>
@@ -62,6 +69,7 @@
         </ul>
       </details>
     </li>
+    {% endif %}
     <li><a class="ag-sidebar__nav-link" href="{{ manuale_url }}" target="_blank" rel="noopener">{% include "gestione/_icona.html" with icona="manuale" %}<span class="ag-sidebar__label">Manuale d'uso</span></a></li>
     <li data-app-installabile hidden><button type="button" class="ag-sidebar__nav-link tana-sidebar__pulsante" data-installa-app>{% include "gestione/_icona.html" with icona="app" %}<span class="ag-sidebar__label">Installa l'app</span></button></li>
   </ul>

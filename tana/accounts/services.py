@@ -13,7 +13,10 @@ from .models import MaggioreEta, Nomina, Ruolo, User
 RUOLI_DA_SESTANTE = {
     "admin-multipiattaforma": Ruolo.AMMINISTRATORE,
     "segreteria": Ruolo.SEGRETERIA,
+    "tecnici": Ruolo.TECNICO,
 }
+# Ruoli che nessuno assegna da Tana, neanche la segreteria (D-37)
+RUOLI_SOLO_SESTANTE = frozenset({Ruolo.TECNICO})
 
 
 def gruppo(ruolo: str) -> Group:
@@ -70,6 +73,8 @@ def allinea_gruppi(utente: User) -> None:
 def nomina(utente: User, ruolo: str, *, assegnata_da: Any = None) -> Nomina:
     """Assegna un ruolo locale (lo fa la segreteria, P-12). Idempotente anche con due richieste
     contemporanee (doppio clic): le nomine dello stesso utente si mettono in fila."""
+    if ruolo in RUOLI_SOLO_SESTANTE:
+        raise ValueError("Questo ruolo arriva solo da Sestante.")
     User.objects.select_for_update().filter(pk=utente.pk).first()
     esistente = utente.nomine.filter(ruolo=ruolo, da_sso=False, attiva=True).first()
     risultato = esistente or Nomina.objects.create(

@@ -18,7 +18,7 @@
       <form method="post" class="d-inline">{% csrf_token %}<button class="btn-outline theme-primary" name="azione" value="controlla">Controlla ora</button></form>
       {% if disponibile and not in_corso %}
         <form method="post" class="d-inline">{% csrf_token %}<input type="hidden" name="versione" value="{{ release.versione }}"><button class="btn-solid theme-primary" name="azione" value="aggiorna">Aggiorna a {{ release.versione }}</button></form>
-        {% if not recente %}<p class="small mt-5">Serve un accesso recente (5 minuti): <a href="{% url 'account_reauthenticate' %}?next={{ request.path|urlencode }}">conferma la tua identità</a> oppure <a href="{% url 'account_logout' %}">esci</a> e rientra con Sestante.</p>{% endif %}
+        {% if not recente %}<p class="small mt-5">Serve un accesso recente (5 minuti): <a href="{% if request.user.is_superuser %}{% url 'account_reauthenticate' %}{% else %}{% url 'openid_connect_login' provider_id='sestante' %}{% endif %}?next={{ request.path|urlencode }}">conferma la tua identità</a>{% if not request.user.is_superuser %} con Sestante{% endif %}.</p>{% endif %}
       {% endif %}
     </div></div>
 
@@ -40,7 +40,7 @@
       <h2 class="fs-lg">Come funziona</h2>
       <p class="small">L'aggiornamento lo esegue il server con <code>scripts/aggiorna.sh</code>: prepara la nuova versione con Tana in funzione, poi la mette in manutenzione, fa il backup del database, avvia la nuova versione e, se non risponde, torna alla precedente. Questa pagina resta raggiungibile e mostra l'avanzamento.</p>
       <h2 class="fs-lg mt-5">Storico</h2>
-      <ul class="list-unstyled small mb-0">{% for r in storico %}<li class="mb-3">{{ r.richiesta_il|date:"d/m/Y H:i" }} · {{ r.versione_partenza }} → {{ r.versione }} · {{ r.get_stato_display }} · {{ r.richiesta_da_email }}</li>{% empty %}<li class="fg-2">Nessuna richiesta.</li>{% endfor %}</ul>
+      <ul class="list-unstyled small mb-0">{% for r in storico %}<li class="mb-3">{{ r.richiesta_il|date:"d/m/Y H:i" }} · {{ r.versione_partenza }} → {{ r.versione }} · {{ r.get_stato_display }}{% if puo.amministrazione %} · {{ r.richiesta_da_email }}{% endif %}</li>{% empty %}<li class="fg-2">Nessuna richiesta.</li>{% endfor %}</ul>
     </div></div>
   </div>
 </div>

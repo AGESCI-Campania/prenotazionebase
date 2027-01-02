@@ -171,7 +171,8 @@ Come funziona l'accesso:
 - account di gestione solo con il pulsante «SSO AGESCI Campania»: al primo accesso Tana collega
   l'utente esistente con la stessa email, altrimenti lo crea senza ruoli;
 - i ruoli globali arrivano dai gruppi di Sestante a ogni login (`admin-multipiattaforma` →
-  Amministratore, `segreteria` → Segreteria regionale); gli altri ruoli li assegna la segreteria
+  Amministratore, `segreteria` → Segreteria regionale, `tecnici` → Tecnico, che apre solo la pagina
+  Aggiornamenti); gli altri ruoli li assegna la segreteria
   (Pattuglia e Redazione anche amministratore e responsabile, con l'invito su Sestante);
 - chi entra con Sestante non ripete la MFA in Tana; il superutente di emergenza (login locale) deve
   attivare il TOTP al primo accesso e non può più disattivarlo;

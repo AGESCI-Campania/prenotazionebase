@@ -3,7 +3,7 @@
 from typing import Any
 
 from .models import Ruolo
-from .services import ruoli_attivi
+from .services import RUOLI_SOLO_SESTANTE, ruoli_attivi
 
 # Il responsabile della base ha gli stessi permessi dell'amministratore (§6)
 AMMINISTRAZIONE = frozenset({Ruolo.AMMINISTRATORE, Ruolo.RESPONSABILE})
@@ -37,11 +37,29 @@ def vede_tutte_le_prenotazioni(utente: Any) -> bool:
     return _ha(utente, PATTUGLIA | {Ruolo.SEGRETERIA})
 
 
+def vede_aggiornamenti(utente: Any) -> bool:
+    """Pagina Aggiornamenti (P-20): amministrazione e ruolo tecnico di Sestante (D-37)."""
+    return _ha(utente, AMMINISTRAZIONE | {Ruolo.TECNICO})
+
+
+def solo_tecnico(utente: Any) -> bool:
+    """Ha soltanto il ruolo tecnico (D-37): appena entra arriva agli Aggiornamenti."""
+    return not utente.is_superuser and ruoli_attivi(utente) == {Ruolo.TECNICO}
+
+
+def pagina_gestione(utente: Any) -> str | None:
+    """Prima pagina della gestione per l'utente (nome dell'URL): con il ruolo tecnico e
+    senza vedere le prenotazioni, gli Aggiornamenti."""
+    if vede_tutte_le_prenotazioni(utente):
+        return "gestione:cruscotto"
+    return "gestione:aggiornamenti" if vede_aggiornamenti(utente) else None
+
+
 def ruoli_assegnabili(utente: Any) -> frozenset[str]:
-    """Ruoli locali che l'utente può assegnare e revocare (P-12): la segreteria tutti,
+    """Ruoli locali che l'utente può assegnare e revocare (P-12): la segreteria tutti quelli locali,
     responsabile e amministratore solo Pattuglia e Redazione."""
     if _ha(utente, frozenset({Ruolo.SEGRETERIA})):
-        return frozenset(Ruolo.values)
+        return frozenset(Ruolo.values) - RUOLI_SOLO_SESTANTE
     if e_amministrazione(utente):
         return RUOLI_DELEGATI
     return frozenset()

@@ -132,7 +132,8 @@ def _render(
     request: HttpRequest, template: str, voce: str, contesto: dict[str, Any]
 ) -> HttpResponse:
     utente = request.user
-    contatori = _contatori()
+    vede_prenotazioni = permessi.vede_tutte_le_prenotazioni(utente)
+    contatori = _contatori() if vede_prenotazioni else {}
     contesto.update(
         {
             "contatori": contatori,
@@ -141,6 +142,8 @@ def _render(
             "sezione_attiva": _sezione(voce),
             "demo": Configurazione.corrente().modalita_demo,
             "puo": {
+                "prenotazioni": vede_prenotazioni,
+                "aggiornamenti": permessi.vede_aggiornamenti(utente),
                 "pattuglia": permessi.e_pattuglia(utente),
                 "amministrazione": permessi.e_amministrazione(utente),
                 "ruoli": permessi.assegna_ruoli(utente),
@@ -162,8 +165,10 @@ def _scheda(prenotazione: Prenotazione) -> str:
 # --- Cruscotto ed elenchi ---------------------------------------------------------------
 
 
-@accesso()
+@accesso(lambda utente: permessi.pagina_gestione(utente) is not None)
 def cruscotto(request: HttpRequest) -> HttpResponse:
+    if not permessi.vede_tutte_le_prenotazioni(request.user):
+        return redirect("gestione:aggiornamenti")  # solo ruolo tecnico (D-37)
     oggi = timezone.localdate()
     return _render(
         request,
@@ -1048,7 +1053,7 @@ def esporta(request: HttpRequest) -> HttpResponse:
 # --- Aggiornamento dal web (P-20) -------------------------------------------------------
 
 
-@accesso(permessi.e_amministrazione)
+@accesso(permessi.vede_aggiornamenti)
 def aggiornamenti(request: HttpRequest) -> HttpResponse:
     if request.method == "POST":
         azione_richiesta = request.POST.get("azione")
@@ -1061,8 +1066,7 @@ def aggiornamenti(request: HttpRequest) -> HttpResponse:
                 if not servizi_aggiornamenti.autenticazione_recente(request):
                     messages.error(
                         request,
-                        "Per aggiornare il server conferma la tua identità: rientra (o usa "
-                        "«Conferma la tua identità») e riprova entro 5 minuti.",
+                        "Per aggiornare il server conferma la tua identità e riprova entro 5 minuti.",
                     )
                 else:
                     servizi_aggiornamenti.crea_richiesta(

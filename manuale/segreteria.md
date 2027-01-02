@@ -16,7 +16,8 @@ regionale insieme).
 | **Pattuglia** | gestione quotidiana: acconti, pagamenti, orari, messaggi, arrivi e partenze, consuntivi |
 | **Amministratore**, **Responsabile della base** | tutto quello della Pattuglia, più approvazioni, decisioni, listini, categorie, configurazione, strutture, aggiornamenti |
 | **Redazione** | pagine del sito della base |
-| **Segreteria regionale** | consultazione di tutto, assegnazione di tutti i ruoli |
+| **Segreteria regionale** | consultazione di tutto, assegnazione di tutti i ruoli tranne Tecnico |
+| **Tecnico** | solo la pagina Aggiornamenti; arriva da Sestante e non si assegna da Tana |
 
 Il dettaglio, voce per voce, è in {doc}`ruoli`.
 
@@ -52,7 +53,7 @@ Utenti e ruoli: una riga per utente con tutti i suoi ruoli.
 ```
 
 :::{note}
-I ruoli con l'etichetta **Sestante** (Amministratore e Segreteria regionale) arrivano dal login
+I ruoli con l'etichetta **Sestante** (Amministratore, Segreteria regionale e Tecnico) arrivano dal login
 unico regionale e si ricalcolano a ogni accesso: non si revocano da Tana ma su Sestante.
 :::
 
