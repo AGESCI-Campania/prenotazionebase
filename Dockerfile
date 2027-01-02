@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Immagine di Tana (servizi web e scheduler). Modello: Dockerfile di Plancia 3.0.
-FROM python:3.14.10-slim-trixie
+FROM python:3.14.11-slim-trixie
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \

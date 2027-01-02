@@ -5,6 +5,12 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.26 — 2027-01-02
+
+### Manutenzione
+
+- Immagini di base aggiornate: nginx 1.30.9 e Python 3.14.11, con le ultime correzioni di sicurezza delle due serie.
+
 ## v1.0.25 — 2027-01-02
 
 ### Novità
