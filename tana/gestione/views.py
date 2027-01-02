@@ -899,20 +899,28 @@ def utenti(request: HttpRequest) -> HttpResponse:
                 messages.info(request, f"{utente} è già entrato con Sestante.")
             return redirect("gestione:utenti")
         if form.is_valid():
-            n, creato = nomina_per_email(
-                form.cleaned_data["email"], form.cleaned_data["ruolo"], assegnata_da=request.user
-            )
-            if creato:
-                messages.success(
-                    request,
-                    f"Account creato per {n.utente} con il ruolo {n.get_ruolo_display()}: "
-                    "sarà attivo al primo accesso con Sestante.",
+            try:
+                n, creato = nomina_per_email(
+                    form.cleaned_data["email"],
+                    form.cleaned_data["ruolo"],
+                    assegnata_da=request.user,
                 )
+            except ValidationError as errore:
+                form.add_error("email", errore)
             else:
-                messages.success(request, f"Ruolo {n.get_ruolo_display()} assegnato a {n.utente}.")
-            if inviti.da_invitare(n.utente) and not hasattr(n.utente, "invito_sestante"):
-                _invita(request, n.utente)
-            return redirect("gestione:utenti")
+                if creato:
+                    messages.success(
+                        request,
+                        f"Account creato per {n.utente} con il ruolo {n.get_ruolo_display()}: "
+                        "sarà attivo al primo accesso con Sestante.",
+                    )
+                else:
+                    messages.success(
+                        request, f"Ruolo {n.get_ruolo_display()} assegnato a {n.utente}."
+                    )
+                if inviti.da_invitare(n.utente) and not hasattr(n.utente, "invito_sestante"):
+                    _invita(request, n.utente)
+                return redirect("gestione:utenti")
     # Una riga per utente, con tutti i suoi ruoli (i permessi dei ruoli si sommano)
     per_utente: dict[User, list[Nomina]] = defaultdict(list)
     for n in (

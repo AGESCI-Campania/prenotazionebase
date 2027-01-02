@@ -579,6 +579,11 @@ regionale e Tecnico quando arrivano da Sestante; ruoli locali e superutente di e
 - Un account con il solo ruolo sospeso segue le regole degli account non usati (D-36).
 - La revoca immediata, appena il gruppo viene tolto su Sestante, è rimandata.
 
+### D-39 — Un ruolo lo assegna sempre un'altra persona
+Decisa da Andrea il 2/1/2027. In Tana nessuno assegna un ruolo locale a sé stesso, neanche con un altro
+indirizzo del proprio account e qualunque sia l'origine del ruolo che ha: un ruolo locale resterebbe dopo
+la revoca di quello di Sestante (D-38). Unica eccezione il superutente di emergenza. Precisa P-12.
+
 ---
 
 ## 3. Modello dati

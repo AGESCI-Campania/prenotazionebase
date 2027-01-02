@@ -3,7 +3,9 @@
 import logging
 from typing import Any
 
+from allauth.account.models import EmailAddress
 from django.contrib.auth.models import Group
+from django.core.exceptions import ValidationError
 from django.db import DatabaseError, IntegrityError, transaction
 from django.db.models import Exists, OuterRef, Q, QuerySet
 from django.utils import timezone
@@ -89,12 +91,27 @@ def allinea_gruppi(utente: User) -> None:
         utente.save(update_fields=["is_staff"])
 
 
+def _non_a_se_stessi(assegnata_da: Any, email: str) -> None:
+    """Un ruolo lo assegna sempre un'altra persona (D-39): chi ha un ruolo da Sestante non deve
+    poterselo tenere con uno locale. Unica eccezione il superutente di emergenza."""
+    if assegnata_da is None or assegnata_da.is_superuser:
+        return
+    if (
+        assegnata_da.email.lower() == email.lower()
+        or EmailAddress.objects.filter(user=assegnata_da, email__iexact=email).exists()
+    ):
+        raise ValidationError(
+            "Non puoi assegnare un ruolo a te stesso: chiedilo a un'altra persona che può farlo."
+        )
+
+
 @transaction.atomic
 def nomina(utente: User, ruolo: str, *, assegnata_da: Any = None) -> Nomina:
     """Assegna un ruolo locale (lo fa la segreteria, P-12). Idempotente anche con due richieste
     contemporanee (doppio clic): le nomine dello stesso utente si mettono in fila."""
     if ruolo in RUOLI_SOLO_SESTANTE:
         raise ValueError("Questo ruolo arriva solo da Sestante.")
+    _non_a_se_stessi(assegnata_da, utente.email)
     User.objects.select_for_update().filter(pk=utente.pk).first()
     esistente = utente.nomine.filter(ruolo=ruolo, da_sso=False, attiva=True).first()
     risultato = esistente or Nomina.objects.create(
@@ -111,6 +128,7 @@ def nomina_per_email(email: str, ruolo: str, *, assegnata_da: Any = None) -> tup
     L'account nasce senza password (P-13): al primo login Sestante il collegamento per email
     (D-28) lo aggancia, con i ruoli già assegnati. Restituisce la nomina e se l'account è nuovo.
     """
+    _non_a_se_stessi(assegnata_da, email)
     utente = User.objects.filter(email__iexact=email).first()
     creato = utente is None
     if utente is None:

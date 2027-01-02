@@ -29,6 +29,7 @@ Anche **amministratore e responsabile** aprono questa pagina, ma assegnano e rev
 («Account creato per … sarà attivo al primo accesso con Sestante.») e in tabella compare
 **in attesa del primo accesso con Sestante**: al primo accesso con Sestante con la stessa email trova già i suoi
 ruoli. Controlla bene l'indirizzo: deve essere quello del suo account Sestante, se ne ha già uno.
+Nessuno può assegnare un ruolo **a sé stesso**: lo fa un'altra persona che ne ha il permesso.
 I ruoli di gestione si danno **solo a persone maggiorenni**.
 
 **Invito su Sestante**: se la persona non è mai entrata con Sestante, Tana le manda un'email con il

@@ -5,6 +5,12 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.29 — 2027-01-02
+
+### Novità
+
+- In «Utenti e ruoli» nessuno può più assegnare un ruolo a sé stesso: lo fa un'altra persona che ne ha il permesso.
+
 ## v1.0.28 — 2027-01-02
 
 ### Novità
