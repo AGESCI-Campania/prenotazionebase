@@ -557,8 +557,8 @@ Decisa da Andrea il 2/1/2027 (linee guida v2.5, § 9 e § 10), per la futura pat
 - Apre **solo** la pagina Aggiornamenti: versione, controllo, avvio e annullamento. Niente prenotazioni,
   contatori, persone, impostazioni o editor del sito; nello storico non vede l'email di chi ha chiesto
   gli aggiornamenti. Chi ha solo questo ruolo arriva lì appena entra.
-- **Conferma dell'identità** prima di avviare: per tutti vale solo un accesso con **Sestante** degli
-  ultimi 5 minuti, che rilegge i gruppi; chi ha perso il ruolo non avvia niente. Password e MFA locali
+- **Conferma dell'identità** prima di avviare o annullare: per tutti vale solo un accesso con **Sestante** degli
+  ultimi 5 minuti, che rilegge i gruppi; chi ha perso il ruolo non avvia né annulla niente. Password e MFA locali
   valgono solo per il superutente di emergenza.
 
 ### D-38 — Durata dei ruoli globali di Sestante
@@ -567,7 +567,7 @@ regionale e Tecnico quando arrivano da Sestante; ruoli locali e superutente di e
 - **Nella sessione**: il ruolo vale solo se la sessione è aperta con Sestante e per **4 ore** dall'ultima
   lettura dei gruppi. Aprendo una pagina della gestione o dell'editor del sito dopo **3 ore** si ripassa
   da Sestante e si torna alla stessa pagina: resta così almeno un'ora per inviare un modulo. Dopo 4 ore
-  un modulo non viene salvato e la persona è avvisata. Per avviare un aggiornamento restano 5 minuti
+  un modulo non viene salvato e la persona è avvisata. Per avviare o annullare un aggiornamento restano 5 minuti
   (D-37).
 - **Ripassa da Sestante chiunque abbia un ruolo globale**, anche se ne ha pure uno locale; fuori da quelle
   pagine i ruoli locali continuano a valere.

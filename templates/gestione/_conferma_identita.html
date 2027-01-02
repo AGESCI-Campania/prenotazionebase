@@ -1,0 +1,1 @@
+{% if not recente %}<p class="small mt-5">Serve un accesso recente (5 minuti): <a href="{% if request.user.is_superuser %}{% url 'account_reauthenticate' %}{% else %}{% url 'openid_connect_login' provider_id='sestante' %}{% endif %}?next={{ request.path|urlencode }}">conferma la tua identità</a>{% if not request.user.is_superuser %} con Sestante{% endif %}.</p>{% endif %}

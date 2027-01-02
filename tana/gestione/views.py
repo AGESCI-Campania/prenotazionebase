@@ -1070,19 +1070,20 @@ def aggiornamenti(request: HttpRequest) -> HttpResponse:
                 release = servizi_aggiornamenti.controlla_ultima_release()
                 if release.errore:
                     messages.warning(request, f"GitHub non ha risposto: {release.errore}")
+            elif azione_richiesta in (
+                "aggiorna",
+                "annulla",
+            ) and not servizi_aggiornamenti.autenticazione_recente(request):
+                messages.error(
+                    request,
+                    "Per avviare o annullare un aggiornamento conferma la tua identità e riprova "
+                    "entro 5 minuti.",
+                )
             elif azione_richiesta == "aggiorna":
-                if not servizi_aggiornamenti.autenticazione_recente(request):
-                    messages.error(
-                        request,
-                        "Per aggiornare il server conferma la tua identità e riprova entro 5 minuti.",
-                    )
-                else:
-                    servizi_aggiornamenti.crea_richiesta(
-                        request.user, request.POST.get("versione", "")
-                    )
-                    messages.success(
-                        request, "Aggiornamento richiesto: il server lo avvia entro pochi secondi."
-                    )
+                servizi_aggiornamenti.crea_richiesta(request.user, request.POST.get("versione", ""))
+                messages.success(
+                    request, "Aggiornamento richiesto: il server lo avvia entro pochi secondi."
+                )
             elif azione_richiesta == "annulla":
                 servizi_aggiornamenti.annulla_richiesta(request.user)
                 messages.success(request, "Richiesta annullata.")

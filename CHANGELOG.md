@@ -5,6 +5,12 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.30 — 2027-01-02
+
+### Correzioni
+
+- Aggiornamenti: anche per annullare una richiesta, come per avviarla, serve la conferma dell'identità degli ultimi 5 minuti.
+
 ## v1.0.29 — 2027-01-02
 
 ### Novità

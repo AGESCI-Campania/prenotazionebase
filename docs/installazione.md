@@ -358,7 +358,7 @@ Poi segnalare il problema della release a chi la sviluppa, con il log dell'aggio
 
 ### Aggiornamento dal web (P-20)
 
-Da `/gestione/aggiornamenti/` (solo amministrazione, con un accesso negli ultimi 5 minuti) si
+Da `/gestione/aggiornamenti/` (amministrazione e ruolo Tecnico, con un accesso con Sestante negli ultimi 5 minuti) si
 lancia lo stesso `aggiorna.sh` sull'ultima release, senza terminale. Come funziona, sul modello di
 Plancia 3.0:
 

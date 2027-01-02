@@ -223,6 +223,17 @@ def test_avvia_e_annulla_dopo_la_conferma_con_sestante(tecnico, client):
         assert not avvia(client)
     accesso(client, tecnico)
     assert avvia(client)
+    # Anche per annullare serve la conferma: con una vecchia o di altro tipo la richiesta resta
+    for vecchia in ({"secondi_fa": 600}, {"metodo": "password", "provider": None}):
+        accesso(client, tecnico, **vecchia)
+        client.post(PAGINA, {"azione": "annulla"})
+        assert RichiestaAggiornamento.objects.get().stato == StatoRichiesta.IN_ATTESA
+    accesso(client, tecnico, secondi_fa=600)
+    pagina = client.get(PAGINA).content.decode()
+    assert "Annulla la richiesta" in pagina
+    assert f"/accounts/oidc/sestante/login/?next={PAGINA}" in pagina
+    accesso(client, tecnico)
+    assert "conferma la tua identità" not in client.get(PAGINA).content.decode()
     client.post(PAGINA, {"azione": "annulla"})
     richiesta = RichiestaAggiornamento.objects.get()
     assert richiesta.stato == StatoRichiesta.ANNULLATO and "@" not in richiesta.messaggio

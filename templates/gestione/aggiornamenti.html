@@ -18,7 +18,7 @@
       <form method="post" class="d-inline">{% csrf_token %}<button class="btn-outline theme-primary" name="azione" value="controlla">Controlla ora</button></form>
       {% if disponibile and not in_corso %}
         <form method="post" class="d-inline">{% csrf_token %}<input type="hidden" name="versione" value="{{ release.versione }}"><button class="btn-solid theme-primary" name="azione" value="aggiorna">Aggiorna a {{ release.versione }}</button></form>
-        {% if not recente %}<p class="small mt-5">Serve un accesso recente (5 minuti): <a href="{% if request.user.is_superuser %}{% url 'account_reauthenticate' %}{% else %}{% url 'openid_connect_login' provider_id='sestante' %}{% endif %}?next={{ request.path|urlencode }}">conferma la tua identità</a>{% if not request.user.is_superuser %} con Sestante{% endif %}.</p>{% endif %}
+        {% include "gestione/_conferma_identita.html" %}
       {% endif %}
     </div></div>
 
@@ -29,7 +29,7 @@
         <h2 class="fs-lg">{{ ultima.versione }} · {{ ultima.get_stato_display }}</h2>
         {% if ultima.percentuale is not None %}<progress class="w-100" max="100" value="{{ ultima.percentuale }}">{{ ultima.percentuale }}%</progress>{% endif %}
         <p>{{ ultima.messaggio }}</p>
-        {% if in_corso and in_corso.stato == "IN_ATTESA" %}<form method="post">{% csrf_token %}<button class="btn-outline theme-danger" name="azione" value="annulla">Annulla la richiesta</button></form>{% endif %}
+        {% if in_corso and in_corso.stato == "IN_ATTESA" %}<form method="post">{% csrf_token %}<button class="btn-outline theme-danger" name="azione" value="annulla">Annulla la richiesta</button></form>{% include "gestione/_conferma_identita.html" %}{% endif %}
         {% if ultima.log %}<details><summary>Registro</summary><pre class="small">{{ ultima.log }}</pre></details>{% endif %}
       </div></div>
     {% endif %}
