@@ -562,7 +562,7 @@ Decisa da Andrea il 2/1/2027 (linee guida v2.5, § 9 e § 10), per la futura pat
   valgono solo per il superutente di emergenza.
 
 ### D-38 — Durata dei ruoli globali di Sestante
-Decisa da Andrea il 2/1/2027 come regola comune delle piattaforme. Riguarda Amministratore, Segreteria
+Decisa da Andrea il 2/1/2027 come regola comune delle piattaforme (linee guida v2.6, § 9). Riguarda Amministratore, Segreteria
 regionale e Tecnico quando arrivano da Sestante; ruoli locali e superutente di emergenza non cambiano.
 - **Nella sessione**: il ruolo vale solo se la sessione è aperta con Sestante e per **4 ore** dall'ultima
   lettura dei gruppi. Aprendo una pagina della gestione o dell'editor del sito dopo **3 ore** si ripassa
