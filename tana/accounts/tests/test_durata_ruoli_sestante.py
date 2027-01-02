@@ -10,6 +10,7 @@ from django.contrib.auth import authenticate
 from django.contrib.auth.models import Group
 from django.contrib.messages import get_messages
 from django.core import mail
+from django.core.cache import cache
 from django.core.files.base import ContentFile
 from django.db.models import Q
 from django.urls import reverse
@@ -44,6 +45,14 @@ GRUPPI = {
     Ruolo.SEGRETERIA: "segreteria",
     Ruolo.TECNICO: "tecnici",
 }
+
+
+@pytest.fixture(autouse=True)
+def _limite_di_tentativi():
+    """Gli accessi sbagliati di queste prove non devono contare per le altre (limite di allauth)."""
+    cache.clear()
+    yield
+    cache.clear()
 
 
 def con_ruolo(ruolo, email="globale@example.org"):
