@@ -116,6 +116,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "agesci_theme.context_processors.agesci_theme",
                 "tana.core.context_processors.manuale",
+                "tana.core.context_processors.versione",
                 "tana.gestione.context_processors.menu",
                 "tana.sito.context_processors.menu",
                 "wagtail.contrib.settings.context_processors.settings",

@@ -1,6 +1,6 @@
 {% load static %}{
   "name": "Base Scout «Gianni Sabatino»",
-  "short_name": "Base Aiello",
+  "short_name": "Base Gianni Sabatino",
   "description": "Prenotazioni e informazioni della Base Scout «Gianni Sabatino» di Aiello del Sabato",
   "lang": "it",
   "start_url": "/?pwa=1",

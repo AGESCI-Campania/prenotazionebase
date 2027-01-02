@@ -2,8 +2,8 @@
 
 Le pagine applicative hanno prefissi propri e vanno registrate PRIMA della rotta generica di
 Wagtail, che serve la radice del sito della base (D-30). Prefissi riservati: /prenotazioni/,
-/disponibilita/, /listino/, /gestione/, /accounts/ (allauth), /cms/ (editor), /django-admin/,
-/api/ (altre piattaforme regionali).
+/disponibilita/, /listino/, /gestione/, /versione/, /accounts/ (allauth), /cms/ (editor),
+/django-admin/, /api/ (altre piattaforme regionali).
 """
 
 from django.conf import settings
@@ -24,6 +24,7 @@ handler404 = "tana.core.errori.pagina_non_trovata"
 
 urlpatterns = [
     path("healthz/", core_views.healthz, name="healthz"),
+    path("versione/", core_views.versione, name="versione"),
     path("manifest.webmanifest", core_views.manifest, name="manifest"),
     path("sw.js", core_views.service_worker, name="service_worker"),
     path("senza-rete/", core_views.senza_rete, name="senza_rete"),

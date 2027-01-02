@@ -7,11 +7,12 @@
   <link rel="icon" type="image/svg+xml" href="{% static 'tana/img/logo/lupo-base-aiello.svg' %}">
   <link rel="manifest" href="{% url 'manifest' %}">
   <link rel="apple-touch-icon" href="{% static 'tana/img/pwa/apple-touch-icon.png' %}">
-  <meta name="apple-mobile-web-app-title" content="Base Aiello">
+  <meta name="apple-mobile-web-app-title" content="Base Gianni Sabatino">
   <meta name="theme-color" content="#076633">
   <script type="module" src="{% static 'tana/js/pwa.js' %}"></script>
   <script type="module" src="{% static 'tana/js/installa-app.js' %}"></script>
   <script type="module" src="{% static 'tana/js/file-app.js' %}"></script>
+  {% if request.user.is_authenticated %}<script type="module" src="{% static 'tana/js/versione.js' %}"></script>{% endif %}
   {% block head_pagina %}{% endblock %}
 {% endblock %}
 
@@ -72,6 +73,12 @@
   {% endif %}
 {% endblock %}
 
+{# Invito a installare l'app (D-22): nella pagina di accesso e in ogni pagina dopo l'accesso #}
+{% block messages %}
+{{ block.super }}
+{% if request.user.is_authenticated or request.resolver_match.url_name == "account_login" %}{% include "pwa/_invito.html" %}{% endif %}
+{% endblock %}
+
 {# Il footer del tema è un {% include %}: i suoi blocchi interni non si sovrascrivono, quindi lo riscriviamo intero (markup di agesci_theme/partials/footer.html 3.0.0a11) #}
 {% block footer %}
 <footer class="ag-footer tana-footer">
@@ -102,6 +109,10 @@
       <ul>
         {% if informativa_url %}<li><a href="{{ informativa_url }}">Informativa privacy</a></li>{% endif %}
         <li><a href="https://campania.agesci.it" target="_blank" rel="noopener">campania.agesci.it</a></li>
+        {% if request.user.is_authenticated %}
+        <li>App v{{ versione_tana }}</li>
+        <li>Server v<span data-versione-server="{% url 'versione' %}">{{ versione_tana }}</span></li>
+        {% endif %}
       </ul>
     </div>
   </div>

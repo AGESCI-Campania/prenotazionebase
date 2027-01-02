@@ -6,6 +6,8 @@ import pytest
 from django.conf import settings
 from django.urls import reverse
 
+from tana.aggiornamenti.services import versione_installata
+
 pytestmark = pytest.mark.django_db
 
 
@@ -29,12 +31,37 @@ def test_voce_per_tutti_e_invito_solo_dove_previsto(client, pattuglia):
     html = client.get("/").content.decode()
     assert html.count("data-installa-app") == 2  # menu del telefono e piè di pagina
     assert 'id="installa-app"' in html and 'id="file-app"' in html
-    assert "data-app-invito" not in html
+    for pubblica in ("/", reverse("listino"), reverse("account_signup")):
+        assert "data-app-invito" not in client.get(pubblica).content.decode()
+    assert client.get(reverse("account_login")).content.decode().count("data-app-invito ") == 1
     client.force_login(pattuglia)
     cruscotto = client.get(reverse("gestione:cruscotto")).content.decode()
-    assert "data-app-invito " in cruscotto and "tana-sidebar__pulsante" in cruscotto
-    assert "data-app-invito " in client.get(reverse("prenotazioni:elenco")).content.decode()
-    assert "data-app-invito" not in client.get(reverse("gestione:calendario")).content.decode()
+    assert "tana-sidebar__pulsante" in cruscotto
+    for nome in ("gestione:cruscotto", "gestione:calendario", "prenotazioni:elenco", "listino"):
+        assert client.get(reverse(nome)).content.decode().count("data-app-invito ") == 1
+    assert client.get("/").content.decode().count("data-app-invito ") == 1
+
+
+def test_nome_dell_app(client):
+    assert client.get("/manifest.webmanifest").json()["short_name"] == "Base Gianni Sabatino"
+    html = client.get("/").content.decode()
+    assert 'name="apple-mobile-web-app-title" content="Base Gianni Sabatino"' in html
+
+
+def test_versioni_nel_pie_di_pagina_solo_dopo_l_accesso(client, richiedente):
+    html = client.get("/").content.decode()
+    assert "data-versione-server" not in html and "versione.js" not in html
+    assert versione_installata() not in html
+    risposta = client.get(reverse("versione"))
+    assert risposta.status_code == 401 and risposta.json() == {}
+
+    client.force_login(richiedente)
+    html = client.get("/").content.decode()
+    assert f"App v{versione_installata()}<" in html and "versione.js" in html
+    assert f'data-versione-server="/versione/">{versione_installata()}<' in html
+    risposta = client.get(reverse("versione"))
+    assert risposta.json() == {"versione": versione_installata()}
+    assert risposta["Cache-Control"] == "no-store"
 
 
 def test_export_riconosciuto_come_file(client, pattuglia):

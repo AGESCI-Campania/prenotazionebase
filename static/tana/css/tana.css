@@ -89,6 +89,9 @@
   .tana-calendario__area b { display: none; }
 }
 
+/* Nella home il contenuto arriva ai bordi: l'invito a installare l'app no */
+main.p-0 > [data-app-invito] { margin: 1rem; }
+
 /* Piè di pagina compatto, senza spazi vuoti. Una riga
    (marchio, link, contatti) che va a capo sugli schermi stretti, più la barra in fondo. */
 .tana-footer { padding-block: 0.75rem; }
@@ -133,6 +136,7 @@
   margin-top: 0.5rem;
   padding-top: 0.5rem;
 }
+.ag-footer .tana-footer__fondo li { font-size: 0.85rem; }
 /* Gestione su telefono e tablet: barra del menu a tutta larghezza, che resta in cima mentre si
    scorre senza coprire il contenuto. Il contenitore del tema ha overflow hidden, che bloccherebbe
    position: sticky: qui diventa clip. */

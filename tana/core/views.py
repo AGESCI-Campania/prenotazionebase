@@ -1,6 +1,8 @@
 from django.db import connection
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import render
+
+from tana.aggiornamenti.services import versione_installata
 
 
 def healthz(request: HttpRequest) -> HttpResponse:
@@ -10,6 +12,17 @@ def healthz(request: HttpRequest) -> HttpResponse:
     """
     connection.ensure_connection()
     return HttpResponse("ok", content_type="text/plain")
+
+
+def versione(request: HttpRequest) -> JsonResponse:
+    """Versione installata, chiesta dalle pagine rimaste aperte («Server» nel piè di pagina).
+    Solo dopo l'accesso: agli altri 401, senza redirect alla pagina di accesso."""
+    if not request.user.is_authenticated:
+        risposta = JsonResponse({}, status=401)
+    else:
+        risposta = JsonResponse({"versione": versione_installata()})
+    risposta["Cache-Control"] = "no-store"
+    return risposta
 
 
 # --- PWA (D-22): installabile, senza uso offline --------------------------------------

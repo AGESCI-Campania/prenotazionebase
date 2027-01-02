@@ -5,6 +5,14 @@ mostrare le novità). Le variabili nuove di `.env.template` vanno indicate qui.
 
 ## Non rilasciato
 
+## v1.0.24 — 2027-01-02
+
+### Novità
+
+- **Versioni nel piè di pagina**: dopo l'accesso, in fondo a ogni pagina ci sono «App» (la versione con cui è stata aperta la pagina) e «Server» (quella installata). Se sono diverse, Tana è stata aggiornata nel frattempo e basta ricaricare la pagina.
+- **Invito a installare l'app** anche nella pagina di accesso e, dopo l'accesso, in tutte le pagine. «Non ora» lo nasconde per 30 giorni su quel dispositivo.
+- Il nome dell'app installata è «Base Gianni Sabatino», al posto di «Base Aiello». Chi ha già l'icona potrebbe doverla togliere e aggiungere di nuovo.
+
 ## v1.0.23 — 2027-01-01
 
 ### Novità

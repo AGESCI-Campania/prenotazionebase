@@ -43,6 +43,7 @@ gestione. Se non c'è, il browser non permette l'installazione o stai già usand
 
 - **Android e computer con Chrome o Edge**: conferma nella finestra del browser.
 - **iPhone e iPad**: tocca il pulsante Condividi del browser, poi «Aggiungi alla schermata Home».
+  Il nome proposto è «Base Gianni Sabatino».
 - **Mac con Safari**: menu Archivio › «Aggiungi al Dock».
 
 Al primo avvio può servire un nuovo accesso. Poi l'app si apre sul cruscotto per chi vede la
@@ -52,8 +53,8 @@ l'accesso.
 Nell'app su iPhone e iPad PDF, ricevute ed export si aprono in una finestra con **Condividi o
 salva**: da lì si salvano in File o si inviano.
 
-L'invito a installare l'app, nel cruscotto e in «Le mie prenotazioni», si chiude con **Non ora** e non
-ricompare per 30 giorni su quel dispositivo.
+L'invito a installare l'app compare nella pagina di accesso e, dopo l'accesso, in tutte le pagine. Si
+chiude con **Non ora** e non ricompare per 30 giorni su quel dispositivo.
 
 ## Problemi frequenti
 
@@ -87,3 +88,8 @@ arrivare anche da Sestante, insieme all'account regionale.
 In fondo a ogni pagina ci sono i link «Disponibilità», «Listino prezzi», «Le mie prenotazioni»
 (dopo l'accesso) e **«Manuale d'uso»**, che apre questo manuale in una nuova scheda, oltre ai
 contatti della base e al link al sito della Regione AGESCI Campania.
+
+Dopo l'accesso ci sono anche due versioni di Tana: **App** è quella con cui hai aperto la pagina,
+**Server** quella installata ora. Se sono diverse, Tana è stata aggiornata mentre la pagina era
+aperta: ricaricala per usare la versione nuova. «Server» si controlla da sola ogni 15 minuti e quando
+torni sulla pagina.

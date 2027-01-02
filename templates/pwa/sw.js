@@ -1,6 +1,6 @@
 // Service worker di Tana (D-22): l'app si installa ma serve la rete. Nessun contenuto in cache
 // tranne la pagina che avvisa quando la rete manca.
-const CACHE = "tana-senza-rete-v1";
+const CACHE = "tana-senza-rete-v2";
 const PAGINA = "{% url 'senza_rete' %}";
 
 self.addEventListener("install", (evento) => {
